@@ -1,0 +1,6 @@
+{
+  "error": {
+    "code": "gateway_busy",
+    "message": "a command is still open, or a call or test is on the line"
+  }
+}

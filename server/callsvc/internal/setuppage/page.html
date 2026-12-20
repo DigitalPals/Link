@@ -1,0 +1,206 @@
+{{define "arrow"}}<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>{{end}}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="robots" content="noindex">
+<title>Set up Link</title>
+<link rel="icon" href="{{.Favicon}}">
+<style>
+:root {
+  --bg:#F2F2F7; --card:#fff; --label:#000; --sec:rgba(60,60,67,.62); --ter:rgba(60,60,67,.32);
+  --sep:rgba(60,60,67,.16); --fill:rgba(120,120,128,.12); --tint:#007AFF; --tint-press:#0062CC;
+  --sel:rgba(0,122,255,.11); --warn:#FF9500; --glow:rgba(0,122,255,.16); --shadow:0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.05);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:#000; --card:#1C1C1E; --label:#fff; --sec:rgba(235,235,245,.6); --ter:rgba(235,235,245,.3);
+    --sep:rgba(84,84,88,.55); --fill:rgba(118,118,128,.24); --tint:#0A84FF; --tint-press:#409CFF;
+    --sel:rgba(10,132,255,.2); --warn:#FF9F0A; --glow:rgba(10,132,255,.22); --shadow:none;
+  }
+}
+* { box-sizing:border-box; }
+html { background:var(--bg); }
+body {
+  margin:0; color:var(--label); -webkit-text-size-adjust:100%; -webkit-font-smoothing:antialiased;
+  font:16px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", Roboto, "Segoe UI", system-ui, sans-serif;
+  background:radial-gradient(120% 340px at 50% -60px, var(--glow), transparent 70%) no-repeat, var(--bg);
+}
+main { max-width:460px; margin:0 auto; padding:max(28px, env(safe-area-inset-top)) 16px max(32px, env(safe-area-inset-bottom)); }
+a { -webkit-tap-highlight-color:transparent; }
+
+/* Hero */
+.hero { text-align:center; padding:12px 0 22px; }
+.logo { display:block; width:84px; height:84px; margin:0 auto 16px; border-radius:20px; overflow:hidden;
+  box-shadow:0 10px 30px rgba(13,15,19,.28), 0 0 0 .5px rgba(255,255,255,.08) inset; }
+.logo svg { display:block; width:100%; height:100%; }
+h1 { font-size:34px; line-height:1.1; margin:0; font-weight:700; letter-spacing:-.6px; }
+.tagline { color:var(--sec); margin:6px 0 16px; font-size:16px; }
+.pill { display:inline-flex; align-items:center; gap:8px; padding:7px 14px 7px 12px; border-radius:999px;
+  background:var(--card); box-shadow:var(--shadow); font-size:14px; font-weight:500; }
+.pill .where { color:var(--sec); font-weight:400; }
+.dot { width:8px; height:8px; border-radius:50%; background:var(--tint); box-shadow:0 0 0 3px var(--sel); }
+.dot.warn { background:var(--warn); box-shadow:0 0 0 3px rgba(255,149,0,.18); }
+
+/* Phone switch */
+.seg { display:flex; padding:3px; margin:0 0 22px; border-radius:11px; background:var(--fill); }
+.seg a { flex:1; text-align:center; padding:7px 0; border-radius:8px; font-size:14px; font-weight:500;
+  color:var(--label); text-decoration:none; }
+.seg a[aria-current] { background:var(--card); font-weight:600; box-shadow:0 1px 3px rgba(0,0,0,.12); }
+@media (prefers-color-scheme: dark) {
+  .seg a[aria-current] { background:#636366; }
+  .logo { box-shadow:0 0 0 1px rgba(255,255,255,.14), 0 12px 40px rgba(52,218,79,.14); }
+  .app .mini { box-shadow:0 0 0 1px rgba(255,255,255,.1); }
+}
+
+/* Steps */
+ol.steps { list-style:none; margin:0; padding:0; }
+.step { position:relative; padding-left:40px; padding-bottom:18px; }
+.step::before { content:""; position:absolute; left:13px; top:34px; bottom:4px; width:2px; border-radius:1px; background:var(--sep); }
+.step:last-child::before { display:none; }
+.num { position:absolute; left:0; top:14px; width:28px; height:28px; border-radius:50%; display:grid; place-items:center;
+  background:var(--tint); color:#fff; font-size:14px; font-weight:700; }
+.num.muted { background:var(--fill); color:var(--sec); }
+.card { background:var(--card); border-radius:18px; padding:16px; box-shadow:var(--shadow); }
+.card + .card { margin-top:10px; }
+h2 { font-size:19px; line-height:1.25; margin:0; font-weight:650; letter-spacing:-.2px; }
+.kicker { font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:.5px; color:var(--sec); margin-bottom:3px; }
+p { margin:6px 0 0; color:var(--sec); font-size:15px; }
+.hint { font-size:13px; color:var(--sec); margin-top:10px; }
+
+/* App row */
+.app { display:flex; align-items:center; gap:12px; margin-top:14px; padding:10px; border-radius:14px; background:var(--fill); }
+.app .mini { flex:0 0 44px; height:44px; border-radius:10px; overflow:hidden; }
+.app .mini svg { display:block; width:100%; height:100%; }
+.app .name { font-weight:600; font-size:16px; }
+.app .meta { color:var(--sec); font-size:13px; }
+
+/* Buttons */
+.btn, .btn2 { display:flex; align-items:center; justify-content:center; gap:8px; min-height:50px; margin-top:12px; padding:0 16px;
+  border-radius:14px; font-size:17px; font-weight:600; text-decoration:none; }
+.btn { background:var(--tint); color:#fff; }
+.btn:active { background:var(--tint-press); }
+.btn2 { background:var(--sel); color:var(--tint); }
+.btn2:active { opacity:.7; }
+.i { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
+
+/* Server key */
+.key { margin-top:14px; padding:12px 14px; border-radius:14px; border:1px dashed var(--sep); }
+.key .label { font-size:13px; color:var(--sec); }
+.key .groups { display:flex; gap:8px; margin-top:6px; }
+.key .groups span { font:600 20px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing:.5px;
+  padding:8px 10px; border-radius:9px; background:var(--fill); }
+
+/* Tailscale addresses */
+.list { margin-top:14px; border-radius:14px; background:var(--fill); }
+.list div { display:flex; justify-content:space-between; gap:12px; padding:11px 14px; font-size:15px; }
+.list div + div { border-top:.5px solid var(--sep); }
+.list span:first-child { color:var(--sec); }
+.list span:last-child { font-family:ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size:14px; text-align:right;
+  overflow-wrap:anywhere; -webkit-user-select:all; user-select:all; }
+
+.foot { margin-top:10px; font-size:13px; color:var(--ter); text-align:center; line-height:1.6; }
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+  <div class="logo">{{$.Logo}}</div>
+  <h1>Set up Link</h1>
+  <div class="tagline">Your phone line, on this phone.</div>
+  <div class="pill"><span class="dot{{if not .Ready}} warn{{end}}"></span>{{.StatusText}}<span class="where">{{if .AtHome}}· home{{else if .ViaTailscale}}· Tailscale{{end}}</span></div>
+</header>
+
+<nav class="seg" aria-label="Phone">
+  <a href="?phone=android"{{if eq .Phone "android"}} aria-current="page"{{end}}>Android</a>
+  <a href="?phone=iphone"{{if eq .Phone "iphone"}} aria-current="page"{{end}}>iPhone</a>
+</nav>
+
+<ol class="steps">
+<li class="step"><span class="num">1</span>
+{{if .ShowAndroid}}
+  <section class="card">
+    <div class="kicker">Install</div>
+    <h2>Get Link for Android</h2>
+    {{with .Android}}
+    <div class="app"><div class="mini">{{$.Logo}}</div><div><div class="name">Link</div><div class="meta">{{.VersionName}} · {{$.APKSizeMB}} · {{.PublishedAt.Format "2 Jan"}}</div></div></div>
+    <a class="btn" href="{{$.APKPath}}" download><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download Link</a>
+    <div class="hint">Android asks once to allow installs from your browser. After that, Link updates itself.</div>
+    {{else}}
+    <p>No Android release is published yet. Publish one with <code>link-callsvc app publish</code>.</p>
+    {{end}}
+  </section>
+{{end}}
+{{if .ShowIPhone}}
+  <section class="card">
+    <div class="kicker">Install</div>
+    <h2>Get Link for iPhone</h2>
+    <p>Link comes from TestFlight. Sign in with your Apple ID and Link is waiting in your Link group.</p>
+    <a class="btn" href="{{.TestFlightAppStore}}">Get TestFlight{{template "arrow"}}</a>
+    <a class="btn2" href="{{.TestFlightOpen}}">Open TestFlight</a>
+  </section>
+{{end}}
+</li>
+
+<li class="step"><span class="num">2</span>
+  <section class="card">
+    <div class="kicker">Pair</div>
+{{if .AtHome}}
+  {{if eq .Pairing "setup"}}
+    <h2>Choose a PIN in Link</h2>
+    <p>No phone is paired yet. Open Link, compare the server key and choose a 6-digit PIN.</p>
+  {{else if eq .Pairing "locked"}}
+    <h2>Set a PIN first</h2>
+    <p>For your first phone, run <code>link-callsvc enroll --name Owner</code> in the server console. Scan the QR code in Link. On a paired phone, open Manage phones to set a PIN.</p>
+  {{else}}
+    <h2>Enter your PIN in Link</h2>
+    <p>Open Link on home Wi-Fi.{{if eq .Phone "iphone"}} Allow Local Network when it asks.{{end}} Compare the server key before entering your 6-digit PIN.{{with .Home}} If Link asks for a server address, enter <b>{{.}}</b>.{{end}}</p>
+  {{end}}
+    <a class="btn" href="{{.OpenLink}}">Open Link</a>
+  {{with .KeyGroups}}
+    <div class="key">
+      <div class="label">Verify this key on the server console or a paired phone. This page uses plain HTTP.</div>
+      <div class="groups">{{range .}}<span>{{.}}</span>{{end}}</div>
+    </div>
+  {{end}}
+{{else if .PairingOff}}
+    <h2>Phone pairing is off</h2>
+    <p>Set the home network exclusions on the server before adding a phone.</p>
+{{else}}
+    <h2>Pair at home</h2>
+    <p>Adding a phone works only on home Wi-Fi.{{with .Home}} Open <b>http://{{.}}</b> there.{{end}} Already paired? Link works here.</p>
+    <a class="btn2" href="{{.OpenLink}}">Open Link</a>
+{{end}}
+  </section>
+</li>
+
+<li class="step"><span class="num{{if not .Tailscale}} muted{{end}}">{{if .ViaTailscale}}✓{{else}}3{{end}}</span>
+  <section class="card">
+    <div class="kicker">Away from home</div>
+    <h2>{{if .ViaTailscale}}Tailscale is working{{else if .AtHome}}Add Tailscale{{else}}Tailscale settings{{end}}</h2>
+    {{if .ViaTailscale}}
+    <p>You reached Link over Tailscale. Link switches between home and Tailscale by itself.</p>
+    {{else if and .Tailscale (not .AtHome)}}
+    <p>Link can’t tell whether you’re using Tailscale from this address.</p>
+    {{else if .Tailscale}}
+    <p>Install it and sign in with your account. Link finds these by itself.</p>
+    {{else}}
+    <p>Link has no Tailscale address set up yet.</p>
+    {{end}}
+    {{with .Tailscale}}<div class="list">{{range .}}<div><span>{{.Label}}</span><span>{{.Host}}</span></div>{{end}}</div>{{end}}
+    {{if .AtHome}}{{if .Tailscale}}
+    {{if .ShowAndroid}}<a class="btn2" href="{{.TailscalePlay}}">Get Tailscale{{if not (eq .Phone "android")}} for Android{{end}}{{template "arrow"}}</a>{{end}}
+    {{if .ShowIPhone}}<a class="btn2" href="{{.TailscaleAppStore}}">Get Tailscale{{if not (eq .Phone "iphone")}} for iPhone{{end}}{{template "arrow"}}</a>{{end}}
+    {{end}}{{end}}
+  </section>
+</li>
+</ol>
+
+<footer class="foot">Only on your home network and Tailscale<br>Link server {{.Version}}</footer>
+</main>
+</body>
+</html>

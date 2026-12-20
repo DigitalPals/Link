@@ -1,0 +1,23 @@
+value,valid
+3b2f6c1e-8d4a-4f7b-9c2e-5a1d0e6f7b8c,true
+00000000-0000-0000-0000-000000000000,true
+ffffffff-ffff-ffff-ffff-ffffffffffff,true
+0f1e2d3c-4b5a-1968-8776-a5b4c3d2e1f0,true
+,false
+3B2F6C1E-8D4A-4F7B-9C2E-5A1D0E6F7B8C,false
+3b2f6c1e-8d4a-4f7b-9c2e-5a1d0e6f7b8C,false
+3b2f6c1e8d4a4f7b9c2e5a1d0e6f7b8c,false
+3b2f6c1e-8d4a-4f7b-9c2e-5a1d0e6f7b8,false
+3b2f6c1e-8d4a-4f7b-9c2e-5a1d0e6f7b8c0,false
+3b2f6c1e8-d4a-4f7b-9c2e-5a1d0e6f7b8c,false
+3b2f6c1e_8d4a_4f7b_9c2e_5a1d0e6f7b8c,false
+3b2f6c1g-8d4a-4f7b-9c2e-5a1d0e6f7b8c,false
+{3b2f6c1e-8d4a-4f7b-9c2e-5a1d0e6f7b8c},false
+urn:uuid:3b2f6c1e-8d4a-4f7b-9c2e-5a1d0e6f7b8c,false
+3b2f6c1e-8d4a-4f7b-9c2e-5a1d0e6f7b8c@192.0.2.10,false
+ 3b2f6c1e-8d4a-4f7b-9c2e-5a1d0e6f7b8c,false
+3b2f6c1e-8d4a-4f7b-9c2e-5a1d0e6f7b8c ,false
+３b2f6c1e-8d4a-4f7b-9c2e-5a1d0e6f7b8c,false
++31612345678,false
+------------------------------------,false
+abcdefab-cdef-abcd-efab-cdefabcdef,false

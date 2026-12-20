@@ -1,0 +1,6 @@
+{
+  "error": {
+    "code": "transcribe_locked",
+    "message": "this call is being recorded: it can't stop until it ends"
+  }
+}

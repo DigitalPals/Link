@@ -1,0 +1,17 @@
+{
+  "job": {
+    "job_id": "2c5f0f2e-8a6b-4d44-9e70-6a9b5749c401",
+    "kind": "call",
+    "call_id": "7f3a1c90-4b2e-4f18-8c3d-91a0e5b62d11",
+    "direction": "inbound",
+    "duration_s": 142,
+    "tracks": [
+      "remote",
+      "owner"
+    ],
+    "lease_expires_at": "2026-12-14T21:30:00Z",
+    "vocabulary": [
+      "De Linden"
+    ]
+  }
+}

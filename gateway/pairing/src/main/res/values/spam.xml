@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Spam labels: Google Phone's suspected spam label, read through notification access (contract
+     README, "Suspected spam"). Optional: calls work the same without it. Fixed words only. -->
+<resources>
+    <!-- Status, This Pixel: the Spam labels line. -->
+    <string name="px_spam">Spam labels</string>
+    <string name="px_spam_on">On · reads Google Phone’s spam label</string>
+    <string name="px_spam_off">Off · needs notification access</string>
+    <string name="px_spam_waiting">Allowed · Android hasn’t started it yet</string>
+    <string name="px_spam_link">Allowed · Link doesn’t take spam labels yet</string>
+
+    <!-- Recovery, Recommended: Android's “Notification access” for Link Gateway. -->
+    <string name="rec_spam_title">Allow spam labels</string>
+    <string name="rec_spam_text">So Link can send a call Google Phone marks as spam to its assistant. Android calls this notification access. Link Gateway reads only Google Phone’s ringing call. Calls work without it.</string>
+    <string name="rec_spam_restricted">If Android says it’s a restricted setting, open app info, tap ⋮ and allow restricted settings. Then try again.</string>
+    <string name="act_spam_settings">Open settings</string>
+
+    <!-- Setup, step 2: an optional row after the permissions. -->
+    <string name="wz_perm_spam">Spam labels</string>
+    <string name="wz_perm_spam_line">Tell Link when Google Phone marks a call as spam · Optional</string>
+
+    <!-- Status report. -->
+    <string name="rp_spam">Spam labels: %1$s</string>
+    <string name="rv_spam_on">on</string>
+    <string name="rv_spam_off">needs notification access</string>
+    <string name="rv_spam_waiting">allowed, not started yet</string>
+    <string name="rv_spam_link">allowed, Link doesn’t take them yet</string>
+</resources>

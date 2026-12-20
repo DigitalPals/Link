@@ -1,0 +1,9 @@
+{
+  "v": "1",
+  "kind": "call.ended",
+  "call_id": "3f2c8a1e-7b4d-4c6e-9a1f-2b3c4d5e6f70",
+  "reason": "caller_cancelled",
+  "ring": "1",
+  "expires_at": "1796936719",
+  "sent_at_ms": "1796936659789"
+}

@@ -1,0 +1,19 @@
+{
+  "call_id": "7c8d9e0f-1a2b-4c3d-8e4f-5a6b7c8d9e0f",
+  "segments": [
+    {
+      "index": 0,
+      "speaker": "assistant",
+      "start_ms": 700,
+      "text": "Goedenavond, u spreekt met de assistent van Alex. Waarmee kan ik u helpen?",
+      "final": true
+    },
+    {
+      "index": 1,
+      "speaker": "remote",
+      "start_ms": 5600,
+      "text": "Hallo, met Jan de Vries. Het gaat over de offerte",
+      "final": false
+    }
+  ]
+}

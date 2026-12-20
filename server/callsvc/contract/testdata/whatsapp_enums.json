@@ -1,0 +1,67 @@
+{
+  "description": "Every value of the WhatsApp enums (docs/call-service-api.md 4.20), as openapi.json and the Go lists in whatsapp.go have them (TestWhatsAppEnumsFile). The Kotlin and Swift tests check that each value has its own case, not the fallback for values from a newer server.",
+  "enums": {
+    "WhatsAppState": [
+      "unavailable",
+      "unlinked",
+      "linking",
+      "account_mismatch",
+      "logged_out",
+      "connecting",
+      "connected",
+      "disconnected",
+      "blocked",
+      "paused"
+    ],
+    "WhatsAppChatKind": [
+      "direct",
+      "group"
+    ],
+    "WhatsAppMessageKind": [
+      "text",
+      "photo",
+      "video",
+      "voice",
+      "audio",
+      "document",
+      "sticker",
+      "location",
+      "contact",
+      "poll",
+      "other"
+    ],
+    "WhatsAppMessageStatus": [
+      "received",
+      "queued",
+      "sending",
+      "sent",
+      "delivered",
+      "read",
+      "failed",
+      "uncertain"
+    ],
+    "WhatsAppFailure": [
+      "paused",
+      "unlinked",
+      "offline_too_long",
+      "rejected"
+    ],
+    "WhatsAppOrigin": [
+      "link",
+      "primary",
+      "linked_device"
+    ],
+    "WhatsAppTypingState": [
+      "typing",
+      "recording",
+      "stopped"
+    ],
+    "WhatsAppEventKind": [
+      "status",
+      "chat",
+      "message",
+      "removed",
+      "typing"
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "version": 4,
+  "receptionist": {
+    "enabled": true,
+    "answer_after_s": 12
+  }
+}

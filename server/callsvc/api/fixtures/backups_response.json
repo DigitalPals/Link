@@ -1,0 +1,26 @@
+{
+  "last": {
+    "at": "2026-12-15T03:02:19Z",
+    "outcome": "ok",
+    "size_bytes": 2147483648,
+    "duration_s": 94
+  },
+  "recent": [
+    {
+      "at": "2026-12-15T03:02:19Z",
+      "outcome": "ok",
+      "size_bytes": 2147483648,
+      "duration_s": 94
+    },
+    {
+      "at": "2026-12-14T03:01:57Z",
+      "outcome": "failed"
+    },
+    {
+      "at": "2026-12-13T03:02:40Z",
+      "outcome": "ok",
+      "size_bytes": 2143289344,
+      "duration_s": 101
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+# Secrets & local configuration
+.env
+*.env
+.env.*
+!.env.example
+secrets/
+*.p8
+*.p12
+*.pfx
+*.pem
+*.key
+*.mobileprovision
+google-services.json
+GoogleService-Info.plist
+*.jks
+*.keystore
+*.bks
+keystore.properties
+local.properties
+
+# Go
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+coverage.html
+bin/
+dist/
+server/callsvc/link-callsvc
+/server/callsvc/link-watch
+server/sms/link-sms-probe
+/server/whatsapp/link-whatsapp
+/server/whatsapp/whatsapp
+
+# Swift / Xcode / iOS
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+*.xccheckout
+*.xcscmblueprint
+.build/
+Pods/
+Carthage/Build/
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots/**/*.png
+fastlane/test_output
+
+# Kotlin / Gradle / Android
+.gradle/
+.kotlin/
+build/
+.cxx/
+.externalNativeBuild/
+captures/
+proguard/
+.navigation/
+*.apk
+*.ap_
+*.aab
+*.dex
+*.class
+*.hprof
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Editors & OS
+.DS_Store
+Thumbs.db
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+*~
+
+# Link Android: build-machine values that never enter git
+firebase.properties
+signing.properties
+
+# Link iOS: XcodeGen output and the Mac's build folders
+/ios/Link.xcodeproj/
+/ios/Link/Info.plist
+/ios/Link/Link.entitlements
+/ios/build/
+.swiftpm/

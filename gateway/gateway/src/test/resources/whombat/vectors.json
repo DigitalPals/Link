@@ -1,0 +1,191 @@
+{
+  "about": "Link Gateway over USB v1 (docs/link-gateway-protocol.md 2.4). Hex is lowercase, boxes are standard base64 with padding, keys are hex. Codes parse to secret; must_not_open boxes must fail to open with the given secret, challenge, nonce and direction (request: the phone opens it; response: the daemon does).",
+  "codes": {
+    "valid": [
+      {
+        "input": "3f9a 0c47 b2e8 1d65 a4c3 9e07 d1f2 b856",
+        "secret": "3f9a0c47b2e81d65a4c39e07d1f2b856",
+        "code": "3f9a 0c47 b2e8 1d65 a4c3 9e07 d1f2 b856",
+        "key_id": "6aa2e862e73fe761"
+      },
+      {
+        "input": "3F9A-0C47-B2E8-1D65-A4C3-9E07-D1F2-B856",
+        "secret": "3f9a0c47b2e81d65a4c39e07d1f2b856",
+        "code": "3f9a 0c47 b2e8 1d65 a4c3 9e07 d1f2 b856",
+        "key_id": "6aa2e862e73fe761"
+      },
+      {
+        "input": "3f9a0c47b2e81d65a4c39e07d1f2b856",
+        "secret": "3f9a0c47b2e81d65a4c39e07d1f2b856",
+        "code": "3f9a 0c47 b2e8 1d65 a4c3 9e07 d1f2 b856",
+        "key_id": "6aa2e862e73fe761"
+      },
+      {
+        "input": " 3f9a 0c47\tb2e8\n1d65 a4c3\r\n9e07 d1f2 b856 ",
+        "secret": "3f9a0c47b2e81d65a4c39e07d1f2b856",
+        "code": "3f9a 0c47 b2e8 1d65 a4c3 9e07 d1f2 b856",
+        "key_id": "6aa2e862e73fe761"
+      },
+      {
+        "input": "3-f-9-a-0-c-4-7-b-2-e-8-1-d-6-5-a-4-c-3-9-e-0-7-d-1-f-2-b-8-5-6",
+        "secret": "3f9a0c47b2e81d65a4c39e07d1f2b856",
+        "code": "3f9a 0c47 b2e8 1d65 a4c3 9e07 d1f2 b856",
+        "key_id": "6aa2e862e73fe761"
+      },
+      {
+        "input": "0123 4567 89AB CDEF fedc ba98 7654 3210",
+        "secret": "0123456789abcdeffedcba9876543210",
+        "code": "0123 4567 89ab cdef fedc ba98 7654 3210",
+        "key_id": "9a550d8dab9944f3"
+      }
+    ],
+    "invalid": [
+      "",
+      "3f9a 0c47 b2e8 1d65 a4c3 9e07 d1f2 b85",
+      "3f9a 0c47 b2e8 1d65 a4c3 9e07 d1f2 b8566",
+      "3f9a 0c47 b2e8 1d65 a4c3 9e07 d1f2 b85g",
+      "3f9a_0c47_b2e8_1d65_a4c3_9e07_d1f2_b856",
+      "3f9a.0c47.b2e8.1d65.a4c3.9e07.d1f2.b856",
+      "0x3f9a0c47b2e81d65a4c39e07d1f2b856",
+      "３f9a 0c47 b2e8 1d65 a4c3 9e07 d1f2 b856",
+      "3f9a 0c47 b2e8 1d65 a4c3 9e07 d1f2 b856",
+      "                                                 3f9a0c47b2e81d65a4c39e07d1f2b856"
+    ]
+  },
+  "exchanges": [
+    {
+      "name": "status",
+      "secret": "3f9a0c47b2e81d65a4c39e07d1f2b856",
+      "key_id": "6aa2e862e73fe761",
+      "challenge": "00112233445566778899aabbccddeeff",
+      "nonce": "ffeeddccbbaa99887766554433221100",
+      "request_key": "a0d56611b822ac3270cb0cc29708b52678f165e00a4be2b0fbe54b90291e804e",
+      "reply_key": "1595640cd53d1853c7402f7c2ddc9902513f821d0fe96b679b81bf4dcb2d23dc",
+      "request_aad": "whombat-link-gateway v1 request 6aa2e862e73fe761 00112233445566778899aabbccddeeff ffeeddccbbaa99887766554433221100",
+      "reply_aad": "whombat-link-gateway v1 response 6aa2e862e73fe761 00112233445566778899aabbccddeeff ffeeddccbbaa99887766554433221100",
+      "request": "{\"op\":\"status\"}",
+      "request_box": "X/eWM8Ags3VPwvP5KqOO8mRANMCPOvYUxG4+Ud49uA==",
+      "reply": "{\"op\":\"status\",\"report\":{\"protocol\":1,\"uptime_s\":86400,\"device\":{\"model\":\"Pixel 9 Pro XL\",\"android\":\"17\",\"patch\":\"2026-12-05\",\"system_update\":\"up_to_date\"},\"gateway\":{\"version\":\"0.19.0\",\"update\":\"up_to_date\",\"root\":true},\"battery\":{\"percent\":79,\"charge\":\"paused\",\"plugged\":\"usb\",\"temp_deci_c\":264,\"health\":\"good\",\"cycles\":312,\"care\":\"on\",\"care_limit_percent\":80},\"memory\":{\"total_mb\":15872,\"available_mb\":6210},\"storage\":{\"total_mb\":244140,\"free_mb\":181003},\"radio\":{\"service\":\"in\",\"operator\":\"Example Mobile\",\"rat\":\"nr_nsa\",\"level\":3,\"rsrp\":-98,\"rsrq\":-11,\"sinr\":9,\"roaming\":false,\"mobile_data\":true},\"tether\":{\"usb\":\"on\",\"upstream\":\"wifi\"},\"link\":{\"server\":\"connected\",\"calls\":\"ready\",\"sms\":\"ready\",\"audio\":\"ready\",\"line\":\"idle\"},\"switches\":{\"silent\":\"applied\",\"reduce_wakes\":\"applied\",\"mute_media\":\"off\"},\"guard\":{\"held\":false,\"remaining_s\":0}}}",
+      "reply_box": "c7BNs2pU+ZYfyuCPhQcwLA1/7BLRElpjaIwAxBXQhifxwrQ8mImSv9xTtCMVL3MG0+nFGle2XPfx5WR5ONhk9dYwapcckL+poMQgDB9n+8yJKHnasX3XN9NsnZ8ZIklsrw9pViBOi+mbIAbk3XsDSLKkgJ8Xa+dkAuB3MObpN3eqsh/xMSDIoCc6KSQCafxiBim0rdS7JN6g7ye7XuOvaX7pqAjZe9Ih20eEMuS2RhXCPPs5fzroSG1/smcBcZ42iVwXUooV9edlbdueNUs2suX4DCcN1soYh9UqWDQ3QVv94HqQqdJmaXi1+V8HHdS6g8lHjGL5KwMTuOKV2OTzKH2hFPbo8M6i4wr2iVQMZmrpo6WoEfwusMUGcAt95+USy8jCho0Yv4t3Ex0c7leZS/zLaS4ttqFkLTEEGjPbGf2/rprVUVFoej3VVnHZZqu1MzDMyzHdhStd+KCBDzbwFPF8ZdE3zqrRL4fQ5zxy7IsupYbNtZNbO1fIEfS0X4G1+DiAFbeaRwUAzCBaQ8ZCbu5fT8S91VjnlfLclOK2C9rumIDkaAOcb9HJMYPfVu/OrEO50Wbif2PUHe5cdzXoc0uNvGS6FBkg8fCaokITIpd+9POzCj/ugLQj2QUVLfjc2JBLy+ihsd3UZx5WrXTQSBEL55FRJyJYiOWR51biPmw0A1VPetTf/KNgftRhlWsGcgbzB7uPhs5OkvgomJFwJK8ayCqO1ruWKGxIGQWvCAM4BMZ5qu4kqma3ntFnvM3T2vbY5uZRKP/xr46yT4eVQ1TrF9L9D3i5a8P9TroqGDH7sW3D7RhrSE9zmU+eqIjwQuuUBAQAGm559ddK/87KKq2gmpg6fmu5fZ9qTet27V0YA24LACVKzmkOz5SMoSdXaZwqjQlY82oNjIJZDcKprgIEitaQ1dBJAG+vpGkgeZkaAo9QfoxmrG5g6Zjn93JpqC4UmWnsleGp5gz+Zcsk+quuer1bPMVgLvlk51VgPxDsfjoI4qB5FSjmPRTUy+KHAJR5ALRrr+zPS/0JSVl26vI9Mo9e/OnQiUYU3nNF1Guo7LQKAUSjn1cf/YUnD1JSxO9CJmIWUEI/8r8XNnEw6TSrwlMsacmThWRwcORBU+cqtB8aw/TUDLuHFQy4pMQd"
+    },
+    {
+      "name": "charge limit",
+      "secret": "3f9a0c47b2e81d65a4c39e07d1f2b856",
+      "key_id": "6aa2e862e73fe761",
+      "challenge": "0f0e0d0c0b0a09080706050403020100",
+      "nonce": "a0a1a2a3a4a5a6a7a8a9aaabacadaeaf",
+      "request_key": "711615d4593645618a1bab1faed5cd0bc7f83e7beae623ba8bfbe166d730d656",
+      "reply_key": "b9869f5232ab14ae7136990cad2793b8c0091e6e4c8e9afcb25121064896bd2a",
+      "request_aad": "whombat-link-gateway v1 request 6aa2e862e73fe761 0f0e0d0c0b0a09080706050403020100 a0a1a2a3a4a5a6a7a8a9aaabacadaeaf",
+      "reply_aad": "whombat-link-gateway v1 response 6aa2e862e73fe761 0f0e0d0c0b0a09080706050403020100 a0a1a2a3a4a5a6a7a8a9aaabacadaeaf",
+      "request": "{\"op\":\"action\",\"action\":{\"action\":\"charge_limit\",\"care\":true,\"limit_percent\":80}}",
+      "request_box": "1lDdKT9tLjV3XKtyuH9eXOij+CAS8eI0uR8T2A/sXGm7H9aIBBXA10v2MACS8j7Cuz0yGSHviHxgK2BzxS79cCxjYbeDGPMpmYlAogkXC131gDI+jbnueVLl0YMxUAig2Q==",
+      "reply": "{\"op\":\"action\",\"result\":{\"outcome\":\"accepted\",\"id\":\"0f1e2d3c4b5a6978\"}}",
+      "reply_box": "msq4t0fab0e98Y0mPIsuEjOU+BFgxscWOPVq0k44tZHCQpHIZVYc09qrt3wMVo3j3mn/cqA4cdtpPV6OZp/BWJV/prSE49JN2+QF1XFOsd8wifwEmAYO"
+    },
+    {
+      "name": "guard",
+      "secret": "0123456789abcdeffedcba9876543210",
+      "key_id": "9a550d8dab9944f3",
+      "challenge": "5555555555555555aaaaaaaaaaaaaaaa",
+      "nonce": "1234567890abcdef1234567890abcdef",
+      "request_key": "041ce4141cec425f8b39ee7c33bc95de94b568270810687d518c9d0b2842ecd5",
+      "reply_key": "b3d62f5da98822ac1650a2bb7bb45ba2e2f394c672fcec72122988e1be16b3d9",
+      "request_aad": "whombat-link-gateway v1 request 9a550d8dab9944f3 5555555555555555aaaaaaaaaaaaaaaa 1234567890abcdef1234567890abcdef",
+      "reply_aad": "whombat-link-gateway v1 response 9a550d8dab9944f3 5555555555555555aaaaaaaaaaaaaaaa 1234567890abcdef1234567890abcdef",
+      "request": "{\"op\":\"guard\",\"hold_s\":180}",
+      "request_box": "2s9YfEg3TkxpEopc+lGsDJDtRijD8dzK00VetYNPD6y2tNyM+mGjKp0EeA==",
+      "reply": "{\"op\":\"guard\",\"guard\":{\"held\":true,\"remaining_s\":180}}",
+      "reply_box": "QD/0Yzody6VVtpm1CD0FjNjD+lxzzduiFnTMsYWn1HfuvLrKtlp18+HAuBOkkR+DJ9kyQIpFtfQhWnkmpnCIMpk3DGHWBw=="
+    },
+    {
+      "name": "refused",
+      "secret": "3f9a0c47b2e81d65a4c39e07d1f2b856",
+      "key_id": "6aa2e862e73fe761",
+      "challenge": "ffffffffffffffffffffffffffffffff",
+      "nonce": "00000000000000000000000000000000",
+      "request_key": "0f6b882f0a28534fab72f169b93bfa5e4d9816d778d77e1dd2dd007e7e257e60",
+      "reply_key": "1f018bdd962820c448c6a3c36ca70fbc48e5f33b7ab2adc5f55696d67cb86120",
+      "request_aad": "whombat-link-gateway v1 request 6aa2e862e73fe761 ffffffffffffffffffffffffffffffff 00000000000000000000000000000000",
+      "reply_aad": "whombat-link-gateway v1 response 6aa2e862e73fe761 ffffffffffffffffffffffffffffffff 00000000000000000000000000000000",
+      "request": "{\"op\":\"forget\"}",
+      "request_box": "kt4lIqPoBfya+0/fBDei/B94aPgFf+Fkpyrp9zhEFA==",
+      "reply": "{\"op\":\"error\",\"error\":\"unsupported_op\"}",
+      "reply_box": "s+UVx2R9QSr0w7KeVwu5fOuapVUmsngVB9qdgH95iEyqKQ1OMCOoruWqUB7nhy6DaeTngniMNw=="
+    }
+  ],
+  "must_not_open": [
+    {
+      "name": "another secret",
+      "direction": "request",
+      "secret": "0123456789abcdeffedcba9876543210",
+      "challenge": "00112233445566778899aabbccddeeff",
+      "nonce": "ffeeddccbbaa99887766554433221100",
+      "box": "X/eWM8Ags3VPwvP5KqOO8mRANMCPOvYUxG4+Ud49uA=="
+    },
+    {
+      "name": "request sent back as a reply",
+      "direction": "response",
+      "secret": "3f9a0c47b2e81d65a4c39e07d1f2b856",
+      "challenge": "00112233445566778899aabbccddeeff",
+      "nonce": "ffeeddccbbaa99887766554433221100",
+      "box": "X/eWM8Ags3VPwvP5KqOO8mRANMCPOvYUxG4+Ud49uA=="
+    },
+    {
+      "name": "reply sent back as a request",
+      "direction": "request",
+      "secret": "3f9a0c47b2e81d65a4c39e07d1f2b856",
+      "challenge": "00112233445566778899aabbccddeeff",
+      "nonce": "ffeeddccbbaa99887766554433221100",
+      "box": "c7BNs2pU+ZYfyuCPhQcwLA1/7BLRElpjaIwAxBXQhifxwrQ8mImSv9xTtCMVL3MG0+nFGle2XPfx5WR5ONhk9dYwapcckL+poMQgDB9n+8yJKHnasX3XN9NsnZ8ZIklsrw9pViBOi+mbIAbk3XsDSLKkgJ8Xa+dkAuB3MObpN3eqsh/xMSDIoCc6KSQCafxiBim0rdS7JN6g7ye7XuOvaX7pqAjZe9Ih20eEMuS2RhXCPPs5fzroSG1/smcBcZ42iVwXUooV9edlbdueNUs2suX4DCcN1soYh9UqWDQ3QVv94HqQqdJmaXi1+V8HHdS6g8lHjGL5KwMTuOKV2OTzKH2hFPbo8M6i4wr2iVQMZmrpo6WoEfwusMUGcAt95+USy8jCho0Yv4t3Ex0c7leZS/zLaS4ttqFkLTEEGjPbGf2/rprVUVFoej3VVnHZZqu1MzDMyzHdhStd+KCBDzbwFPF8ZdE3zqrRL4fQ5zxy7IsupYbNtZNbO1fIEfS0X4G1+DiAFbeaRwUAzCBaQ8ZCbu5fT8S91VjnlfLclOK2C9rumIDkaAOcb9HJMYPfVu/OrEO50Wbif2PUHe5cdzXoc0uNvGS6FBkg8fCaokITIpd+9POzCj/ugLQj2QUVLfjc2JBLy+ihsd3UZx5WrXTQSBEL55FRJyJYiOWR51biPmw0A1VPetTf/KNgftRhlWsGcgbzB7uPhs5OkvgomJFwJK8ayCqO1ruWKGxIGQWvCAM4BMZ5qu4kqma3ntFnvM3T2vbY5uZRKP/xr46yT4eVQ1TrF9L9D3i5a8P9TroqGDH7sW3D7RhrSE9zmU+eqIjwQuuUBAQAGm559ddK/87KKq2gmpg6fmu5fZ9qTet27V0YA24LACVKzmkOz5SMoSdXaZwqjQlY82oNjIJZDcKprgIEitaQ1dBJAG+vpGkgeZkaAo9QfoxmrG5g6Zjn93JpqC4UmWnsleGp5gz+Zcsk+quuer1bPMVgLvlk51VgPxDsfjoI4qB5FSjmPRTUy+KHAJR5ALRrr+zPS/0JSVl26vI9Mo9e/OnQiUYU3nNF1Guo7LQKAUSjn1cf/YUnD1JSxO9CJmIWUEI/8r8XNnEw6TSrwlMsacmThWRwcORBU+cqtB8aw/TUDLuHFQy4pMQd"
+    },
+    {
+      "name": "another challenge",
+      "direction": "request",
+      "secret": "3f9a0c47b2e81d65a4c39e07d1f2b856",
+      "challenge": "0f0e0d0c0b0a09080706050403020100",
+      "nonce": "ffeeddccbbaa99887766554433221100",
+      "box": "X/eWM8Ags3VPwvP5KqOO8mRANMCPOvYUxG4+Ud49uA=="
+    },
+    {
+      "name": "another nonce",
+      "direction": "request",
+      "secret": "3f9a0c47b2e81d65a4c39e07d1f2b856",
+      "challenge": "00112233445566778899aabbccddeeff",
+      "nonce": "a0a1a2a3a4a5a6a7a8a9aaabacadaeaf",
+      "box": "X/eWM8Ags3VPwvP5KqOO8mRANMCPOvYUxG4+Ud49uA=="
+    },
+    {
+      "name": "an old reply in a new exchange",
+      "direction": "response",
+      "secret": "3f9a0c47b2e81d65a4c39e07d1f2b856",
+      "challenge": "00112233445566778899aabbccddeeff",
+      "nonce": "a0a1a2a3a4a5a6a7a8a9aaabacadaeaf",
+      "box": "c7BNs2pU+ZYfyuCPhQcwLA1/7BLRElpjaIwAxBXQhifxwrQ8mImSv9xTtCMVL3MG0+nFGle2XPfx5WR5ONhk9dYwapcckL+poMQgDB9n+8yJKHnasX3XN9NsnZ8ZIklsrw9pViBOi+mbIAbk3XsDSLKkgJ8Xa+dkAuB3MObpN3eqsh/xMSDIoCc6KSQCafxiBim0rdS7JN6g7ye7XuOvaX7pqAjZe9Ih20eEMuS2RhXCPPs5fzroSG1/smcBcZ42iVwXUooV9edlbdueNUs2suX4DCcN1soYh9UqWDQ3QVv94HqQqdJmaXi1+V8HHdS6g8lHjGL5KwMTuOKV2OTzKH2hFPbo8M6i4wr2iVQMZmrpo6WoEfwusMUGcAt95+USy8jCho0Yv4t3Ex0c7leZS/zLaS4ttqFkLTEEGjPbGf2/rprVUVFoej3VVnHZZqu1MzDMyzHdhStd+KCBDzbwFPF8ZdE3zqrRL4fQ5zxy7IsupYbNtZNbO1fIEfS0X4G1+DiAFbeaRwUAzCBaQ8ZCbu5fT8S91VjnlfLclOK2C9rumIDkaAOcb9HJMYPfVu/OrEO50Wbif2PUHe5cdzXoc0uNvGS6FBkg8fCaokITIpd+9POzCj/ugLQj2QUVLfjc2JBLy+ihsd3UZx5WrXTQSBEL55FRJyJYiOWR51biPmw0A1VPetTf/KNgftRhlWsGcgbzB7uPhs5OkvgomJFwJK8ayCqO1ruWKGxIGQWvCAM4BMZ5qu4kqma3ntFnvM3T2vbY5uZRKP/xr46yT4eVQ1TrF9L9D3i5a8P9TroqGDH7sW3D7RhrSE9zmU+eqIjwQuuUBAQAGm559ddK/87KKq2gmpg6fmu5fZ9qTet27V0YA24LACVKzmkOz5SMoSdXaZwqjQlY82oNjIJZDcKprgIEitaQ1dBJAG+vpGkgeZkaAo9QfoxmrG5g6Zjn93JpqC4UmWnsleGp5gz+Zcsk+quuer1bPMVgLvlk51VgPxDsfjoI4qB5FSjmPRTUy+KHAJR5ALRrr+zPS/0JSVl26vI9Mo9e/OnQiUYU3nNF1Guo7LQKAUSjn1cf/YUnD1JSxO9CJmIWUEI/8r8XNnEw6TSrwlMsacmThWRwcORBU+cqtB8aw/TUDLuHFQy4pMQd"
+    },
+    {
+      "name": "a flipped bit",
+      "direction": "request",
+      "secret": "3f9a0c47b2e81d65a4c39e07d1f2b856",
+      "challenge": "00112233445566778899aabbccddeeff",
+      "nonce": "ffeeddccbbaa99887766554433221100",
+      "box": "XveWM8Ags3VPwvP5KqOO8mRANMCPOvYUxG4+Ud49uA=="
+    },
+    {
+      "name": "a cut tag",
+      "direction": "response",
+      "secret": "3f9a0c47b2e81d65a4c39e07d1f2b856",
+      "challenge": "00112233445566778899aabbccddeeff",
+      "nonce": "ffeeddccbbaa99887766554433221100",
+      "box": "c7BNs2pU+ZYfyuCPhQcwLA1/7BLRElpjaIwAxBXQhifxwrQ8mImSv9xTtCMVL3MG0+nFGle2XPfx5WR5ONhk9dYwapcckL+poMQgDB9n+8yJKHnasX3XN9NsnZ8ZIklsrw9pViBOi+mbIAbk3XsDSLKkgJ8Xa+dkAuB3MObpN3eqsh/xMSDIoCc6KSQCafxiBim0rdS7JN6g7ye7XuOvaX7pqAjZe9Ih20eEMuS2RhXCPPs5fzroSG1/smcBcZ42iVwXUooV9edlbdueNUs2suX4DCcN1soYh9UqWDQ3QVv94HqQqdJmaXi1+V8HHdS6g8lHjGL5KwMTuOKV2OTzKH2hFPbo8M6i4wr2iVQMZmrpo6WoEfwusMUGcAt95+USy8jCho0Yv4t3Ex0c7leZS/zLaS4ttqFkLTEEGjPbGf2/rprVUVFoej3VVnHZZqu1MzDMyzHdhStd+KCBDzbwFPF8ZdE3zqrRL4fQ5zxy7IsupYbNtZNbO1fIEfS0X4G1+DiAFbeaRwUAzCBaQ8ZCbu5fT8S91VjnlfLclOK2C9rumIDkaAOcb9HJMYPfVu/OrEO50Wbif2PUHe5cdzXoc0uNvGS6FBkg8fCaokITIpd+9POzCj/ugLQj2QUVLfjc2JBLy+ihsd3UZx5WrXTQSBEL55FRJyJYiOWR51biPmw0A1VPetTf/KNgftRhlWsGcgbzB7uPhs5OkvgomJFwJK8ayCqO1ruWKGxIGQWvCAM4BMZ5qu4kqma3ntFnvM3T2vbY5uZRKP/xr46yT4eVQ1TrF9L9D3i5a8P9TroqGDH7sW3D7RhrSE9zmU+eqIjwQuuUBAQAGm559ddK/87KKq2gmpg6fmu5fZ9qTet27V0YA24LACVKzmkOz5SMoSdXaZwqjQlY82oNjIJZDcKprgIEitaQ1dBJAG+vpGkgeZkaAo9QfoxmrG5g6Zjn93JpqC4UmWnsleGp5gz+Zcsk+quuer1bPMVgLvlk51VgPxDsfjoI4qB5FSjmPRTUy+KHAJR5ALRrr+zPS/0JSVl26vI9Mo9e/OnQiUYU3nNF1Guo7LQKAUSjn1cf/YUnD1JSxO9CJmIWUEI/8r8XNnEw6TSrwlMsacmThWRwcORBU+cqtB8aw/TUDLuHFQy4pMQ="
+    },
+    {
+      "name": "no ciphertext",
+      "direction": "request",
+      "secret": "3f9a0c47b2e81d65a4c39e07d1f2b856",
+      "challenge": "00112233445566778899aabbccddeeff",
+      "nonce": "ffeeddccbbaa99887766554433221100",
+      "box": "8mRANMCPOvYUxG4+Ud49uA=="
+    }
+  ]
+}

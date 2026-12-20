@@ -1,0 +1,14 @@
+{
+  "state": "invited",
+  "invitation_expires_at": "2033-05-18T03:38:20Z",
+  "switches": {
+    "calls": false,
+    "sms": false
+  },
+  "selected": {
+    "calls": true,
+    "sms": true
+  },
+  "calls": "off",
+  "sms": "off"
+}

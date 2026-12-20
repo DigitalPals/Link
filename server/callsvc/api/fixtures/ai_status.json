@@ -1,0 +1,11 @@
+{
+  "month": "2026-12",
+  "seconds": 120,
+  "estimated_cents": 10,
+  "issues": [
+    "openai_unavailable",
+    "transcription_stalled",
+    "summaries_failing",
+    "budget_warning"
+  ]
+}

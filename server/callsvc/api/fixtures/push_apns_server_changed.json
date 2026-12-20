@@ -1,0 +1,15 @@
+{
+  "aps": {
+    "alert": {
+      "title": "Quiet hours on",
+      "body": "Changed on another phone. Calls are silenced unless you allow Favourites."
+    },
+    "sound": "default",
+    "thread-id": "server"
+  },
+  "v": 1,
+  "kind": "server.changed",
+  "server_change": "quiet_hours_on",
+  "expires_at": 1796940245,
+  "sent_at_ms": 1796936645123
+}

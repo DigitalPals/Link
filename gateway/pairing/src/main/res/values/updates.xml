@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Link Gateway updating itself through Link (contract README, "Updates"). Fixed words only. -->
+<resources>
+    <!-- Status, This Pixel: the Updates line. %1$s is a version name such as 0.12.0. -->
+    <string name="px_updates">Updates</string>
+    <string name="px_upd_test">Developer build · updated by hand</string>
+    <string name="px_upd_never">Not checked yet</string>
+    <string name="px_upd_current">Up to date · %1$s</string>
+    <string name="px_upd_unreached">%1$s · Link didn’t answer at %2$s</string>
+    <string name="px_upd_downloading">Downloading %1$s · %2$d%%</string>
+    <string name="px_upd_ready">%1$s ready · installs once Link Gateway is closed, with no call or text under way</string>
+    <string name="px_upd_allow">%1$s ready · allow updates in Recovery</string>
+    <string name="px_upd_installing">Installing %1$s</string>
+    <string name="px_upd_needs_you">%1$s ready · confirm it in Android’s prompt</string>
+    <string name="px_upd_download">Couldn’t download %1$s · tries again within the hour</string>
+    <string name="px_upd_damaged">Download of %1$s was damaged and deleted · tries again within the hour</string>
+    <string name="px_upd_wrong_app">%1$s on Link isn’t this app’s build · deleted</string>
+    <string name="px_upd_signer">%1$s on Link has another signing key · deleted</string>
+    <string name="px_upd_storage">Couldn’t save %1$s · tries again within the hour</string>
+    <string name="px_upd_installer">Android didn’t install %1$s · tries again within the hour</string>
+
+    <!-- Recovery: Android's “Install unknown apps” for Link Gateway. -->
+    <string name="rec_updates_title">Allow updates</string>
+    <string name="rec_updates_text">So Link Gateway can install its own updates from Link while no call or text is under way. Android calls this “Install unknown apps”.</string>
+
+    <!-- Status report. -->
+    <string name="rp_updates">Updates: %1$s</string>
+
+    <!-- The status notice, when an update waits for the owner. -->
+    <string name="nt_update_title">Link Gateway update waiting</string>
+    <string name="nt_update_allow">An update is ready. Open Link Gateway and allow it to install updates.</string>
+    <string name="nt_update_confirm">An update is ready. Open Link Gateway to confirm it.</string>
+</resources>

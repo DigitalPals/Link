@@ -1,0 +1,55 @@
+# Link AI transcription and summary worker in the link-ai container.
+# Installs via deploy/link-ai/install.sh from Proxmox; see docs/transcripts.md.
+[Unit]
+Description=Link AI transcription and summary worker
+Documentation=https://github.com/DigitalPals/Link/blob/main/docs/ai-container.md
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=link-ai
+Group=link-ai
+SupplementaryGroups=render
+ExecStart=/usr/local/bin/link-ai-worker run
+EnvironmentFile=/etc/link-ai/worker.env
+# Mesa RADV stores its Vulkan shader cache under $HOME/.cache.
+Environment=HOME=/var/lib/link-ai
+# Belt-and-suspenders: never memory-map a GGUF model on the Radeon 8060S.
+Environment=LLAMA_ARG_LOAD_MODE=none
+Environment=LLAMA_ARG_LAZY_MODE=off
+# The worker bearer token lives root-only (0600) in /etc/link-ai/worker-token
+# and is passed read-only at $CREDENTIALS_DIRECTORY/worker-token.
+LoadCredential=worker-token:/etc/link-ai/worker-token
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+UMask=0077
+
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/var/lib/link-ai/work /var/lib/link-ai/.cache
+ReadOnlyPaths=/var/lib/link-ai/models /opt/link-ai
+# Keep PrivateDevices=no so the worker can open /dev/dri/renderD128 (the only
+# host device passed into link-ai, owned by group render). MemoryDenyWriteExecute
+# is omitted because Mesa RADV Vulkan shader compilation uses executable maps.
+PrivateDevices=no
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+AmbientCapabilities=
+
+[Install]
+WantedBy=multi-user.target

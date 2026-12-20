@@ -1,0 +1,35 @@
+{
+  "version": 0,
+  "time_zone": "Europe/Amsterdam",
+  "quiet_hours": {
+    "mode": "off",
+    "from": "22:00",
+    "until": "07:00",
+    "active": false
+  },
+  "battery_care": {
+    "enabled": true,
+    "limit_percent": 80
+  },
+  "transcripts": {
+    "enabled": false
+  },
+  "receptionist": {
+    "enabled": false,
+    "answer_after_s": 15,
+    "during_quiet_hours": true,
+    "voice": "cedar",
+    "available": false,
+    "spam_to_assistant": true
+  },
+  "ai": {
+    "favourites_break_quiet": false,
+    "known_numbers": [],
+    "favourites_rule": "normal",
+    "known_rule": "normal",
+    "unknown_rule": "normal",
+    "retention_days": 90,
+    "budget_cents": 0,
+    "rate_cents_per_minute": 0
+  }
+}

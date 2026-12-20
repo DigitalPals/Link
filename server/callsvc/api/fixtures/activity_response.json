@@ -1,0 +1,74 @@
+{
+  "events": [
+    {
+      "id": "212",
+      "at": "2026-12-15T09:41:07Z",
+      "kind": "server_restart",
+      "by": "Galaxy Z Fold8",
+      "target": "asterisk"
+    },
+    {
+      "id": "211",
+      "at": "2026-12-15T09:12:44Z",
+      "kind": "receptionist_changed",
+      "by": "iPhone"
+    },
+    {
+      "id": "210",
+      "at": "2026-12-15T08:47:30Z",
+      "kind": "gateway_command",
+      "command": "test_call",
+      "outcome": "answered",
+      "by": "Galaxy Z Fold8"
+    },
+    {
+      "id": "209",
+      "at": "2026-12-15T03:02:19Z",
+      "kind": "backup_ok",
+      "outcome": "ok"
+    },
+    {
+      "id": "208",
+      "at": "2026-12-14T22:30:51Z",
+      "kind": "line_restored",
+      "issue": "trunk_unregistered"
+    },
+    {
+      "id": "207",
+      "at": "2026-12-14T22:29:03Z",
+      "kind": "line_down",
+      "issue": "trunk_unregistered"
+    },
+    {
+      "id": "206",
+      "at": "2026-12-14T21:15:00Z",
+      "kind": "gateway_updated",
+      "version": "0.9.4",
+      "previous_version": "0.9.3"
+    },
+    {
+      "id": "205",
+      "at": "2026-12-14T21:14:12Z",
+      "kind": "gateway_sms_on"
+    },
+    {
+      "id": "204",
+      "at": "2026-12-14T20:58:36Z",
+      "kind": "phone_added",
+      "phone": "iPhone",
+      "by": "Galaxy Z Fold8"
+    },
+    {
+      "id": "203",
+      "at": "2026-12-14T20:40:02Z",
+      "kind": "server_started",
+      "version": "0.31.0"
+    },
+    {
+      "id": "202",
+      "at": "2026-12-14T20:12:40Z",
+      "kind": "gateway_call_missed"
+    }
+  ],
+  "more": true
+}

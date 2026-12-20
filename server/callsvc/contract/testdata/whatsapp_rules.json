@@ -1,0 +1,327 @@
+{
+  "description": "Vectors for contract.ValidateWhatsAppText and contract.NormalizeWhatsAppNumber (docs/call-service-api.md 4.20), run by the Go, Kotlin and Swift code. text: the input is \"a\" repeated pad times (0 when absent) followed by in. Exactly one of want and problem is set: want is what follows the padding in the text as it will be sent (line endings normalised, nothing trimmed); problem is empty, too_long or unsupported. Characters count as Unicode scalar values, at most 1000. Checks in order: invalid UTF-8 or a lone surrogate is unsupported; CRLF and CR become LF; a control character other than tab and LF (U+0000-U+001F, U+007F-U+009F) or U+FFFD is unsupported; only White_Space characters is empty; more than 1000 is too_long. numbers: want is the E.164 number, or null when the input is refused. The number is at most 32 bytes; \"(0)\" is dropped, then spaces, U+00A0, '-', '.', '/', '(' and ')' are ignored; '+' only first; a leading 00 means +; a single leading 0 means +31; anything else without + is refused; the result is + and 8 to 15 digits, the first 1-9.",
+  "text": [
+    {
+      "about": "plain text",
+      "in": "On my way",
+      "want": "On my way",
+      "problem": null
+    },
+    {
+      "about": "emoji are fine",
+      "in": "Deal 🙌",
+      "want": "Deal 🙌",
+      "problem": null
+    },
+    {
+      "about": "a family emoji is five scalars",
+      "in": "👨‍👩‍👧",
+      "want": "👨‍👩‍👧",
+      "problem": null
+    },
+    {
+      "about": "flags, skin tones and keycaps",
+      "in": "🇳🇱 👍🏽 1️⃣",
+      "want": "🇳🇱 👍🏽 1️⃣",
+      "problem": null
+    },
+    {
+      "about": "accents and other scripts",
+      "in": "Café, Ελληνικά, 日本語, עברית",
+      "want": "Café, Ελληνικά, 日本語, עברית",
+      "problem": null
+    },
+    {
+      "about": "CRLF becomes LF",
+      "in": "line one\r\nline two",
+      "want": "line one\nline two",
+      "problem": null
+    },
+    {
+      "about": "a lone CR becomes LF",
+      "in": "a\rb",
+      "want": "a\nb",
+      "problem": null
+    },
+    {
+      "about": "tabs and LF stay",
+      "in": "a\tb\nc",
+      "want": "a\tb\nc",
+      "problem": null
+    },
+    {
+      "about": "nothing is trimmed",
+      "in": "  hi  ",
+      "want": "  hi  ",
+      "problem": null
+    },
+    {
+      "about": "zero-width joiner and variation selectors are fine",
+      "in": "a‍b️",
+      "want": "a‍b️",
+      "problem": null
+    },
+    {
+      "about": "bidi controls are fine",
+      "in": "‫שלום‬",
+      "want": "‫שלום‬",
+      "problem": null
+    },
+    {
+      "about": "empty",
+      "in": "",
+      "want": null,
+      "problem": "empty"
+    },
+    {
+      "about": "only spaces",
+      "in": "   ",
+      "want": null,
+      "problem": "empty"
+    },
+    {
+      "about": "only line breaks",
+      "in": "\r\n\n\r",
+      "want": null,
+      "problem": "empty"
+    },
+    {
+      "about": "only no-break and ideographic spaces",
+      "in": " 　  ",
+      "want": null,
+      "problem": "empty"
+    },
+    {
+      "about": "a zero-width space is not White_Space",
+      "in": "​",
+      "want": "​",
+      "problem": null
+    },
+    {
+      "about": "NUL",
+      "in": "a\u0000b",
+      "want": null,
+      "problem": "unsupported"
+    },
+    {
+      "about": "vertical tab is a control character",
+      "in": "a\u000bb",
+      "want": null,
+      "problem": "unsupported"
+    },
+    {
+      "about": "escape",
+      "in": "\u001b[31m",
+      "want": null,
+      "problem": "unsupported"
+    },
+    {
+      "about": "DEL",
+      "in": "a",
+      "want": null,
+      "problem": "unsupported"
+    },
+    {
+      "about": "a C1 control",
+      "in": "ab",
+      "want": null,
+      "problem": "unsupported"
+    },
+    {
+      "about": "the replacement character",
+      "in": "a�",
+      "want": null,
+      "problem": "unsupported"
+    },
+    {
+      "about": "a control character wins over blank",
+      "in": " \f ",
+      "want": null,
+      "problem": "unsupported"
+    },
+    {
+      "about": "exactly 1000 characters",
+      "pad": 999,
+      "in": "b",
+      "want": "b",
+      "problem": null
+    },
+    {
+      "about": "1001 characters",
+      "pad": 1000,
+      "in": "b",
+      "want": null,
+      "problem": "too_long"
+    },
+    {
+      "about": "999 letters and one emoji: 1000 scalars",
+      "pad": 999,
+      "in": "👍",
+      "want": "👍",
+      "problem": null
+    },
+    {
+      "about": "998 letters and a thumbs up with a skin tone: 1000 scalars",
+      "pad": 998,
+      "in": "👍🏽",
+      "want": "👍🏽",
+      "problem": null
+    },
+    {
+      "about": "999 letters and a thumbs up with a skin tone: 1001 scalars",
+      "pad": 999,
+      "in": "👍🏽",
+      "want": null,
+      "problem": "too_long"
+    },
+    {
+      "about": "CRLF counts once after normalising",
+      "pad": 998,
+      "in": "\r\nb",
+      "want": "\nb",
+      "problem": null
+    }
+  ],
+  "numbers": [
+    {
+      "about": "E.164",
+      "in": "+31612345678",
+      "want": "+31612345678"
+    },
+    {
+      "about": "spaces",
+      "in": "+31 6 1234 5678",
+      "want": "+31612345678"
+    },
+    {
+      "about": "dashes, dots, slashes and parentheses",
+      "in": "+31 (6) 12-34.56/78",
+      "want": "+31612345678"
+    },
+    {
+      "about": "a trunk zero in parentheses",
+      "in": "+31 (0)6 1234 5678",
+      "want": "+31612345678"
+    },
+    {
+      "about": "no-break spaces",
+      "in": "+31 6 12345678",
+      "want": "+31612345678"
+    },
+    {
+      "about": "00 prefix",
+      "in": "0031 6 12345678",
+      "want": "+31612345678"
+    },
+    {
+      "about": "Dutch national mobile",
+      "in": "06 1234 5678",
+      "want": "+31612345678"
+    },
+    {
+      "about": "Dutch national landline",
+      "in": "020 123 4567",
+      "want": "+31201234567"
+    },
+    {
+      "about": "Belgium",
+      "in": "+32 470 12 34 56",
+      "want": "+32470123456"
+    },
+    {
+      "about": "United Kingdom with 00",
+      "in": "0044 7700 900123",
+      "want": "+447700900123"
+    },
+    {
+      "about": "United States",
+      "in": "+1 (202) 555-0143",
+      "want": "+12025550143"
+    },
+    {
+      "about": "15 digits",
+      "in": "+123456789012345",
+      "want": "+123456789012345"
+    },
+    {
+      "about": "8 digits",
+      "in": "+12345678",
+      "want": "+12345678"
+    },
+    {
+      "about": "16 digits",
+      "in": "+1234567890123456",
+      "want": null
+    },
+    {
+      "about": "7 digits",
+      "in": "+1234567",
+      "want": null
+    },
+    {
+      "about": "no country",
+      "in": "612345678",
+      "want": null
+    },
+    {
+      "about": "country code 0",
+      "in": "+0612345678",
+      "want": null
+    },
+    {
+      "about": "000 is 00 and a country code 0",
+      "in": "000612345678",
+      "want": null
+    },
+    {
+      "about": "a plus inside",
+      "in": "+31+612345678",
+      "want": null
+    },
+    {
+      "about": "letters",
+      "in": "+31 6 CALL ME",
+      "want": null
+    },
+    {
+      "about": "a JID is never a number",
+      "in": "31612345678@s.whatsapp.net",
+      "want": null
+    },
+    {
+      "about": "a group id is never a number",
+      "in": "120363012345678901@g.us",
+      "want": null
+    },
+    {
+      "about": "empty",
+      "in": "",
+      "want": null
+    },
+    {
+      "about": "only spaces",
+      "in": "   ",
+      "want": null
+    },
+    {
+      "about": "a lone plus",
+      "in": "+",
+      "want": null
+    },
+    {
+      "about": "over 32 bytes",
+      "in": "+31 6 1 2 3 4 5 6 7 8 . . . . . . .",
+      "want": null
+    },
+    {
+      "about": "a full-width digit",
+      "in": "+31６12345678",
+      "want": null
+    },
+    {
+      "about": "a tab is no separator",
+      "in": "+31\t612345678",
+      "want": null
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "v": "1",
+  "kind": "call.ended",
+  "call_id": "7c8d9e0f-1a2b-4c3d-8e4f-5a6b7c8d9e0f",
+  "reason": "assistant",
+  "expires_at": "1796936365",
+  "sent_at_ms": "1796936305456"
+}

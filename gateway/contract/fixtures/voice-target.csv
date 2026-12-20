@@ -1,0 +1,21 @@
+case,user,allowed
+mobile,+31612345678,true
+landline,+31201234567,true
+business,+31851234567,true
+service,+31881234567,true
+free_short,+318001234,true
+free_long,+318001234567,true
+voicemail,1233,true
+emergency,112,false
+emergency_alt,911,false
+emergency_prefixed,+31112,false
+premium,+31900123456,false
+foreign,+441234567890,false
+feature,*21#,false
+national,0612345678,false
+formatted,+31 6 12345678,false
+uri,+31612345678;user=phone,false
+escaped,%2B31612345678,false
+join,attach0123456789abcdef0123456789abcdef,false
+inbound,link-incoming,false
+empty,,false

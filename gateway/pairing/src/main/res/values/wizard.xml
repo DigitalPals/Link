@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The setup wizard, Setup's step list, and the After a restart record (docs/design/gateway-wizard). -->
+<resources>
+    <!-- Frame -->
+    <string name="wz_step">Step %1$d of 7</string>
+    <string name="wz_step_optional">Step %1$d of 7 · optional</string>
+    <string name="wz_step_spoken">Step %1$d of 7, %2$s</string>
+    <string name="wz_start">Start</string>
+    <string name="wz_finish">Finish</string>
+    <string name="wz_skip_now">Skip for now</string>
+    <string name="wz_skip_rest">Skip the rest</string>
+    <string name="wz_texts_only">Texts only</string>
+    <string name="wz_type">Type it instead</string>
+    <string name="wz_scan_instead">Scan instead</string>
+
+    <!-- The seven steps -->
+    <string name="wz_s_root">Root access</string>
+    <string name="wz_s_permissions">Permissions</string>
+    <string name="wz_s_battery">Battery</string>
+    <string name="wz_s_start">Start by itself</string>
+    <string name="wz_s_sim">SIM and home Wi-Fi</string>
+    <string name="wz_s_scan">Scan the code</string>
+    <string name="wz_s_test">Check compatibility</string>
+    <string name="wz_l_root">Call audio without Shizuku</string>
+    <string name="wz_l_permissions">Phone, calls, texts, notifications</string>
+    <string name="wz_l_battery">Run without battery limits</string>
+    <string name="wz_l_start">After a restart, also while locked</string>
+    <string name="wz_l_sim">The SIM for your number</string>
+    <string name="wz_l_scan">From the Link app on your phone</string>
+    <string name="wz_l_test">Calls, texts and more · optional</string>
+
+    <!-- Welcome -->
+    <string name="wz_welcome_title">Set up Link Gateway</string>
+    <string name="wz_welcome_text">Link uses this phone’s SIM for calls, texts or both. You choose which features to turn on.</string>
+    <string name="wz_welcome_note">Have your phone with the Link app at hand. Both on the home Wi-Fi, with Tailscale off.</string>
+
+    <!-- 1 Root access -->
+    <string name="wz_root_text">Root lets Gateway try to handle call audio and resume calls after a restart. Your phone app stays the default. Texts never need root.</string>
+    <string name="wz_root_use">Use root</string>
+    <string name="wz_root_use_line">Check access with your root manager</string>
+    <string name="wz_root_use_none">Root not detected</string>
+    <string name="wz_root_shizuku">Use Shizuku instead</string>
+    <string name="wz_root_shizuku_line">Start it by hand after every restart</string>
+    <string name="wz_root_texts_line">No calls through this phone</string>
+    <string name="wz_root_asking_title">Waiting for your root manager</string>
+    <string name="wz_root_asking">Allow Link Gateway. If it asks how long, choose Forever.</string>
+    <string name="wz_root_works">The call helper runs as root. Check call control below and try a real call in step 7.</string>
+    <string name="wz_root_failed">Root didn’t start the call helper. Your root manager refused it, or this phone has no root. With KernelSU or APatch, allow Link Gateway in the manager first.</string>
+    <string name="wz_root_restart">If asking again doesn’t help, restart this phone, then ask again.</string>
+    <string name="wz_root_again">Ask root again</string>
+    <string name="wz_root_later">Change this later in Setup › Root access.</string>
+    <string name="wz_helper">Call helper</string>
+    <string name="wz_helper_root">Runs as root</string>
+    <string name="wz_control">Call control</string>
+    <string name="wz_control_text">Android hands calls to Link Gateway</string>
+    <string name="wz_phone_app">Phone app</string>
+    <string name="wz_phone_app_same">Your default phone app didn’t change</string>
+    <string name="wz_phone_app_changed">Your default phone app changed. Check it in Android’s settings.</string>
+    <string name="wz_phone_app_kept">Link Gateway never changes your default phone app</string>
+    <string name="wz_chip_set">Set</string>
+    <string name="wz_chip_same">Same</string>
+    <string name="wz_chip_changed">Changed</string>
+    <string name="wz_chip_not_checked">Not checked</string>
+    <string name="wz_chip_running">Running</string>
+    <string name="wz_chip_not_running">Not running</string>
+    <string name="wz_chip_allowed">Allowed</string>
+    <string name="wz_chip_refused">Refused</string>
+    <string name="wz_using_shizuku">Using Shizuku</string>
+    <string name="wz_shizuku">Shizuku</string>
+    <string name="wz_shizuku_allow">Allow Link Gateway</string>
+    <string name="wz_shizuku_allow_line">In Shizuku’s prompt</string>
+    <string name="wz_shizuku_control">Set it once from a private shell:</string>
+    <string name="wz_shizuku_warn">After every restart, start Shizuku by hand. Calls wait until you do.</string>
+    <string name="wz_allow">Allow</string>
+    <string name="wz_texts_only_text">No calls through this phone. You can add root or Shizuku later in Setup.</string>
+
+    <!-- 2 Permissions -->
+    <string name="wz_perm_text">Android asks you for each one. Link never receives the SIM’s number.</string>
+    <string name="wz_perm_phone">Phone access</string>
+    <string name="wz_perm_phone_line">Find the SIM for your number</string>
+    <string name="wz_perm_calls">Calls</string>
+    <string name="wz_perm_calls_line">Place calls and check the SIM’s calling account</string>
+    <string name="wz_perm_texts">Texts</string>
+    <string name="wz_perm_texts_line">Send and receive texts</string>
+    <string name="wz_perm_notifications">Notifications</string>
+    <string name="wz_perm_notifications_line">Tell you when something needs you · Recommended</string>
+    <string name="wz_perm_refused">Android won’t ask again. Allow it in app settings.</string>
+    <string name="wz_allow_all">Allow all</string>
+    <string name="wz_perm_phone_needed">Continue needs phone access: it finds the SIM for your number.</string>
+    <string name="wz_perm_calls_off">Calls stay off until you allow them.</string>
+    <string name="wz_perm_texts_off">Texts stay off until you allow them.</string>
+
+    <!-- 3 Battery -->
+    <string name="wz_battery_text">Android stops apps it thinks are idle. Link Gateway has to stay ready for calls, so it runs without battery limits. Keep this phone on its charger.</string>
+    <string name="wz_battery_optimisation">Battery optimisation</string>
+    <string name="wz_battery_optimisation_off">Off</string>
+    <string name="wz_battery_optimisation_on">On · Android may stop Link Gateway</string>
+    <string name="wz_battery_background">Background use</string>
+    <string name="wz_battery_background_ok">Allowed</string>
+    <string name="wz_battery_background_restricted">Restricted · Android may stop Link Gateway</string>
+    <string name="wz_battery_allow">Allow unrestricted battery use</string>
+    <string name="wz_battery_settings">Open battery settings</string>
+    <string name="wz_chip_off">Off</string>
+    <string name="wz_chip_on">On</string>
+    <string name="wz_chip_restricted">Restricted</string>
+
+    <!-- 4 Start by itself -->
+    <string name="wz_start_text">Link Gateway starts after a restart and keeps running in the background, also while the screen is locked.</string>
+    <string name="wz_start_switch">Start after a restart and keep running</string>
+    <string name="wz_start_when">What comes back when</string>
+    <string name="wz_when_boot">Before anyone unlocks it</string>
+    <string name="wz_when_unlock">After the first unlock</string>
+    <string name="wz_when_locked">Screen locked</string>
+    <string name="wz_root_boot">Check that calls resume by themselves</string>
+    <string name="wz_root_unlock">Texts too. Android holds texts until then</string>
+    <string name="wz_both_locked">Calls and texts keep working</string>
+    <string name="wz_shizuku_boot">Nothing yet. Shizuku can’t start before an unlock</string>
+    <string name="wz_shizuku_unlock">Texts work again. Calls wait until you start Shizuku</string>
+    <string name="wz_texts_boot">Nothing yet</string>
+    <string name="wz_texts_unlock">Texts work again</string>
+    <string name="wz_texts_locked">Texts keep working</string>
+    <string name="wz_chip_calls">Calls</string>
+    <string name="wz_chip_texts">Texts</string>
+    <string name="wz_chip_both">Both</string>
+    <string name="wz_chip_none">None</string>
+    <string name="wz_start_note">While it runs, a quiet notice stays in the notification shade. Android requires it.</string>
+    <string name="wz_standby_section">When the screen is off</string>
+    <string name="wz_standby_switch">Stay awake while plugged in</string>
+    <string name="wz_standby_off">Off. Turn it on only after Link’s watch has measured how long this phone sleeps.</string>
+    <string name="wz_standby_needs_start">Turn on Start by itself first.</string>
+    <string name="wz_standby_on">On</string>
+    <string name="wz_standby_awake">On · keeping this phone awake while it’s plugged in</string>
+    <string name="wz_standby_not_paired">On · waits until this phone is paired</string>
+    <string name="wz_standby_unplugged">On · paused while this phone runs on battery</string>
+    <string name="wz_standby_hot">On · paused until this phone cools down</string>
+    <string name="wz_standby_unknown">On · paused: no battery reading</string>
+    <string name="wz_standby_unavailable">On · Android doesn’t allow it</string>
+    <string name="wz_standby_note">The screen stays off, but this phone uses more power and runs warmer. It sleeps again as soon as it gets hot, is unplugged or you turn this off.</string>
+
+    <!-- 5 SIM and home Wi-Fi -->
+    <string name="wz_wifi">Home Wi-Fi</string>
+    <string name="wz_wifi_ok">Connected with a home address</string>
+    <string name="wz_wifi_off">Not on Wi-Fi</string>
+    <string name="wz_wifi_vpn">This network gives no home address. Turn off any VPN.</string>
+    <string name="wz_sim_section">SIM for your number</string>
+    <string name="wz_sim_phone">Allow phone access first: it lists this phone’s SIMs.</string>
+    <string name="wz_sim_pin">SIM PIN</string>
+    <string name="wz_sim_pin_off">Off · the SIM works after a restart without anyone typing a PIN</string>
+    <string name="wz_sim_pin_on">On · turn off the SIM PIN, or the SIM stays locked after a restart until someone types it</string>
+    <string name="wz_sim_pin_unknown">Not checked. If the SIM asks for a PIN when this phone starts, turn the PIN off.</string>
+    <string name="wz_open_security">Open security settings</string>
+    <string name="wz_sim_kept">Change the SIM or Link by pairing again in Recovery.</string>
+    <string name="wz_sim_paired">SIM %1$d · kept from your pairing</string>
+
+    <!-- 6 Scan the code -->
+    <string name="wz_scan_text">On your phone, open the Link app: Settings › Gateway › Add gateway. Point this phone at the code it shows.</string>
+    <string name="wz_camera_title">Allow the camera</string>
+    <string name="wz_camera_text">Link Gateway reads the code with this phone’s camera. It looks only for the code and saves no pictures.</string>
+    <string name="wz_camera_allow">Allow camera</string>
+    <string name="wz_camera_refused_title">Android won’t ask again</string>
+    <string name="wz_camera_refused">Allow the camera in app settings, or type the code instead.</string>
+    <string name="wz_looking">Looking for the code…</string>
+    <string name="wz_light_on">Turn the light on</string>
+    <string name="wz_light_off">Turn the light off</string>
+    <string name="wz_other_code">That isn’t a code from the Link app’s Add gateway screen. Point at the Link app.</string>
+    <string name="wz_camera_note">The camera works on this phone only. Nothing is saved or sent anywhere but Link.</string>
+    <string name="wz_scan_read">Code read. Asking Link…</string>
+    <string name="wz_confirm_title">Confirm in the Link app</string>
+    <string name="wz_confirm_banner">Code read. Link answered.</string>
+    <string name="wz_confirm_code">This phone’s code</string>
+    <string name="wz_confirm_text">The Link app now shows this phone’s name and a code. If all 16 characters match, tap Confirm there. If anything differs, choose Not my Pixel there.</string>
+    <string name="wz_paired_title">Paired with Link</string>
+    <string name="wz_paired_text">Link confirmed this phone. Calls and texts stay off until you turn each on in the Link app.</string>
+    <string name="wz_paired_link">Paired · connected</string>
+    <string name="wz_paired_link_waiting">Paired · waiting for Link</string>
+    <string name="wz_paired_sim">SIM %1$d selected</string>
+    <string name="wz_scan_again">Scan again</string>
+    <string name="wz_ran_out_title">This code ran out</string>
+    <string name="wz_ran_out">It works for five minutes. Make a new code in the Link app, then scan again.</string>
+    <string name="wz_no_answer_title">Link didn’t answer this phone</string>
+    <string name="wz_no_answer">Link answers only this phone’s reserved home address. Check that this phone is on the home Wi-Fi and that your home network keeps that address for it. Then make a new code in the Link app.</string>
+    <string name="wz_not_link_title">That wasn’t Link</string>
+    <string name="wz_not_link">The server at the code’s address isn’t the Link that made the code. Make a new code in the Link app.</string>
+    <string name="wz_once">The code works once, for five minutes. Nothing was paired.</string>
+    <string name="wz_camera_gone">This phone’s camera isn’t available. Type the code instead.</string>
+    <string name="wz_camera_stopped">The camera stopped. Scan again, or type the code instead.</string>
+    <string name="wz_camera_timeout">No code found in two minutes.</string>
+    <string name="wz_type_text">Type the invitation the Link app shows as text under Add gateway, with this phone’s own keyboard. Spaces and line breaks don’t matter.</string>
+
+    <!-- 7 Test call and text -->
+    <string name="wz_test_text">In the Link app, turn on Calls or Texts under Settings › Gateway. Try them below. This check never places calls, sends texts or restarts your phone.</string>
+    <string name="wz_on_at_link">On at Link</string>
+    <string name="wz_off_at_link">Off at Link</string>
+    <string name="wz_try_each">Try a call or text</string>
+    <string name="wz_call_out">Call out</string>
+    <string name="wz_call_out_line">From the Link app, call someone who agreed to help</string>
+    <string name="wz_call_in">Call in</string>
+    <string name="wz_call_in_line">From another phone, call your number</string>
+    <string name="wz_text_out">Text out</string>
+    <string name="wz_text_out_line">From the Link app, text someone who agreed to help</string>
+    <string name="wz_text_in">Text in</string>
+    <string name="wz_text_in_line">From another phone, text your number</string>
+    <string name="wz_worked_call">Audio data both ways · %1$s</string>
+    <string name="wz_in_call">In a call · waiting for audio data</string>
+    <string name="wz_in_call_from_phone">In a call · audio data from the phone</string>
+    <string name="wz_in_call_from_link">In a call · audio data from Link</string>
+    <string name="wz_sent">Sent</string>
+    <string name="wz_sent_delivered">Sent and delivered</string>
+    <string name="wz_passed">Passed to Link</string>
+    <string name="wz_no_answer_call">Didn’t work · no answer</string>
+    <string name="wz_one_way">Audio data one way only</string>
+    <string name="wz_not_sent">Didn’t work · not sent</string>
+    <string name="wz_not_passed">Didn’t work · not passed to Link</string>
+
+    <!-- Done -->
+    <string name="wz_done_title">Link Gateway is set up</string>
+    <string name="wz_done_text">Leave this phone on its charger. Check that Gateway comes back after a restart.</string>
+    <string name="wz_done_text_open">Keep Link Gateway open: it doesn’t start by itself after a restart.</string>
+    <string name="wz_done_access">Permissions and battery</string>
+    <string name="wz_done_access_ok">All allowed · unrestricted</string>
+    <string name="wz_done_access_needs">Something needs you in Setup</string>
+    <string name="wz_done_link">Link</string>
+    <string name="wz_done_link_sim">Paired · SIM %1$d</string>
+    <plurals name="wz_done_test">
+        <item quantity="one">%1$d of 4 observed</item>
+        <item quantity="other">%1$d of 4 observed</item>
+    </plurals>
+
+    <!-- Setup's list -->
+    <string name="wz_finish_title">Finish setup</string>
+    <plurals name="wz_finish_text">
+        <item quantity="one">%1$d step needs you. Calls and texts through Link keep working as before meanwhile.</item>
+        <item quantity="other">%1$d steps need you. Calls and texts through Link keep working as before meanwhile.</item>
+    </plurals>
+    <string name="wz_continue_setup">Continue setup</string>
+    <string name="wz_needs_you">Needs you</string>
+    <string name="wz_not_chosen">Not chosen yet</string>
+    <string name="wz_root_row_root">Call helper runs as root</string>
+    <string name="wz_root_row_failed">Root didn’t start the call helper</string>
+    <string name="wz_root_row_shizuku">Shizuku running</string>
+    <string name="wz_root_row_no_shizuku">Shizuku isn’t running</string>
+    <string name="wz_root_row_texts">Texts only · no calls</string>
+    <string name="wz_perm_row_ok">All allowed</string>
+    <string name="wz_perm_row_missing">Some aren’t allowed</string>
+    <string name="wz_battery_row_ok">Unrestricted</string>
+    <string name="wz_battery_row_needs">Android may stop Link Gateway</string>
+    <string name="wz_row_on">On</string>
+    <string name="wz_row_off">Off</string>
+    <string name="wz_scan_row">Paired with Link</string>
+    <string name="wz_scan_row_waiting">Waiting for you to confirm in the Link app</string>
+    <string name="wz_scan_row_again">Pair again in Recovery</string>
+    <string name="wz_test_row_done">Tried</string>
+    <string name="wz_test_row_not">Not tried · optional</string>
+
+    <!-- Status -->
+    <string name="px_start">Start by itself</string>
+    <string name="px_start_on">On · keeps working while locked</string>
+    <string name="px_start_off">Off · keep Link Gateway open</string>
+    <string name="note_keep_open_short">Keep Link Gateway open.</string>
+
+    <!-- Recovery › After a restart -->
+    <string name="ar_intro">Check whether Gateway started at boot and which features came back. A start after an app update doesn’t count.</string>
+    <string name="ar_started">Started by itself</string>
+    <string name="ar_started_before">%1$s · before the first unlock</string>
+    <string name="ar_started_after">%1$s · after the unlock</string>
+    <string name="ar_not_started">No start at boot recorded. Check Start by itself in Setup.</string>
+    <string name="ar_helper_root">Call helper as root</string>
+    <string name="ar_helper_root_ok">Running · call control set again</string>
+    <string name="ar_helper_root_running">Running · call control at the next check</string>
+    <string name="ar_helper_shizuku">Call helper through Shizuku</string>
+    <string name="ar_helper_shizuku_ok">Running</string>
+    <string name="ar_helper_off">Not running</string>
+    <string name="ar_helper_starting">Starting · your root manager may ask</string>
+    <string name="ar_helper_root_failed">Didn’t start · open Recovery to ask again</string>
+    <string name="ar_helper_root_shizuku">Not as root · Shizuku carries calls</string>
+    <string name="ar_helper_texts">No calls through this phone</string>
+    <string name="ar_calls">Calls</string>
+    <string name="ar_calls_since">Working since %1$s</string>
+    <string name="ar_calls_since_before">Working since %1$s · before the first unlock</string>
+    <string name="ar_off">Not working now</string>
+    <string name="ar_texts">Texts</string>
+    <string name="ar_texts_since">Working since the first unlock at %1$s</string>
+    <string name="ar_texts_since_plain">Working since %1$s</string>
+    <string name="ar_texts_wait">Wait for the first unlock</string>
+    <string name="ar_if_off">If something stays off</string>
+    <string name="ar_pin">The SIM asks for a PIN</string>
+    <string name="ar_pin_line">Type it, then turn the SIM PIN off</string>
+    <string name="ar_calls_off">Calls stay off</string>
+    <string name="ar_calls_off_line">Setup › Root access</string>
+    <string name="ar_nothing">Nothing started</string>
+    <string name="ar_nothing_line">Setup › Start by itself</string>
+</resources>

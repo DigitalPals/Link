@@ -1,0 +1,36 @@
+{
+  "version": 4,
+  "time_zone": "Europe/Amsterdam",
+  "quiet_hours": {
+    "mode": "scheduled",
+    "from": "22:30",
+    "until": "07:00",
+    "active": true,
+    "changes_at": "2033-05-18T05:00:00Z"
+  },
+  "battery_care": {
+    "enabled": true,
+    "limit_percent": 85
+  },
+  "transcripts": {
+    "enabled": true
+  },
+  "receptionist": {
+    "enabled": true,
+    "answer_after_s": 12,
+    "during_quiet_hours": false,
+    "voice": "cedar",
+    "available": true,
+    "spam_to_assistant": false
+  },
+  "ai": {
+    "favourites_break_quiet": false,
+    "known_numbers": [],
+    "favourites_rule": "normal",
+    "known_rule": "normal",
+    "unknown_rule": "normal",
+    "retention_days": 90,
+    "budget_cents": 0,
+    "rate_cents_per_minute": 0
+  }
+}

@@ -1,0 +1,5 @@
+<!-- Modified by DigitalPals for Link Gateway, 2026-12-16. See gateway/licenses/THIRD_PARTY_NOTICES.md. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Read the active tether's transport. Pairing declares the same permission. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+</manifest>

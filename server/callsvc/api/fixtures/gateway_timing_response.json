@@ -1,0 +1,27 @@
+{
+  "calls": [
+    {
+      "at": "2033-05-18T03:12:44Z",
+      "direction": "inbound",
+      "ring_ms": 820,
+      "audio_ms": 1400,
+      "jitter_ms": 12,
+      "gaps": 2
+    },
+    {
+      "at": "2033-05-18T02:58:10Z",
+      "direction": "outbound",
+      "ring_ms": 2950,
+      "audio_ms": 1100,
+      "jitter_ms": 9,
+      "gaps": 0
+    },
+    {
+      "at": "2033-05-18T01:40:31Z",
+      "direction": "inbound",
+      "ring_ms": 1310
+    }
+  ],
+  "median_audio_ms": 1250,
+  "median_jitter_ms": 10
+}

@@ -1,0 +1,8 @@
+{
+  "v": "1",
+  "kind": "assistant.answered",
+  "call_id": "9e0f1a2b-3c4d-4e5f-8a6b-7c8d9e0f1a2b",
+  "suspected_spam": "1",
+  "expires_at": "1796937304",
+  "sent_at_ms": "1796937004318"
+}

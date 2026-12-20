@@ -1,0 +1,6 @@
+{
+  "error": {
+    "code": "whatsapp_resync_required",
+    "message": "the cursor is from another store or too old; read the chats again"
+  }
+}

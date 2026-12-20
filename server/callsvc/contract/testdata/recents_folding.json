@@ -1,0 +1,216 @@
+{
+  "description": "Vectors for contract.FoldHistory, how the apps fold calls in a row into one Recents row. \"entries\" are HistoryEntry objects exactly as GET /v1/history returns them, newest first. \"groups\" lists the rows, each the call ids it holds, in order. Walk the entries in order: an entry joins the current row when its remote.number (presentation allowed, not empty), direction, outcome, device (which may be absent on both) and the calendar day of started_at in time_zone all equal those of the row's first entry; otherwise it starts a new row. Withheld and unavailable numbers never fold. end_reason, handled_by, answered_at and ended_at do not count.",
+  "time_zone": "Europe/Amsterdam",
+  "cases": [
+    {
+      "about": "no entries, no rows",
+      "entries": [],
+      "groups": []
+    },
+    {
+      "about": "one call is one row",
+      "entries": [
+        {"call_id": "00000000-0000-4000-8000-000000020001", "direction": "inbound", "outcome": "missed", "end_reason": "caller_cancelled", "device": "cleared", "remote": {"number": "+31612345678", "presentation": "allowed"}, "started_at": "2026-12-10T21:04:00Z", "ended_at": "2026-12-10T21:04:30Z"}
+      ],
+      "groups": [["00000000-0000-4000-8000-000000020001"]]
+    },
+    {
+      "about": "two missed calls in a row from one number fold",
+      "entries": [
+        {"call_id": "00000000-0000-4000-8000-000000030001", "direction": "inbound", "outcome": "missed", "end_reason": "caller_cancelled", "device": "cleared", "remote": {"number": "+31612345678", "presentation": "allowed"}, "started_at": "2026-12-10T21:04:00Z", "ended_at": "2026-12-10T21:04:30Z"},
+        {"call_id": "00000000-0000-4000-8000-000000030002", "direction": "inbound", "outcome": "missed", "end_reason": "caller_cancelled", "device": "cleared", "remote": {"number": "+31612345678", "presentation": "allowed"}, "started_at": "2026-12-10T20:58:00Z", "ended_at": "2026-12-10T20:58:30Z"}
+      ],
+      "groups": [["00000000-0000-4000-8000-000000030001", "00000000-0000-4000-8000-000000030002"]]
+    },
+    {
+      "about": "three missed calls in a row fold into one row",
+      "entries": [
+        {"call_id": "00000000-0000-4000-8000-000000040001", "direction": "inbound", "outcome": "missed", "end_reason": "caller_cancelled", "device": "cleared", "remote": {"number": "+31612345678", "presentation": "allowed"}, "started_at": "2026-12-10T21:04:00Z", "ended_at": "2026-12-10T21:04:30Z"},
+        {"call_id": "00000000-0000-4000-8000-000000040002", "direction": "inbound", "outcome": "missed", "end_reason": "caller_cancelled", "device": "cleared", "remote": {"number": "+31612345678", "presentation": "allowed"}, "started_at": "2026-12-10T20:58:00Z", "ended_at": "2026-12-10T20:58:30Z"},
+        {"call_id": "00000000-0000-4000-8000-000000040003", "direction": "inbound", "outcome": "missed", "end_reason": "timeout", "device": "cleared", "remote": {"number": "+31612345678", "presentation": "allowed"}, "started_at": "2026-12-10T09:15:00Z", "ended_at": "2026-12-10T09:15:30Z"}
+      ],
+      "groups": [["00000000-0000-4000-8000-000000040001", "00000000-0000-4000-8000-000000040002", "00000000-0000-4000-8000-000000040003"]]
+    },
+    {
+      "about": "the end reason does not count, only the outcome: a cancelled and a timed-out missed call fold",
+      "entries": [
+        {"call_id": "00000000-0000-4000-8000-000000050001", "direction": "inbound", "outcome": "missed", "end_reason": "caller_cancelled", "device": "cleared", "remote": {"number": "+31612345678", "presentation": "allowed"}, "started_at": "2026-12-10T21:04:00Z", "ended_at": "2026-12-10T21:04:30Z"},
+        {"call_id": "00000000-0000-4000-8000-000000050002", "direction": "inbound", "outcome": "missed", "end_reason": "timeout", "device": "cleared", "remote": {"number": "+31612345678", "presentation": "allowed"}, "started_at": "2026-12-10T20:58:00Z", "ended_at": "2026-12-10T20:59:00Z"}
+      ],
+      "groups": [["00000000-0000-4000-8000-000000050001", "00000000-0000-4000-8000-000000050002"]]
+    },
+    {
+      "about": "same number, different outcome: missed and answered do not fold",
+      "entries": [
+        {"call_id": "00000000-0000-4000-8000-000000060001", "direction": "inbound", "outcome": "missed", "end_reason": "caller_cancelled", "device": "cleared", "remote": {"number": "+31612345678", "presentation": "allowed"}, "started_at": "2026-12-10T21:04:00Z", "ended_at": "2026-12-10T21:04:30Z"},
+        {"call_id": "00000000-0000-4000-8000-000000060002", "direction": "inbound", "outcome": "answered", "end_reason": "completed", "device": "answered", "handled_by": {"device_id": "c4d5e6f7-0a1b-4c2d-8e3f-4a5b6c7d8e9f", "name": "Galaxy Z Fold8"}, "remote": {"number": "+31612345678", "presentation": "allowed"}, "started_at": "2026-12-10T20:58:00Z", "answered_at": "2026-12-10T20:58:05Z", "ended_at": "2026-12-10T21:01:00Z"}
+      ],
+      "groups": [["00000000-0000-4000-8000-000000060001"], ["00000000-0000-4000-8000-000000060002"]]
+    },
+    {
+      "about": "different numbers do not fold",
+      "entries": [
+        {"call_id": "00000000-0000-4000-8000-000000070001", "direction": "inbound", "outcome": "missed", "end_reason": "caller_cancelled", "device": "cleared", "remote": {"number": "+31612345678", "presentation": "allowed"}, "started_at": "2026-12-10T21:04:00Z", "ended_at": "2026-12-10T21:04:30Z"},
+        {"call_id": "00000000-0000-4000-8000-000000070002", "direction": "inbound", "outcome": "missed", "end_reason": "caller_cancelled", "device": "cleared", "remote": {"number": "+31201234567", "presentation": "allowed"}, "started_at": "2026-12-10T20:58:00Z", "ended_at": "2026-12-10T20:58:30Z"}
+      ],
+      "groups": [["00000000-0000-4000-8000-000000070001"], ["00000000-0000-4000-8000-000000070002"]]
+    },
+    {
+      "about": "another call in between breaks the fold",
+      "entries": [
+        {"call_id": "00000000-0000-4000-8000-000000080001", "direction": "inbound", "outcome": "missed", "end_reason": "caller_cancelled", "device": "cleared", "remote": {"number": "+31612345678", "presentation": "allowed"}, "started_at": "2026-12-10T21:04:00Z", "ended_at": "2026-12-10T21:04:30Z"},
+        {"call_id": "00000000-0000-4000-8000-000000080002", "direction": "inbound", "outcome": "missed", "end_reason": "caller_cancelled", "device": "cleared", "remote": {"number": "+31201234567", "presentation": "allowed"}, "started_at": "2026-12-10T20:58:00Z", "ended_at": "2026-12-10T20:58:30Z"},
+        {"call_id": "00000000-0000-4000-8000-000000080003", "direction": "inbound", "outcome": "missed", "end_reason": "caller_cancelled", "device": "cleared", "remote": {"number": "+31612345678", "presentation": "allowed"}, "started_at": "2026-12-10T20:51:00Z", "ended_at": "2026-12-10T20:51:30Z"}
+      ],
+      "groups": [["00000000-0000-4000-8000-000000080001"], ["00000000-0000-4000-8000-000000080002"], ["00000000-0000-4000-8000-000000080003"]]
+    },
+    {
+      "about": "folding starts again after the break",
+      "entries": [
+        {"call_id": "00000000-0000-4000-8000-000000090001", "direction": "inbound", "outcome": "missed", "end_reason": "caller_cancelled", "device": "cleared", "remote": {"number": "+31612345678", "presentation": "allowed"}, "started_at": "2026-12-10T21:04:00Z", "ended_at": "2026-12-10T21:04:30Z"},
+        {"call_id": "00000000-0000-4000-8000-000000090002", "direction": "inbound", "outcome": "missed", "end_reason": "caller_cancelled", "device": "cleared", "remote": {"number": "+31612345678", "presentation": "allowed"}, "started_at": "2026-12-10T21:00:00Z", "ended_at": "2026-12-10T21:00:30Z"},
+        {"call_id": "00000000-0000-4000-8000-000000090003", "direction": "outbound", "outcome": "completed", "end_reason": "completed", "device": "originator", "handled_by": {"device_id": "c4d5e6f7-0a1b-4c2d-8e3f-4a5b6c7d8e9f", "name": "Galaxy Z Fold8"}, "remote": {"number": "+31201234567", "presentation": "allowed"}, "started_at": "2026-12-10T20:40:00Z", "answered_at": "2026-12-10T20:40:06Z", "ended_at": "2026-12-10T20:45:00Z"},
+        {"call_id": "00000000-0000-4000-8000-000000090004", "direction": "inbound", "outcome": "missed", "end_reason": "caller_cancelled", "device": "cleared", "remote": {"number": "+31612345678", "presentation": "allowed"}, "started_at": "2026-12-10T20:30:00Z", "ended_at": "2026-12-10T20:30:30Z"},
+        {"call_id": "00000000-0000-4000-8000-000000090005", "direction": "inbound", "outcome": "missed", "end_reason": "caller_cancelled", "device": "cleared", "remote": {"number": "+31612345678", "presentation": "allowed"}, "started_at": "2026-12-10T20:20:00Z", "ended_at": "2026-12-10T20:20:30Z"}
+      ],
+      "groups": [["00000000-0000-4000-8000-000000090001", "00000000-0000-4000-8000-000000090002"], ["00000000-0000-4000-8000-000000090003"], ["00000000-0000-4000-8000-000000090004", "00000000-0000-4000-8000-000000090005"]]
+    },
+    {
+      "about": "winter midnight: 23:01Z and 22:59Z are 00:01 and 23:59 in Amsterdam (CET), different days",
+      "entries": [
+        {"call_id": "00000000-0000-4000-8000-000000100001", "direction": "inbound", "outcome": "missed", "end_reason": "caller_cancelled", "device": "cleared", "remote": {"number": "+31612345678", "presentation": "allowed"}, "started_at": "2026-01-14T23:01:00Z", "ended_at": "2026-01-14T23:01:30Z"},
+        {"call_id": "00000000-0000-4000-8000-000000100002", "direction": "inbound", "outcome": "missed", "end_reason": "caller_cancelled", "device": "cleared", "remote": {"number": "+31612345678", "presentation": "allowed"}, "started_at": "2026-01-14T22:59:00Z", "ended_at": "2026-01-14T22:59:30Z"}
+      ],
+      "groups": [["00000000-0000-4000-8000-000000100001"], ["00000000-0000-4000-8000-000000100002"]]
+    },
+    {
+      "about": "winter: different days in UTC but the same day in Amsterdam (00:30 and 22:00 on 15 January) fold",
+      "entries": [
+        {"call_id": "00000000-0000-4000-8000-000000110001", "direction": "inbound", "outcome": "missed", "end_reason": "caller_cancelled", "device": "cleared", "remote": {"number": "+31612345678", "presentation": "allowed"}, "started_at": "2026-01-15T21:00:00Z", "ended_at": "2026-01-15T21:00:30Z"},
+        {"call_id": "00000000-0000-4000-8000-000000110002", "direction": "inbound", "outcome": "missed", "end_reason": "caller_cancelled", "device": "cleared", "remote": {"number": "+31612345678", "presentation": "allowed"}, "started_at": "2026-01-14T23:30:00Z", "ended_at": "2026-01-14T23:30:30Z"}
+      ],
+      "groups": [["00000000-0000-4000-8000-000000110001", "00000000-0000-4000-8000-000000110002"]]
+    },
+    {
+      "about": "summer midnight: 22:01Z and 21:59Z are 00:01 and 23:59 in Amsterdam (CEST), different days",
+      "entries": [
+        {"call_id": "00000000-0000-4000-8000-000000120001", "direction": "inbound", "outcome": "missed", "end_reason": "caller_cancelled", "device": "cleared", "remote": {"number": "+31612345678", "presentation": "allowed"}, "started_at": "2026-07-01T22:01:00Z", "ended_at": "2026-07-01T22:01:30Z"},
+        {"call_id": "00000000-0000-4000-8000-000000120002", "direction": "inbound", "outcome": "missed", "end_reason": "caller_cancelled", "device": "cleared", "remote": {"number": "+31612345678", "presentation": "allowed"}, "started_at": "2026-07-01T21:59:00Z", "ended_at": "2026-07-01T21:59:30Z"}
+      ],
+      "groups": [["00000000-0000-4000-8000-000000120001"], ["00000000-0000-4000-8000-000000120002"]]
+    },
+    {
+      "about": "summer: different days in UTC but the same day in Amsterdam (00:30 and 23:00 on 2 July) fold",
+      "entries": [
+        {"call_id": "00000000-0000-4000-8000-000000130001", "direction": "inbound", "outcome": "missed", "end_reason": "caller_cancelled", "device": "cleared", "remote": {"number": "+31612345678", "presentation": "allowed"}, "started_at": "2026-07-02T21:00:00Z", "ended_at": "2026-07-02T21:00:30Z"},
+        {"call_id": "00000000-0000-4000-8000-000000130002", "direction": "inbound", "outcome": "missed", "end_reason": "caller_cancelled", "device": "cleared", "remote": {"number": "+31612345678", "presentation": "allowed"}, "started_at": "2026-07-01T22:30:00Z", "ended_at": "2026-07-01T22:30:30Z"}
+      ],
+      "groups": [["00000000-0000-4000-8000-000000130001", "00000000-0000-4000-8000-000000130002"]]
+    },
+    {
+      "about": "the day summer time starts: 01:30 CET and 03:30 CEST on 29 March fold",
+      "entries": [
+        {"call_id": "00000000-0000-4000-8000-000000140001", "direction": "inbound", "outcome": "missed", "end_reason": "caller_cancelled", "device": "cleared", "remote": {"number": "+31612345678", "presentation": "allowed"}, "started_at": "2026-03-29T01:30:00Z", "ended_at": "2026-03-29T01:30:30Z"},
+        {"call_id": "00000000-0000-4000-8000-000000140002", "direction": "inbound", "outcome": "missed", "end_reason": "caller_cancelled", "device": "cleared", "remote": {"number": "+31612345678", "presentation": "allowed"}, "started_at": "2026-03-29T00:30:00Z", "ended_at": "2026-03-29T00:30:30Z"}
+      ],
+      "groups": [["00000000-0000-4000-8000-000000140001", "00000000-0000-4000-8000-000000140002"]]
+    },
+    {
+      "about": "the same time on consecutive days does not fold",
+      "entries": [
+        {"call_id": "00000000-0000-4000-8000-000000150001", "direction": "inbound", "outcome": "missed", "end_reason": "caller_cancelled", "device": "cleared", "remote": {"number": "+31612345678", "presentation": "allowed"}, "started_at": "2026-12-10T10:00:00Z", "ended_at": "2026-12-10T10:00:30Z"},
+        {"call_id": "00000000-0000-4000-8000-000000150002", "direction": "inbound", "outcome": "missed", "end_reason": "caller_cancelled", "device": "cleared", "remote": {"number": "+31612345678", "presentation": "allowed"}, "started_at": "2026-12-09T10:00:00Z", "ended_at": "2026-12-09T10:00:30Z"}
+      ],
+      "groups": [["00000000-0000-4000-8000-000000150001"], ["00000000-0000-4000-8000-000000150002"]]
+    },
+    {
+      "about": "withheld numbers never fold",
+      "entries": [
+        {"call_id": "00000000-0000-4000-8000-000000160001", "direction": "inbound", "outcome": "missed", "end_reason": "caller_cancelled", "device": "cleared", "remote": {"presentation": "restricted"}, "started_at": "2026-12-10T21:04:00Z", "ended_at": "2026-12-10T21:04:30Z"},
+        {"call_id": "00000000-0000-4000-8000-000000160002", "direction": "inbound", "outcome": "missed", "end_reason": "caller_cancelled", "device": "cleared", "remote": {"presentation": "restricted"}, "started_at": "2026-12-10T20:58:00Z", "ended_at": "2026-12-10T20:58:30Z"}
+      ],
+      "groups": [["00000000-0000-4000-8000-000000160001"], ["00000000-0000-4000-8000-000000160002"]]
+    },
+    {
+      "about": "unavailable numbers never fold",
+      "entries": [
+        {"call_id": "00000000-0000-4000-8000-000000170001", "direction": "inbound", "outcome": "missed", "end_reason": "caller_cancelled", "device": "cleared", "remote": {"presentation": "unavailable"}, "started_at": "2026-12-10T21:04:00Z", "ended_at": "2026-12-10T21:04:30Z"},
+        {"call_id": "00000000-0000-4000-8000-000000170002", "direction": "inbound", "outcome": "missed", "end_reason": "caller_cancelled", "device": "cleared", "remote": {"presentation": "unavailable"}, "started_at": "2026-12-10T20:58:00Z", "ended_at": "2026-12-10T20:58:30Z"}
+      ],
+      "groups": [["00000000-0000-4000-8000-000000170001"], ["00000000-0000-4000-8000-000000170002"]]
+    },
+    {
+      "about": "a withheld call between two calls from one number breaks the fold",
+      "entries": [
+        {"call_id": "00000000-0000-4000-8000-000000180001", "direction": "inbound", "outcome": "missed", "end_reason": "caller_cancelled", "device": "cleared", "remote": {"number": "+31612345678", "presentation": "allowed"}, "started_at": "2026-12-10T21:04:00Z", "ended_at": "2026-12-10T21:04:30Z"},
+        {"call_id": "00000000-0000-4000-8000-000000180002", "direction": "inbound", "outcome": "missed", "end_reason": "caller_cancelled", "device": "cleared", "remote": {"presentation": "restricted"}, "started_at": "2026-12-10T20:58:00Z", "ended_at": "2026-12-10T20:58:30Z"},
+        {"call_id": "00000000-0000-4000-8000-000000180003", "direction": "inbound", "outcome": "missed", "end_reason": "caller_cancelled", "device": "cleared", "remote": {"number": "+31612345678", "presentation": "allowed"}, "started_at": "2026-12-10T20:51:00Z", "ended_at": "2026-12-10T20:51:30Z"}
+      ],
+      "groups": [["00000000-0000-4000-8000-000000180001"], ["00000000-0000-4000-8000-000000180002"], ["00000000-0000-4000-8000-000000180003"]]
+    },
+    {
+      "about": "a different device relation does not fold: rung here (cleared) and not rung here (absent)",
+      "entries": [
+        {"call_id": "00000000-0000-4000-8000-000000190001", "direction": "inbound", "outcome": "missed", "end_reason": "caller_cancelled", "device": "cleared", "remote": {"number": "+31612345678", "presentation": "allowed"}, "started_at": "2026-12-10T21:04:00Z", "ended_at": "2026-12-10T21:04:30Z"},
+        {"call_id": "00000000-0000-4000-8000-000000190002", "direction": "inbound", "outcome": "missed", "end_reason": "caller_cancelled", "remote": {"number": "+31612345678", "presentation": "allowed"}, "started_at": "2026-12-10T20:58:00Z", "ended_at": "2026-12-10T20:58:30Z"}
+      ],
+      "groups": [["00000000-0000-4000-8000-000000190001"], ["00000000-0000-4000-8000-000000190002"]]
+    },
+    {
+      "about": "a different device relation does not fold: placed from this phone and from the other phone",
+      "entries": [
+        {"call_id": "00000000-0000-4000-8000-000000200001", "direction": "outbound", "outcome": "not_connected", "end_reason": "remote_busy", "device": "originator", "handled_by": {"device_id": "c4d5e6f7-0a1b-4c2d-8e3f-4a5b6c7d8e9f", "name": "Galaxy Z Fold8"}, "remote": {"number": "+31612345678", "presentation": "allowed"}, "started_at": "2026-12-10T21:04:00Z", "ended_at": "2026-12-10T21:04:30Z"},
+        {"call_id": "00000000-0000-4000-8000-000000200002", "direction": "outbound", "outcome": "not_connected", "end_reason": "remote_busy", "handled_by": {"device_id": "9b8a7c6d-5e4f-4a3b-9c2d-1e0f2a3b4c5d", "name": "iPhone Duo"}, "remote": {"number": "+31612345678", "presentation": "allowed"}, "started_at": "2026-12-10T20:58:00Z", "ended_at": "2026-12-10T20:58:30Z"}
+      ],
+      "groups": [["00000000-0000-4000-8000-000000200001"], ["00000000-0000-4000-8000-000000200002"]]
+    },
+    {
+      "about": "no device relation on both folds: two calls placed from the other phone",
+      "entries": [
+        {"call_id": "00000000-0000-4000-8000-000000210001", "direction": "outbound", "outcome": "not_connected", "end_reason": "remote_busy", "handled_by": {"device_id": "9b8a7c6d-5e4f-4a3b-9c2d-1e0f2a3b4c5d", "name": "iPhone Duo"}, "remote": {"number": "+31612345678", "presentation": "allowed"}, "started_at": "2026-12-10T21:04:00Z", "ended_at": "2026-12-10T21:04:30Z"},
+        {"call_id": "00000000-0000-4000-8000-000000210002", "direction": "outbound", "outcome": "not_connected", "end_reason": "timeout", "handled_by": {"device_id": "9b8a7c6d-5e4f-4a3b-9c2d-1e0f2a3b4c5d", "name": "iPhone Duo"}, "remote": {"number": "+31612345678", "presentation": "allowed"}, "started_at": "2026-12-10T20:58:00Z", "ended_at": "2026-12-10T20:59:00Z"}
+      ],
+      "groups": [["00000000-0000-4000-8000-000000210001", "00000000-0000-4000-8000-000000210002"]]
+    },
+    {
+      "about": "inbound and outbound do not fold",
+      "entries": [
+        {"call_id": "00000000-0000-4000-8000-000000220001", "direction": "outbound", "outcome": "not_connected", "end_reason": "remote_busy", "device": "originator", "handled_by": {"device_id": "c4d5e6f7-0a1b-4c2d-8e3f-4a5b6c7d8e9f", "name": "Galaxy Z Fold8"}, "remote": {"number": "+31612345678", "presentation": "allowed"}, "started_at": "2026-12-10T21:04:00Z", "ended_at": "2026-12-10T21:04:30Z"},
+        {"call_id": "00000000-0000-4000-8000-000000220002", "direction": "inbound", "outcome": "missed", "end_reason": "caller_cancelled", "device": "cleared", "remote": {"number": "+31612345678", "presentation": "allowed"}, "started_at": "2026-12-10T20:58:00Z", "ended_at": "2026-12-10T20:58:30Z"}
+      ],
+      "groups": [["00000000-0000-4000-8000-000000220001"], ["00000000-0000-4000-8000-000000220002"]]
+    },
+    {
+      "about": "completed calls fold whatever their length",
+      "entries": [
+        {"call_id": "00000000-0000-4000-8000-000000230001", "direction": "outbound", "outcome": "completed", "end_reason": "completed", "device": "originator", "handled_by": {"device_id": "c4d5e6f7-0a1b-4c2d-8e3f-4a5b6c7d8e9f", "name": "Galaxy Z Fold8"}, "remote": {"number": "+31201234567", "presentation": "allowed"}, "started_at": "2026-12-10T21:04:00Z", "answered_at": "2026-12-10T21:04:07Z", "ended_at": "2026-12-10T21:30:00Z"},
+        {"call_id": "00000000-0000-4000-8000-000000230002", "direction": "outbound", "outcome": "completed", "end_reason": "completed", "device": "originator", "handled_by": {"device_id": "c4d5e6f7-0a1b-4c2d-8e3f-4a5b6c7d8e9f", "name": "Galaxy Z Fold8"}, "remote": {"number": "+31201234567", "presentation": "allowed"}, "started_at": "2026-12-10T20:58:00Z", "answered_at": "2026-12-10T20:58:03Z", "ended_at": "2026-12-10T20:59:00Z"}
+      ],
+      "groups": [["00000000-0000-4000-8000-000000230001", "00000000-0000-4000-8000-000000230002"]]
+    },
+    {
+      "about": "answered here and answered on the other phone do not fold",
+      "entries": [
+        {"call_id": "00000000-0000-4000-8000-000000240001", "direction": "inbound", "outcome": "answered", "end_reason": "completed", "device": "answered", "handled_by": {"device_id": "c4d5e6f7-0a1b-4c2d-8e3f-4a5b6c7d8e9f", "name": "Galaxy Z Fold8"}, "remote": {"number": "+31612345678", "presentation": "allowed"}, "started_at": "2026-12-10T21:04:00Z", "answered_at": "2026-12-10T21:04:04Z", "ended_at": "2026-12-10T21:10:00Z"},
+        {"call_id": "00000000-0000-4000-8000-000000240002", "direction": "inbound", "outcome": "answered", "end_reason": "completed", "device": "answered_elsewhere", "handled_by": {"device_id": "9b8a7c6d-5e4f-4a3b-9c2d-1e0f2a3b4c5d", "name": "iPhone Duo"}, "remote": {"number": "+31612345678", "presentation": "allowed"}, "started_at": "2026-12-10T20:58:00Z", "answered_at": "2026-12-10T20:58:04Z", "ended_at": "2026-12-10T21:00:00Z"}
+      ],
+      "groups": [["00000000-0000-4000-8000-000000240001"], ["00000000-0000-4000-8000-000000240002"]]
+    },
+    {
+      "about": "declined calls from one number fold",
+      "entries": [
+        {"call_id": "00000000-0000-4000-8000-000000250001", "direction": "inbound", "outcome": "declined", "end_reason": "declined", "device": "declined", "remote": {"number": "+31612345678", "presentation": "allowed"}, "started_at": "2026-12-10T21:04:00Z", "ended_at": "2026-12-10T21:04:30Z"},
+        {"call_id": "00000000-0000-4000-8000-000000250002", "direction": "inbound", "outcome": "declined", "end_reason": "declined", "device": "declined", "remote": {"number": "+31612345678", "presentation": "allowed"}, "started_at": "2026-12-10T20:58:00Z", "ended_at": "2026-12-10T20:58:30Z"}
+      ],
+      "groups": [["00000000-0000-4000-8000-000000250001", "00000000-0000-4000-8000-000000250002"]]
+    },
+    {
+      "about": "calls to voicemail (1233) fold",
+      "entries": [
+        {"call_id": "00000000-0000-4000-8000-000000260001", "direction": "outbound", "outcome": "completed", "end_reason": "completed", "device": "originator", "handled_by": {"device_id": "c4d5e6f7-0a1b-4c2d-8e3f-4a5b6c7d8e9f", "name": "Galaxy Z Fold8"}, "remote": {"number": "1233", "presentation": "allowed"}, "started_at": "2026-12-10T21:04:00Z", "answered_at": "2026-12-10T21:04:02Z", "ended_at": "2026-12-10T21:05:00Z"},
+        {"call_id": "00000000-0000-4000-8000-000000260002", "direction": "outbound", "outcome": "completed", "end_reason": "completed", "device": "originator", "handled_by": {"device_id": "c4d5e6f7-0a1b-4c2d-8e3f-4a5b6c7d8e9f", "name": "Galaxy Z Fold8"}, "remote": {"number": "1233", "presentation": "allowed"}, "started_at": "2026-12-10T08:30:00Z", "answered_at": "2026-12-10T08:30:02Z", "ended_at": "2026-12-10T08:31:00Z"}
+      ],
+      "groups": [["00000000-0000-4000-8000-000000260001", "00000000-0000-4000-8000-000000260002"]]
+    }
+  ]
+}

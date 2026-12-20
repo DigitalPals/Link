@@ -1,0 +1,122 @@
+name: Link
+options:
+  bundleIdPrefix: nl.digitalpals
+  deploymentTarget:
+    iOS: "27.0"
+  xcodeVersion: "27.1"
+  createIntermediateGroups: true
+  developmentLanguage: en
+  groupSortPosition: top
+
+packages:
+  LinkKit:
+    path: LinkKit
+  LinkUI:
+    path: LinkUI
+  linphonesw:
+    # Linphone SDK, audio only, the same 5.5.47 as the Android app. Binary
+    # XCFrameworks from download.linphone.org, each checked against the checksum
+    # in that tag's Package.swift.
+    url: https://gitlab.linphone.org/BC/public/linphone-sdk-swift-ios.git
+    exactVersion: 5.5.47-novideo
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    LINK_DIALING_PROFILE: nl-odido
+    SWIFT_STRICT_CONCURRENCY: complete
+    CODE_SIGN_STYLE: Automatic
+    MARKETING_VERSION: 1.12.0
+    CURRENT_PROJECT_VERSION: 1
+    TARGETED_DEVICE_FAMILY: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+
+targets:
+  Link:
+    type: application
+    platform: iOS
+    sources:
+      - path: Link
+    info:
+      path: Link/Info.plist
+      properties:
+        CFBundleDisplayName: Link
+        LinkDialingProfile: $(LINK_DIALING_PROFILE)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        ITSAppUsesNonExemptEncryption: false
+        LSApplicationCategoryType: public.app-category.utilities
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        # voip: PushKit wakes Link for calls; audio: the call keeps running in the background.
+        UIBackgroundModes: [audio, voip]
+        NSMicrophoneUsageDescription: Link uses the microphone during calls.
+        NSLocalNetworkUsageDescription: Link finds and talks to your Link server on your home network.
+        # Connect at home: Link announces itself on the home Wi-Fi (docs/call-service-api.md 3.2).
+        NSBonjourServices:
+          - _link-phone._tcp
+        NSCameraUsageDescription: Link reads the enrollment code that your Link server shows, and takes photos you choose to send with WhatsApp.
+        # Save to Photos in a WhatsApp photo: add-only, Link never reads the library (picking uses the system picker).
+        NSPhotoLibraryAddUsageDescription: Link saves the WhatsApp photos you choose to your photo library.
+        # Settings › Phones asks for Face ID (or the passcode) before it opens.
+        NSFaceIDUsageDescription: Link checks it's you before you manage the phones that use Link.
+        # Optional: names instead of numbers. Read on the phone only, never sent or stored.
+        NSContactsUsageDescription: Link shows the names of your contacts for calls and texts. Your contacts stay on this iPhone.
+        NSRemindersFullAccessUsageDescription: Link adds reminders you confirm and uses your default reminders list. Your reminders may sync across devices.
+        NSCalendarsWriteOnlyAccessUsageDescription: Link adds events you confirm to your default calendar. Your calendar may sync across devices.
+        CFBundleURLTypes:
+          - CFBundleURLName: nl.digitalpals.link.enroll
+            CFBundleURLSchemes: [link]
+    entitlements:
+      path: Link/Link.entitlements
+      properties:
+        # Export for App Store Connect turns this into production. Both the VoIP pushes
+        # (PushKit) and the alert pushes (texts, line alerts) need it.
+        aps-environment: development
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: nl.digitalpals.link
+        PRODUCT_NAME: Link
+        TARGETED_DEVICE_FAMILY: "1"   # XcodeGen's iOS preset sets "1,2" per target, over the project setting
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        INFOPLIST_KEY_UIUserInterfaceStyle: ""
+    dependencies:
+      - package: LinkKit
+      - package: LinkUI
+      - package: linphonesw
+        product: linphonesw
+
+  LinkTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: LinkTests
+    dependencies:
+      - target: Link
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: nl.digitalpals.link.tests
+        GENERATE_INFOPLIST_FILE: YES
+
+schemes:
+  Link:
+    build:
+      targets:
+        Link: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - LinkTests
+    archive:
+      config: Release

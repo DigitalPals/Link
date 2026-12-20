@@ -1,0 +1,12 @@
+{
+  "status": {
+    "state": "unlinked",
+    "read_receipts": true,
+    "unread_chats": 0,
+    "unread_messages": 0,
+    "limits": {
+      "max_text_chars": 1000
+    }
+  },
+  "remote_removed": true
+}

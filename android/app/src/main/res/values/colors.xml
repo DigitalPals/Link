@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="link_primary">#415F91</color>
+    <color name="window_light">#F9F9FF</color>
+    <color name="window_dark">#111318</color>
+</resources>

@@ -1,0 +1,67 @@
+[
+  {
+    "in": "On my way!",
+    "want": "On my way!",
+    "error": ""
+  },
+  {
+    "in": "Hoi! Café om 17:00? Kost €5,50 & 100% zeker.",
+    "want": "Hoi! Café om 17:00? Kost €5,50 & 100% zeker.",
+    "error": ""
+  },
+  {
+    "in": "Line 1\r\nLine 2\rLine 3",
+    "want": "Line 1\nLine 2\nLine 3",
+    "error": ""
+  },
+  {
+    "in": "1234567890123456789012345678901234567890123456789012345678901234567890",
+    "want": "1234567890123456789012345678901234567890123456789012345678901234567890",
+    "error": ""
+  },
+  {
+    "in": "12345678901234567890123456789012345678901234567890123456789012345678901",
+    "want": "",
+    "error": "sms_body_too_long"
+  },
+  {
+    "in": "",
+    "want": "",
+    "error": "sms_body_empty"
+  },
+  {
+    "in": "   \r\n\n  ",
+    "want": "",
+    "error": "sms_body_empty"
+  },
+  {
+    "in": "Hi 😀",
+    "want": "",
+    "error": "sms_body_unsupported_chars"
+  },
+  {
+    "in": "Sunny ☀ today",
+    "want": "",
+    "error": "sms_body_unsupported_chars"
+  },
+  {
+    "in": "Heart ❤",
+    "want": "",
+    "error": "sms_body_unsupported_chars"
+  },
+  {
+    "in": "Hello\tWorld",
+    "want": "",
+    "error": "sms_body_unsupported_chars"
+  },
+  {
+    "in": "Null\u0000byte",
+    "want": "",
+    "error": "sms_body_unsupported_chars"
+  },
+  {
+    "in": "Replacement \ufffd char",
+    "want": "",
+    "error": "sms_body_unsupported_chars"
+  }
+]

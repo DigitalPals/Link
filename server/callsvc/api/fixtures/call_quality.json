@@ -1,0 +1,14 @@
+{
+  "codec": "opus",
+  "end": "normal",
+  "rx_loss_pct": 3,
+  "tx_loss_pct": 1,
+  "rx_jitter_ms": 25,
+  "tx_jitter_ms": 18,
+  "jitter_buffer_ms": 100,
+  "rtt_ms": 42,
+  "lost_packets": 5,
+  "late_packets": 2,
+  "route_changes": 1,
+  "network_changes": 1
+}

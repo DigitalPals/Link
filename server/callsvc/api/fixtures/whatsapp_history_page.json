@@ -1,0 +1,38 @@
+{
+  "chat": {
+    "chat_id": "wc_4f1d2c3b5a6978e0a1b2c3d4e5f60718",
+    "version": 119,
+    "kind": "direct",
+    "name": "Anna de Vries",
+    "phone": "+31612345678",
+    "unread": 1,
+    "can_send": true,
+    "last_activity_at": "2026-12-19T09:41:00Z",
+    "last_message": {
+      "message_id": "wm_8e7d6c5b4a39281706f5e4d3c2b1a090",
+      "chat_id": "wc_4f1d2c3b5a6978e0a1b2c3d4e5f60718",
+      "version": 118,
+      "direction": "inbound",
+      "kind": "text",
+      "text": "I’m by the canal entrance 👋",
+      "status": "received",
+      "created_at": "2026-12-19T09:41:00Z",
+      "created_seq": 118
+    }
+  },
+  "messages": [
+    {
+      "message_id": "wm_f7c4700dcd26412c91e149876a2b3b93",
+      "chat_id": "wc_4f1d2c3b5a6978e0a1b2c3d4e5f60718",
+      "version": 82,
+      "direction": "inbound",
+      "kind": "text",
+      "text": "Shall we meet near the bridge?",
+      "status": "received",
+      "created_at": "2026-12-17T19:00:00Z",
+      "created_seq": 82
+    }
+  ],
+  "cursor": "M2Y5YTFjMGU3YjJkNGE2OC4xMjA",
+  "history_before": "MTc5NzUzNDAwMDAwMC53bV9mN2M0NzAwZGNkMjY0MTJjOTFlMTQ5ODc2YTJiM2I5My44Mg"
+}

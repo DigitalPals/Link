@@ -1,0 +1,5 @@
+{
+  "provider": "fcm",
+  "token": "EXAMPLE-fcm-registration-token:APA91bEXAMPLEonly",
+  "app_version": "0.2.0 (5)"
+}

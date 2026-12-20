@@ -1,0 +1,6 @@
+{
+  "error": {
+    "code": "favourites_changed",
+    "message": "the favourites changed on another device: reload them and make the change again"
+  }
+}

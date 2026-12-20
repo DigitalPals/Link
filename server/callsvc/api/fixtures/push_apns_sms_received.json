@@ -1,0 +1,15 @@
+{
+  "aps": {
+    "alert": {
+      "title": "New message",
+      "body": "Open Link to read it."
+    },
+    "sound": "default",
+    "thread-id": "sms"
+  },
+  "v": 1,
+  "kind": "sms.received",
+  "message_id": "c3d4e5f6-a7b8-4c9d-9e0f-1a2b3c4d5e6f",
+  "expires_at": 1796936945,
+  "sent_at_ms": 1796936645000
+}

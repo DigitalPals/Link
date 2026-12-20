@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "number_premium_blocked",
+    "message": "premium-rate numbers cannot be called from Link",
+    "field": "to"
+  }
+}

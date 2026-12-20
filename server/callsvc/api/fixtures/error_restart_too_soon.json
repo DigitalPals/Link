@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "restart_too_soon",
+    "message": "a restart was asked for less than a minute ago",
+    "retry_after_s": 38
+  }
+}

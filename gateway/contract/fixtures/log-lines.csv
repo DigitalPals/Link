@@ -1,0 +1,27 @@
+text,valid
+started trigger=boot before_unlock=no,true
+link=paired calls=eligible texts=eligible before_unlock=no helper=root,true
+battery care: on; charging stops at 80% and starts at 75%,true
+call dir=in end=normal durMs=1234567 ringMs=900,true
+x,true
+~,true
+call dir=in end=normal durMs=12345678,false
+from +31612345678,false
+0612345678,false
+,false
+tab	inside,false
+café,false
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,true
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,false
++31 6 1234 5678,false
+06-1234 5678,false
+(06) 12.34.56.78,false
+06/12345678,false
++316 1234567,false
+codes 123 4567,true
+codes 123 45678,false
+a-b.c(d)/e+f,true
+quiet <on>,false
+calls & texts,false
+a>b,false
+back\slash,true

@@ -1,0 +1,70 @@
+{
+  "chats": [
+    {
+      "chat_id": "wc_1c2d3e4f5a6b7c8d9e0fa1b2c3d4e5f6",
+      "version": 125,
+      "kind": "direct",
+      "name": "Milo Janssen",
+      "phone": "+31623456789",
+      "unread": 0,
+      "can_send": true,
+      "last_activity_at": "2026-12-19T09:42:00Z",
+      "last_message": {
+        "message_id": "wm_0f5e4d3c2b1a09988776655aa4433221",
+        "chat_id": "wc_1c2d3e4f5a6b7c8d9e0fa1b2c3d4e5f6",
+        "version": 122,
+        "direction": "outbound",
+        "kind": "text",
+        "text": "Sending it now",
+        "status": "sent",
+        "origin": "link",
+        "sent_by": {
+          "device_id": "9b1e4c2a-5d3f-4a6b-8c7d-1e2f3a4b5c6d",
+          "name": "iPhone Duo"
+        },
+        "created_at": "2026-12-19T09:42:00Z",
+        "sent_at": "2026-12-19T09:42:01Z"
+      }
+    }
+  ],
+  "messages": [
+    {
+      "message_id": "wm_0f5e4d3c2b1a09988776655aa4433221",
+      "chat_id": "wc_1c2d3e4f5a6b7c8d9e0fa1b2c3d4e5f6",
+      "version": 122,
+      "direction": "outbound",
+      "kind": "text",
+      "text": "Sending it now",
+      "status": "sent",
+      "origin": "link",
+      "sent_by": {
+        "device_id": "9b1e4c2a-5d3f-4a6b-8c7d-1e2f3a4b5c6d",
+        "name": "iPhone Duo"
+      },
+      "created_at": "2026-12-19T09:42:00Z",
+      "sent_at": "2026-12-19T09:42:01Z"
+    },
+    {
+      "message_id": "wm_e4d3c2b1a09988776655aa4433221100",
+      "chat_id": "wc_4f1d2c3b5a6978e0a1b2c3d4e5f60718",
+      "version": 124,
+      "direction": "outbound",
+      "kind": "text",
+      "text": "Be there in 2 min",
+      "status": "failed",
+      "origin": "link",
+      "sent_by": {
+        "device_id": "9b1e4c2a-5d3f-4a6b-8c7d-1e2f3a4b5c6d",
+        "name": "iPhone Duo"
+      },
+      "created_at": "2026-12-19T09:43:00Z",
+      "failure": "offline_too_long"
+    }
+  ],
+  "removed_chat_ids": [],
+  "removed_message_ids": [
+    "wm_d3c2b1a09988776655aa443322110099"
+  ],
+  "cursor": "M2Y5YTFjMGU3YjJkNGE2OC4xMjY",
+  "more": false
+}

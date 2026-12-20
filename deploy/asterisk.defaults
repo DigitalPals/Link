@@ -1,0 +1,6 @@
+ASTERISK_VERSION="22.12.0"
+ASTERISK_TARBALL_URL="https://downloads.asterisk.org/pub/telephony/asterisk/releases/asterisk-22.12.0.tar.gz"
+ASTERISK_TARBALL_SHA256="f8b2ba98aac6c4ff3376bc0a2868bea6ed577ca684efb7ec739ae6e8ce6e35e2"
+CODEC_OPUS_VERSION="22.0_1.3.0"
+CODEC_OPUS_TARBALL_URL="https://downloads.digium.com/pub/telephony/codec_opus/asterisk-22.0/x86-64/codec_opus-22.0_1.3.0-x86_64.tar.gz"
+CODEC_OPUS_TARBALL_SHA256="889e6b3d7f096c84271e9b10c1a2050382738bd2dda82e1fc76cb1e10472e20d"

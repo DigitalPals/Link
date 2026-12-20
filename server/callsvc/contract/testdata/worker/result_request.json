@@ -1,0 +1,28 @@
+{
+  "language": "nl",
+  "segments": [
+    {
+      "track": "owner",
+      "start_ms": 420,
+      "end_ms": 1850,
+      "text": "Hallo, met Alex."
+    },
+    {
+      "track": "remote",
+      "start_ms": 2100,
+      "end_ms": 6400,
+      "text": "Goedemiddag, met de tandartspraktijk. Uw afspraak van donderdag kan naar dinsdag 10 uur."
+    },
+    {
+      "track": "owner",
+      "start_ms": 6900,
+      "end_ms": 9200,
+      "text": "Dinsdag om tien uur past prima, dank u wel."
+    }
+  ],
+  "summary": "De tandartspraktijk belde om de afspraak van donderdag te verzetten naar dinsdag om 10:00 uur. Alex ging daarmee akkoord.\n\nAfspraak: dinsdag om 10:00 uur bij de tandartspraktijk.",
+  "models": {
+    "stt": "whisper-large-v3",
+    "llm": "gemma-4-31B_q4_0-it"
+  }
+}

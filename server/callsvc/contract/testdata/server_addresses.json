@@ -1,0 +1,28 @@
+{
+  "description": "Vectors for contract.NormalizeServerAddress (Go), EnrollLink.normalizeApi plus ServerAddress.kind (Android and iPhone): which device API addresses a phone may use for its Link server (docs/call-service-api.md, server_addresses). An address is https with a host that is a private IPv4 address (10/8, 172.16/12, 192.168/16, 127/8, Tailscale's 100.64/10) or a *.ts.net name, an optional port (default 8443) and no path beyond '/', query, fragment or user. \"address\" is the canonical form (lowercase host, explicit port, no trailing slash) or null when refused; \"kind\" is home or tailscale (null when refused). The apps write the same address with a trailing slash.",
+  "cases": [
+    {"input": "https://10.42.0.66:8443", "address": "https://10.42.0.66:8443", "kind": "home"},
+    {"input": "https://10.42.0.66:8443/", "address": "https://10.42.0.66:8443", "kind": "home"},
+    {"input": "https://10.42.0.66", "address": "https://10.42.0.66:8443", "kind": "home"},
+    {"input": "https://192.168.1.20:9000", "address": "https://192.168.1.20:9000", "kind": "home"},
+    {"input": "https://172.16.0.5:8443", "address": "https://172.16.0.5:8443", "kind": "home"},
+    {"input": "https://100.101.102.103:8443", "address": "https://100.101.102.103:8443", "kind": "tailscale"},
+    {"input": "https://100.64.0.1:8443", "address": "https://100.64.0.1:8443", "kind": "tailscale"},
+    {"input": "https://100.127.255.254:8443", "address": "https://100.127.255.254:8443", "kind": "tailscale"},
+    {"input": "https://Demo-Pbx.Tail1234.ts.net:8443", "address": "https://demo-pbx.tail1234.ts.net:8443", "kind": "tailscale"},
+    {"input": "https://demo-pbx.tail1234.ts.net", "address": "https://demo-pbx.tail1234.ts.net:8443", "kind": "tailscale"},
+    {"input": "http://10.42.0.66:8443", "address": null, "kind": null},
+    {"input": "https://8.8.8.8:8443", "address": null, "kind": null},
+    {"input": "https://100.128.0.1:8443", "address": null, "kind": null},
+    {"input": "https://100.63.255.255:8443", "address": null, "kind": null},
+    {"input": "https://172.32.0.1:8443", "address": null, "kind": null},
+    {"input": "https://link.example.com:8443", "address": null, "kind": null},
+    {"input": "https://demo-pbx:8443", "address": null, "kind": null},
+    {"input": "https://10.42.0.66:8443/v1", "address": null, "kind": null},
+    {"input": "https://10.42.0.66:8443?x=1", "address": null, "kind": null},
+    {"input": "https://user@10.42.0.66:8443", "address": null, "kind": null},
+    {"input": "https://010.42.0.66:8443", "address": null, "kind": null},
+    {"input": "https://[fd7a:115c:a1e0::1]:8443", "address": null, "kind": null},
+    {"input": "https://10.42.0.66:70000", "address": null, "kind": null}
+  ]
+}

@@ -1,0 +1,12 @@
+<resources>
+    <string name="manage_title">Sound and screen</string>
+    <string name="manage_allow">Allow Pixel controls</string>
+    <string name="manage_restore">Restore previous settings</string>
+    <string name="manage_retry">Retry restore</string>
+    <string name="manage_detail">Allow your paired Link apps to use root to silence this Pixel, mute media and reduce screen wakes. Calls can still light the screen. Saved choices take effect when idle.</string>
+    <string name="manage_on">Control is on. Choose sound and screen settings for this Pixel in the Link app. Restoring stops control and keeps changes you made here.</string>
+    <string name="manage_root">Allow root access in Setup to allow control from Link or to finish restoring settings.</string>
+    <string name="manage_restoring">Control is off. Previous settings will return when the Pixel is idle and root is available.</string>
+    <string name="manage_failed">Some settings could not be verified. Check root access and try again.</string>
+    <string name="manage_changed">A setting changed here. You can apply the saved choices again in Link.</string>
+</resources>

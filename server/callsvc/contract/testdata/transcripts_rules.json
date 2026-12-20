@@ -1,0 +1,11 @@
+{
+  "description": "Vectors for the transcripts group of PATCH /v1/settings (contract.MergeTranscripts, contract.TranscriptsNotice).\n\n\"stored\" is the stored group, \"patch\" the request's transcripts object as sent (null when the request has no transcripts). Exactly one of \"want\" and \"error\" is set: \"want\" is the stored group after the merge, \"error\" the 422 answer with its code and field. A field present in the patch replaces the stored one; an absent field is kept. No transcripts or an empty one is invalid_field on \"transcripts\". A wrong JSON type (a string, a number, null) is a 400 from the strict decode and has no vector here. \"notice\" is the server_change pushed to the other phones for a valid patch: turned on gives transcripts_on, turned off transcripts_off; no change gives null. A server that never stored the group answers {\"enabled\": false}.",
+  "patch_cases": [
+    {"about": "turn on", "stored": {"enabled": false}, "patch": {"enabled": true}, "want": {"enabled": true}, "error": null, "notice": "transcripts_on"},
+    {"about": "turn off", "stored": {"enabled": true}, "patch": {"enabled": false}, "want": {"enabled": false}, "error": null, "notice": "transcripts_off"},
+    {"about": "on again changes nothing", "stored": {"enabled": true}, "patch": {"enabled": true}, "want": {"enabled": true}, "error": null, "notice": null},
+    {"about": "off again changes nothing", "stored": {"enabled": false}, "patch": {"enabled": false}, "want": {"enabled": false}, "error": null, "notice": null},
+    {"about": "no transcripts", "stored": {"enabled": false}, "patch": null, "want": null, "error": {"status": 422, "code": "invalid_field", "field": "transcripts"}, "notice": null},
+    {"about": "an empty transcripts", "stored": {"enabled": true}, "patch": {}, "want": null, "error": {"status": 422, "code": "invalid_field", "field": "transcripts"}, "notice": null}
+  ]
+}

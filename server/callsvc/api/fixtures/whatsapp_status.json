@@ -1,0 +1,16 @@
+{
+  "state": "connected",
+  "read_receipts": true,
+  "account": {
+    "number_redacted": "+31*******78",
+    "linked_at": "2026-12-18T20:15:00Z",
+    "shown_as": "Link server"
+  },
+  "last_connected_at": "2026-12-19T09:40:12Z",
+  "history_since": "2026-12-18T20:15:00Z",
+  "unread_chats": 2,
+  "unread_messages": 3,
+  "limits": {
+    "max_text_chars": 1000
+  }
+}

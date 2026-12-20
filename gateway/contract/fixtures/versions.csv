@@ -1,0 +1,26 @@
+version,valid
+0.9.4,true
+0.0.0,true
+0.10.0,true
+999.999.999,true
+0.9.4-dev,true
+1.2.3-rc1,true
+1.2.3-abcdefgh,true
+,false
+0.9,false
+0.9.4.1,false
+v0.9.4,false
+1000.0.0,false
+0..4,false
+.9.4,false
+0.9.4-,false
+0.9.4-DEV,false
+0.9.4-abcdefghi,false
+0.9.4-dev-x,false
+0.9.4+1,false
+0.9.4 (13),false
+ 0.9.4,false
+0.9.4 ,false
+0.9.4-dév,false
+٠.٩.٤,false
+０.9.4,false

@@ -1,0 +1,7 @@
+{
+  "since": "M2Y5YTFjMGU3YjJkNGE2OC4xMTc",
+  "limit": 200,
+  "wait_ms": 25000,
+  "live": 41,
+  "fanout": true
+}

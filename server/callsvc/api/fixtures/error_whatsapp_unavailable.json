@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "whatsapp_unavailable",
+    "message": "WhatsApp on Link is not reachable; retry later",
+    "retry_after_s": 30
+  }
+}

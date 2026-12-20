@@ -1,0 +1,22 @@
+{
+  "state": "legacy_trial",
+  "switches": {
+    "calls": false,
+    "sms": false
+  },
+  "selected": {
+    "calls": false,
+    "sms": true
+  },
+  "calls": "off",
+  "sms": "off",
+  "pixel": {
+    "selection": "matched",
+    "network": "ready",
+    "incoming_sip": "unknown",
+    "audio": "unknown",
+    "sms": "ready",
+    "age_s": 12
+  },
+  "last_seen_at": "2033-05-18T03:33:08Z"
+}

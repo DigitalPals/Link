@@ -1,0 +1,12 @@
+case,parts,send,delivery
+no_callback,uncertain:unknown,uncertain,unknown
+early_delivery,uncertain:delivered,uncertain,unknown
+one_sent,sent:unknown,sent,unknown
+all_sent,sent:unknown sent:unknown,sent,unknown
+lost_part,sent:delivered uncertain:unknown,uncertain,unknown
+partial_failure,failed:unknown sent:unknown,uncertain,unknown
+all_refused,failed:unknown failed:unknown,failed,unknown
+one_delivered,sent:delivered sent:unknown,sent,unknown
+delivered,sent:delivered sent:delivered,sent,delivered
+delivery_failed,sent:delivered sent:failed,sent,failed
+conflict,failed:delivered,uncertain,unknown

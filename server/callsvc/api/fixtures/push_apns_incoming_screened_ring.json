@@ -1,0 +1,10 @@
+{
+  "v": 1,
+  "kind": "call.incoming",
+  "call_id": "3f2c8a1e-7b4d-4c6e-9a1f-2b3c4d5e6f70",
+  "caller": "QEFCQ0RFRkdISUpLyYqfFRcOtDf48iAOm2QTW7G0CdN6mxI1xaqy-5_63qI",
+  "screened": true,
+  "ring": 2,
+  "expires_at": 1796936697,
+  "sent_at_ms": 1796936677123
+}

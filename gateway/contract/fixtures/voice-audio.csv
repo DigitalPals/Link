@@ -1,0 +1,13 @@
+case,previous,elapsed_ms,cellular_to_sip,sip_to_cellular,result
+just_connected,verifying,0,unknown,unknown,verifying
+waiting_for_injection,verifying,7999,ready,unknown,verifying
+both_paths,verifying,7999,ready,ready,verified
+capture_denied,verifying,10,needs_permission,ready,failed
+injection_failed,verifying,10,unknown,unavailable,failed
+timeout,verifying,8000,unknown,ready,failed
+too_late,verifying,8000,ready,ready,failed
+clock_reset,verifying,-1,ready,ready,failed
+flowing,verified,9000,ready,ready,verified
+capture_lost,verified,9000,unavailable,ready,failed
+injection_stale,verified,9000,ready,unknown,failed
+late_callback,failed,9001,ready,ready,failed

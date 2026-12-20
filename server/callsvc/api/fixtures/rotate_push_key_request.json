@@ -1,0 +1,5 @@
+{
+  "api_token": false,
+  "sip_password": false,
+  "push_key": true
+}

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Link</string>
+    <string name="channel_incoming">Incoming calls</string>
+    <string name="channel_incoming_desc">Rings for calls to your mobile number.</string>
+    <string name="channel_ongoing">Ongoing calls</string>
+    <string name="channel_ongoing_desc">Shows while a call is in progress.</string>
+    <string name="channel_missed">Missed calls</string>
+    <string name="channel_missed_desc">One notification per missed call.</string>
+    <string name="channel_messages">Messages</string>
+    <string name="channel_messages_desc">Texts to your mobile number. The text is hidden on the lock screen.</string>
+    <string name="channel_whatsapp">WhatsApp</string>
+    <string name="channel_whatsapp_desc">New WhatsApp messages on Link. Only the chat\'s name, never the text.</string>
+    <string name="channel_line">Line status</string>
+    <string name="channel_line_desc">When calls or texts stop reaching your phones through Link, and when they work again.</string>
+    <string name="channel_gateway">Gateway</string>
+    <string name="channel_gateway_desc">When a Gateway is paired or removed, and when its calls or texts are turned on or off.</string>
+    <string name="channel_server">Shared settings</string>
+    <string name="channel_assistant">Assistant messages</string>
+    <string name="channel_assistant_desc">When the assistant took a message on a call you didn\'t pick up.</string>
+    <string name="channel_assistant_calls">Assistant calls</string>
+    <string name="channel_assistant_calls_desc">When the assistant answers a call, so you can follow it or pick up.</string>
+    <string name="channel_server_desc">When another phone turns quiet hours on or off, or schedules them.</string>
+</resources>

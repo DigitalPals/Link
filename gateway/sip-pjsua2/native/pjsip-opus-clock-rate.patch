@@ -1,0 +1,44 @@
+PJPROJECT 2.17 stream.c and opus.c modified by DigitalPals on 2026-12-14 (GPL-2.0-or-later).
+--- a/pjmedia/src/pjmedia/stream.c
++++ b/pjmedia/src/pjmedia/stream.c
+@@ -2260,4 +2260,14 @@
+         rtcp_setting.clock_rate = info->fmt.clock_rate;
+         rtcp_setting.samples_per_frame = PJMEDIA_AFD_SPF(afd);
++
++        /* RFC 7587: RTCP arrival times and sender reports must use the
++         * same 48 kHz clock as RTP even with a 16 kHz PCM port. */
++        if (!pj_stricmp2(&info->fmt.encoding_name, "opus")) {
++            rtcp_setting.clock_rate = 48000;
++            rtcp_setting.samples_per_frame = 48000 *
++                stream->codec_param.info.frm_ptime *
++                stream->codec_param.setting.frm_per_pkt /
++                (1000 * stream->codec_param.info.frm_ptime_denum);
++        }
+ 
+ #if defined(PJMEDIA_HANDLE_G722_MPEG_BUG) && (PJMEDIA_HANDLE_G722_MPEG_BUG!=0)
+--- a/pjmedia/src/pjmedia-codec/opus.c
++++ b/pjmedia/src/pjmedia-codec/opus.c
+@@ -646,5 +646,7 @@
+     struct opus_data *opus_data = (struct opus_data *)codec->codec_data;
+     int idx, err;
+-    pj_bool_t auto_bit_rate = PJ_TRUE;
++    /* Honour the local encoder target even without a remote maximum.
++     * With VAD disabled there is no delayed codec_modify() to set it. */
++    pj_bool_t auto_bit_rate = (attr->info.avg_bps == 0);
+     pj_bool_t enc_use_plc = PJ_FALSE;
+ 
+@@ -701,5 +703,5 @@
+             if (rate > 510000) rate = 510000;
+         }
+-        if (rate < attr->info.max_bps) {
++        if (rate < attr->info.max_bps && (auto_bit_rate || rate < attr->info.avg_bps)) {
+             PJ_LOG(5, (THIS_FILE, "Setting encoder bitrate to remote's "
+                        "maxaveragebitrate %u", rate));
+@@ -728,5 +730,6 @@
+         unsigned vad;
+         vad = (unsigned) pj_strtoul(&attr->setting.enc_fmtp.param[idx].val);
+-        attr->setting.vad = vad > 0? PJ_TRUE: PJ_FALSE;
++        /* A peer preference cannot turn on local silence suppression. */
++        attr->setting.vad = attr->setting.vad && vad > 0;
+     }
+ 

@@ -1,0 +1,9 @@
+case,binding,sms,previous,decision
+first,current,true,none,reserve
+lost_ack,current,true,same,reconcile
+restart,current,true,same,reconcile
+reconnect,current,true,same,reconcile
+id_reuse,current,true,changed,reject
+repaired,old,true,none,reject
+stale,current,false,none,reject
+disabled,current,false,same,reject

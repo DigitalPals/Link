@@ -1,0 +1,12 @@
+<resources>
+    <!-- Link's fixed colours for Android's own parts: dialogs, checkboxes, the
+         window behind the screens. The screens draw the rest (Palette.kt). -->
+    <style name="Theme.LinkGateway" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:colorPrimary">#415F91</item>
+        <item name="android:colorAccent">#415F91</item>
+        <item name="android:colorControlActivated">#415F91</item>
+        <item name="android:windowBackground">#F9F9FF</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+</resources>

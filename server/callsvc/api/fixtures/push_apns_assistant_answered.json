@@ -1,0 +1,15 @@
+{
+  "aps": {
+    "alert": {
+      "title": "The assistant is answering a call",
+      "body": "Open Link to follow it or pick up."
+    },
+    "sound": "default",
+    "thread-id": "assistant"
+  },
+  "v": 1,
+  "kind": "assistant.answered",
+  "call_id": "7c8d9e0f-1a2b-4c3d-8e4f-5a6b7c8d9e0f",
+  "expires_at": 1796936605,
+  "sent_at_ms": 1796936305412
+}

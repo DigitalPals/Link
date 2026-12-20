@@ -1,0 +1,71 @@
+{
+  "hits": [
+    {
+      "chat": {
+        "chat_id": "wc_9a8b7c6d5e4f30211203a4b5c6d7e8f9",
+        "version": 111,
+        "kind": "group",
+        "name": "Texel weekend",
+        "members": 3,
+        "unread": 1,
+        "muted": true,
+        "can_send": true,
+        "last_activity_at": "2026-12-19T08:30:00Z",
+        "last_message": {
+          "message_id": "wm_281706f5e4d3c2b1a09988776655aa44",
+          "chat_id": "wc_9a8b7c6d5e4f30211203a4b5c6d7e8f9",
+          "version": 110,
+          "direction": "inbound",
+          "kind": "text",
+          "text": "Ferry is booked for the 27th ⛴️",
+          "sender": {
+            "name": "Noor Bakker",
+            "phone": "+31634567890"
+          },
+          "status": "received",
+          "created_at": "2026-12-19T08:30:00Z"
+        }
+      }
+    },
+    {
+      "chat": {
+        "chat_id": "wc_9a8b7c6d5e4f30211203a4b5c6d7e8f9",
+        "version": 111,
+        "kind": "group",
+        "name": "Texel weekend",
+        "members": 3,
+        "unread": 1,
+        "muted": true,
+        "can_send": true,
+        "last_activity_at": "2026-12-19T08:30:00Z",
+        "last_message": {
+          "message_id": "wm_281706f5e4d3c2b1a09988776655aa44",
+          "chat_id": "wc_9a8b7c6d5e4f30211203a4b5c6d7e8f9",
+          "version": 110,
+          "direction": "inbound",
+          "kind": "text",
+          "text": "Ferry is booked for the 27th ⛴️",
+          "sender": {
+            "name": "Noor Bakker",
+            "phone": "+31634567890"
+          },
+          "status": "received",
+          "created_at": "2026-12-19T08:30:00Z"
+        }
+      },
+      "message": {
+        "message_id": "wm_3928170605f4e3d2c1b0a99887766554",
+        "chat_id": "wc_9a8b7c6d5e4f30211203a4b5c6d7e8f9",
+        "version": 90,
+        "direction": "inbound",
+        "kind": "text",
+        "text": "Who’s driving to Texel on Friday?",
+        "sender": {
+          "name": "Sam Visser"
+        },
+        "status": "received",
+        "created_at": "2026-12-17T19:05:00Z"
+      }
+    }
+  ]
+}

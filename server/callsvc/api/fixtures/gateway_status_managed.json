@@ -1,0 +1,73 @@
+{
+  "state": "paired",
+  "switches": {
+    "calls": true,
+    "sms": true
+  },
+  "selected": {
+    "calls": true,
+    "sms": true
+  },
+  "calls": "not_ready",
+  "sms": "ready",
+  "pixel": {
+    "selection": "matched",
+    "network": "ready",
+    "incoming_sip": "unknown",
+    "audio": "needs_permission",
+    "sms": "ready",
+    "age_s": 4
+  },
+  "last_seen_at": "2033-05-18T03:33:16Z",
+  "app_version": "0.9.4",
+  "radio": {
+    "service": "in",
+    "level": 3,
+    "rat": "lte",
+    "rsrp": -98,
+    "rsrq": -11,
+    "sinr": 9,
+    "roaming": false,
+    "age_s": 4
+  },
+  "commands": {
+    "supported": [
+      "restart",
+      "reconnect",
+      "check_update",
+      "send_logs",
+      "test_text"
+    ],
+    "last": {
+      "id": "0f1e2d3c4b5a6978",
+      "kind": "test_text",
+      "state": "done",
+      "outcome": "delivered",
+      "round_trip_ms": 8400,
+      "requested_at": "2033-05-18T03:32:40Z",
+      "finished_at": "2033-05-18T03:32:49Z"
+    }
+  },
+  "management": {
+    "revision": "0123456789abcdef",
+    "silent": true,
+    "screen": true,
+    "media": false,
+    "report": {
+      "revision": "0123456789abcdef",
+      "silent": "applied",
+      "screen": "changed",
+      "media": "off",
+      "consent": true,
+      "root": true,
+      "unlocked": true,
+      "spam": false,
+      "standby": false,
+      "display": "off",
+      "screen_on_s": 90,
+      "wakes": 3,
+      "power": "ok",
+      "temp_deci_c": 264
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "error": {
+    "code": "gateway_not_claimed",
+    "message": "no Gateway claim with this code is waiting"
+  }
+}

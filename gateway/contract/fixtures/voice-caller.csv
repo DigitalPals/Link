@@ -1,0 +1,12 @@
+case,presentation,source,header,client_presentation,client_number
+local,allowed,0201234567,+31201234567,allowed,+31201234567
+international_prefix,allowed,0031612345678,+31612345678,allowed,+31612345678
+international,allowed,+441234567890,+441234567890,allowed,+441234567890
+withheld,restricted,+31612345678,restricted,restricted,
+private,restricted,,restricted,restricted,
+absent,unavailable,,unavailable,unavailable,
+unknown,unknown,+31612345678,unavailable,unavailable,
+blank,allowed,,unavailable,unavailable,
+invalid,allowed,+31612345678;user=phone,unavailable,unavailable,
+oversize,allowed,+1234567890123456,unavailable,unavailable,
+short,allowed,1233,unavailable,unavailable,

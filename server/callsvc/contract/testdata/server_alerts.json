@@ -1,0 +1,25 @@
+{
+  "description": "The notification text of every server.changed push (contract.ServerAlertText), in contract.AllServerChanges order. The server puts it in the APNs alert; the Android app shows the same words for the FCM data push. Both apps check their own texts against this file. The texts are fixed: never a phone's name or anything typed.",
+  "alerts": [
+    {"server_change": "quiet_hours_on", "title": "Quiet hours on", "body": "Changed on another phone. Calls are silenced unless you allow Favourites."},
+    {"server_change": "quiet_hours_off", "title": "Quiet hours off", "body": "Changed on another phone. Your phones ring again."},
+    {"server_change": "quiet_hours_scheduled", "title": "Quiet hours scheduled", "body": "Changed on another phone. During quiet hours, only allowed Favourites can ring."},
+    {"server_change": "battery_care_on", "title": "Battery care on", "body": "Changed on another phone. The Pixel gateway stops charging at the set level to keep its battery healthy."},
+    {"server_change": "battery_care_off", "title": "Battery care off", "body": "Changed on another phone. The Pixel gateway charges to 100% again."},
+    {"server_change": "transcripts_on", "title": "Transcripts on", "body": "Changed on another phone. Calls are now recorded, transcribed and summarised at home, and the audio is deleted afterwards."},
+    {"server_change": "transcripts_off", "title": "Transcripts off", "body": "Changed on another phone. Calls are no longer recorded or transcribed."},
+    {"server_change": "receptionist_on", "title": "Assistant on", "body": "Changed on another phone. The assistant answers calls you don't pick up and takes a message."},
+    {"server_change": "receptionist_off", "title": "Assistant off", "body": "Changed on another phone. Calls you don't pick up go to voicemail again."},
+    {"server_change": "phone_added", "title": "Phone added", "body": "A new phone can now use Link. If you didn't add it, remove it in Settings › Phones."},
+    {"server_change": "phone_disabled", "title": "Phone disabled", "body": "Changed on another phone. A phone was disabled and can't use Link until it is enabled again."},
+    {"server_change": "phone_enabled", "title": "Phone enabled", "body": "Changed on another phone. A disabled phone can use Link again."},
+    {"server_change": "phone_removed", "title": "Phone removed", "body": "Changed on another phone. A removed phone must pair again to use Link."},
+    {"server_change": "enrollment_code_created", "title": "Code to add a phone", "body": "Made on another phone. For the next 10 minutes it can add a phone to Link at home."},
+    {"server_change": "server_restart", "title": "Link server restarting", "body": "Restarted from another phone. Calls and texts can pause for up to a minute."},
+    {"server_change": "openai_unavailable", "title": "Assistant unavailable", "body": "Link could not reach OpenAI. Check the assistant in Link."},
+    {"server_change": "transcription_stalled", "title": "Check transcription", "body": "The AI worker may be offline or falling behind. Check Link AI."},
+    {"server_change": "summaries_failing", "title": "Summaries delayed", "body": "Several attempts to summarise a call failed. Check the AI worker."},
+    {"server_change": "budget_warning", "title": "OpenAI budget warning", "body": "Estimated usage has reached 80% of your monthly budget."},
+    {"server_change": "ai_settings", "title": "Assistant settings changed", "body": "Another phone changed call rules, retention or cost settings."}
+  ]
+}

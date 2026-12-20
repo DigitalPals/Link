@@ -1,0 +1,33 @@
+{
+  "server": {
+    "version": "0.1.0",
+    "started_at": "2033-05-17T19:00:00Z",
+    "ari_connected": false,
+    "storage_writable": true,
+    "active_calls": 0
+  },
+  "line": {
+    "route": "gateway",
+    "registration": "unknown",
+    "sms": "unconfigured",
+    "issues": [
+      "asterisk_unreachable"
+    ]
+  },
+  "gateway": {
+    "state": "unavailable",
+    "online": false,
+    "calls": "off",
+    "sms": "off",
+    "radio_history": []
+  },
+  "phones": [
+    {
+      "name": "iPhone Duo",
+      "platform": "ios",
+      "app_version": "0.1.0 (1)",
+      "push_ready": true,
+      "this_device": true
+    }
+  ]
+}

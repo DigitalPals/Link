@@ -1,0 +1,6 @@
+{
+  "provider": "fcm",
+  "token": "EXAMPLE-fcm-registration-token:APA91bEXAMPLEonly",
+  "app_version": "1.7.0 (1500)",
+  "whatsapp_alerts": true
+}

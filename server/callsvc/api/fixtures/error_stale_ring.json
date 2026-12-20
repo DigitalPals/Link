@@ -1,0 +1,6 @@
+{
+  "error": {
+    "code": "invalid_call_state",
+    "message": "this request was for another ring of the call"
+  }
+}

@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mkqV6pE1Ze4eJK4sMg+kLU852bZeZvTQVhReZnjz/J0='; style-src 'sha256-5Ho9BfwIAGMEHVq4g3gzz3A6o3AoO5rCkig56bOU+zE='; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Link · Server admin</title>
+<style>
+:root {
+  --bg:#f4f6f7; --card:#fff; --text:#161d23; --muted:#52616c; --line:#dae1e3;
+  --field:#fafbfc; --border:#9ca9ae; --green:#076747; --tint:#e1f5ea; --bad:#ac2c22;
+  --caution:#94500b; --shadow:0 2px 6px #12281c06,0 8px 26px #12281c04;
+}
+@media (prefers-color-scheme:dark) {
+  :root {
+    --bg:#0d0f13; --card:#191e24; --text:#f4f5f7; --muted:#b0bec6; --line:#323941;
+    --field:#11151a; --border:#616f7a; --green:#72e6a3; --tint:#143628; --bad:#ff9e96; --caution:#ffc378; --shadow:none;
+  }
+}
+* { box-sizing:border-box }
+[hidden],.error:empty { display:none !important }
+body { margin:0; color:var(--text); background:var(--bg); -webkit-text-size-adjust:100%;
+  font:1rem/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",Arial,"Liberation Sans",sans-serif }
+header { background:var(--card); border-bottom:1px solid var(--line) }
+.wrap { width:min(1120px,94%); margin:auto }
+.bar,nav,button,.row,.tag { display:flex; align-items:center; gap:9px }
+.bar { padding:18px 0; gap:12px }
+.bar strong { font-size:1.28rem; letter-spacing:-.04em }
+.bar strong span { color:var(--muted); font-weight:500 }
+.logo { width:42px; border-radius:12px }
+svg { flex:none }
+.icon,nav svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round }
+.tag { color:var(--green); margin-left:auto; font-size:.875rem; font-weight:600 }
+button,input,select { color:inherit; font:inherit }
+button,summary { cursor:pointer; font-weight:600 }
+button { min-height:44px; padding:8px 14px; justify-content:center; font-size:.92rem; color:var(--green);
+  background:var(--tint); border:0; border-radius:10px }
+button:hover { filter:brightness(.92) }
+:focus-visible { outline:3px solid var(--green); outline-offset:3px }
+#reset,nav button { background:transparent; color:var(--muted) }
+#reset { border:1px solid var(--line); margin-left:10px }
+nav { gap:14px }
+nav button { padding:13px 15px; border-radius:0; border-bottom:3px solid transparent }
+nav button:not([aria-current]):hover,#reset:hover { background:var(--field); color:var(--text) }
+nav [aria-current] { color:var(--green); border-color:currentColor }
+main { padding:32px 0 56px }
+form { display:grid; grid-template-columns:1.18fr 1fr; gap:24px; align-items:start }
+section,aside { min-width:0; background:var(--card); border:1px solid var(--line);
+  padding:clamp(20px,2.4vw,32px); border-radius:20px; box-shadow:var(--shadow); overflow-wrap:anywhere }
+aside { border-top:4px solid var(--green); padding-top:calc(clamp(20px,2.4vw,32px) - 3px) }
+h1,h2,h3,p,dl { margin:0 }
+h1,h2 { line-height:1.25; letter-spacing:-.035em }
+h1 { font-size:1.9rem }
+h2 { font-size:1.35rem }
+h3 { font-size:1rem; margin-top:20px }
+p,li { color:var(--muted); margin-top:7px; font-size:.95rem }
+ol,ul { padding-left:1.4em; margin:12px 0 0 }
+li+li { margin-top:12px }
+li::marker,summary { color:var(--green) }
+li::marker { font-weight:650 }
+.grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin:22px 0 16px }
+label { display:block; font-size:.92rem; font-weight:600 }
+input:not([type=checkbox]),select { display:block; width:100%; min-width:0; padding:10px 12px; margin-top:6px; font-size:1rem;
+  font-weight:400; border-radius:9px; background:var(--field); border:1px solid var(--border) }
+input::placeholder { color:var(--muted); opacity:.85 }
+small { display:block; margin-top:5px; font-size:.84rem; font-weight:400; color:var(--muted) }
+[aria-invalid=true] { border-color:var(--bad) !important }
+.error { color:var(--bad) }
+details,.divide { border-top:1px solid var(--line); margin-top:20px; padding-top:18px }
+details .grid { margin:14px 0 0 }
+input[type=checkbox] { width:21px; height:21px; margin:0; accent-color:var(--green) }
+.row { justify-content:space-between }
+.row h3 { margin:0 }
+#target,#versionField,#profileField,#import { margin-top:22px }
+#waiting { background:var(--field); border-radius:12px; padding:18px; margin-top:20px }
+#waiting p { margin:0 0 12px }
+#commands > div { background:#111821; color:#f0f6f8; padding:12px 17px 18px; border-radius:13px; margin-top:18px }
+#commands button { background:#25332f; color:#86efac; padding:6px 12px }
+#commands button:focus-visible { outline-color:#86efac }
+code { font: .9rem/1.6 ui-monospace,monospace }
+#commands code { display:block; margin-top:8px; user-select:all; -webkit-user-select:all }
+#commands code span { display:inline-block; max-width:100% }
+#commands+.note { margin-top:15px }
+#summary:not(:empty) { margin-top:20px; border-radius:12px; background:var(--field); padding:16px }
+#summary strong { display:block; margin-bottom:8px }
+#summary .row { font-size:.925rem; padding:4px 0; flex-wrap:wrap; border-bottom:1px solid var(--line) }
+#summary .row span { color:var(--muted) }
+#summary .ready { color:var(--green) }
+#summary .attention { color:var(--caution) }
+#summary p { color:var(--text) }
+#summary button { margin-top:12px }
+@media (min-width:901px) and (min-height:820px) { aside { position:sticky; top:20px } }
+@media (max-width:900px) {
+  form { grid-template-columns:100%; gap:16px }
+  .wrap { width:min(680px,92%) }
+  main { padding:20px 0 32px }
+  nav { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; padding-bottom:12px }
+  nav button { padding:8px 2px; border:0; border-radius:9px }
+  nav [aria-current] { background:var(--tint) }
+}
+@media (max-width:540px) {
+  .grid { grid-template-columns:100% }
+  .bar { gap:8px; padding:12px 0 }
+  .logo { width:34px; border-radius:9px }
+  .bar strong { font-size:1.08rem }
+  .tag,nav button,#reset { font-size:.82rem; gap:5px }
+  nav button { flex-direction:column; gap:3px }
+  #reset { margin:0; padding:8px }
+  h1 { font-size:1.6rem }
+  section,aside { border-radius:16px; padding:18px }
+  .row { flex-wrap:wrap }
+}
+@media (max-width:350px) { .bar strong span { display:none } }
+</style>
+</head>
+<body>
+<p id="unavailable" class="wrap">Open the trusted HTML file locally in a browser with JavaScript enabled.</p>
+<div id="panel" hidden>
+<header><div class="wrap">
+  <div class="bar">
+    <svg class="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="#0D0F13"/><g><path fill="#34DA4F" d="M341 184L352 184Q387.62 184 412.81 209.19Q438 234.38 438 270L438 418Q438 426.28 432.14 432.14Q426.28 438 418 438L270 438Q234.38 438 209.19 412.81Q184 387.62 184 352L184 270Q184 236.41 206.76 211.72Q229.52 187.02 263 184.29L263 236.73Q251.2 239.21 243.6 248.58Q236 257.94 236 270L236 352Q236 366.08 245.96 376.04Q255.92 386 270 386L386 386L386 270Q386 255.92 376.04 245.96Q366.08 236 352 236L341 236Z"/><path fill="#F4F5F7" d="M171 328L94 328Q85.72 328 79.86 322.14Q74 316.28 74 308L74 160Q74 124.38 99.19 99.19Q124.38 74 160 74L242 74Q277.62 74 302.81 99.19Q328 124.38 328 160L328 242Q328 275.59 305.24 300.28Q282.48 324.98 249 327.71L249 275.27Q260.8 272.79 268.4 263.42Q276 254.06 276 242L276 160Q276 145.92 266.04 135.96Q256.08 126 242 126L160 126Q145.92 126 135.96 135.96Q126 145.92 126 160L126 276L171 276Z"/></g></svg>
+    <strong>Link <span>Admin</span></strong>
+    <div class="tag"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 3 6v5q1 7 9 11 8-4 9-11V6Z M8 12l3 3 5-6"/></svg>Offline</div>
+    <button id="reset">Reset</button>
+  </div>
+  <nav aria-label="Server tasks">
+    <button data-task="setup" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h2M7 17.5h2"/></svg>Setup</button>
+    <button data-task="phones"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>Phones</button>
+    <button data-task="ai"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m10 4 2.2 6.8L19 13l-6.8 2.2L10 22l-2.2-6.8L1 13l6.8-2.2zM19 2v6m-3-3h6"/></svg>Local AI</button>
+    <button data-task="backup"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9v11h16V9M2 4h20v5H2zm8 9h4"/></svg>Backup</button>
+    <button data-task="update"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Update</button>
+    <button data-task="diagnostics"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h5l4-9 4 18 3-9h4"/></svg>Diagnostics</button>
+  </nav>
+</div></header>
+<main class="wrap">
+<form autocomplete="off" spellcheck="false" autocapitalize="off" novalidate>
+  <section id="setup">
+    <h1>Set up your server</h1>
+    <p>Enter your private LAN settings. Keep credentials and phone numbers out of this page.</p>
+    <div class="grid">
+      <label>Home network (CIDR)<input id="lan" placeholder="192.168.8.0/24" required></label>
+      <label>Default router<input id="router" placeholder="192.168.8.1" required></label>
+      <label>Link server IP<input id="server" placeholder="192.168.8.20" required><small>Unused, outside the DHCP pool</small></label>
+      <label>Gateway phone IP<input id="gateway" placeholder="192.168.8.21" required><small>Reserved on your Wi-Fi</small></label>
+      <label>Proxmox bridge<input id="bridge" placeholder="vmbr0" required></label>
+      <label>VPN subnet routers<input id="routers" placeholder="IP addresses or none" required></label>
+    </div>
+    <small>List every VPN router that rewrites traffic, including Tailscale. Separate LAN addresses with commas. Type <b>none</b> only if there are no such routers. A missing router can let remote phones pair as local.</small>
+    <details id="advanced">
+      <summary>VLAN and storage</summary>
+      <div class="grid">
+        <label>VLAN tag<input id="vlan" inputmode="numeric" placeholder="Untagged"></label>
+        <label>Container storage<input id="storage" placeholder="Automatic"></label>
+      </div>
+    </details>
+    <label class="divide">Dialing profile
+      <select id="dialing">
+        <option value="nl-generic">Netherlands</option>
+        <option value="nl-odido">Netherlands · Odido</option>
+        <option value="be-generic">Belgium · mobile only</option>
+      </select>
+      <small id="dialingHint"></small>
+    </label>
+    <div class="divide">
+      <label class="row">Include WhatsApp<input id="whatsapp" type="checkbox"></label>
+      <small>Optional, unofficial linked device. Choose during installation.</small>
+      <p id="account" hidden>Enter the primary account only at the installer's hidden prompt, using international digits without +. Later, scan the QR from Link with WhatsApp on your primary phone.</p>
+    </div>
+    <details>
+      <summary>Before installing</summary>
+      <p>Use an amd64 Proxmox node with Python 3.9+, template storage and outbound internet. Allow 2 cores, 3 GiB RAM and 16 GiB disk for an unprivileged Debian 13 container. Keep it off the public internet.</p>
+      <p>Check reservations against the host and all other devices. The preview cannot prove an address is free. To resume, use the same settings and container ID.</p>
+    </details>
+  </section>
+  <section id="phones" hidden>
+    <h1>Connect your phones</h1>
+    <p>Use trusted, signed apps. You need Link on Android for pairing, even if you usually use an iPhone.</p>
+    <ol>
+      <li>Join home Wi-Fi and turn off the VPN. Scan the installer’s setup QR. The HTTP page is read-only. Never enter private details there.</li>
+      <li>Compare all 12 key characters in Link with the terminal. Stop on any mismatch. Run the owner enrollment command printed by the installer in a private node shell. Finish in the app.</li>
+      <li>Apply the firewall rules. On the dedicated Android phone with the SIM, open Gateway and use <b>Check phone</b>. Verify the reserved address and grant the required permissions.</li>
+      <li>Open <b>Settings › Gateway</b> in Link for Android. Scan its invitation with Gateway. Match the phone name and code on both screens before confirming.</li>
+      <li>Enable voice and texts separately. Test both directions, including calls with your everyday phone locked.</li>
+    </ol>
+  </section>
+  <aside id="phoneHelp" hidden>
+    <h2>Incoming calls</h2>
+    <p>Each everyday phone needs push registration. Use the same Firebase project in the Android build and on the server. For iPhone, match the Apple team, bundle ID and APNs credentials.</p>
+    <p>Use the private server procedure in <b>docs/self-hosted-apps.md</b>. A fresh Android build without push cannot receive calls, even while open. Gateway needs no Firebase.</p>
+    <h3 class="divide">LAN firewall</h3>
+    <p>Allow only Gateway on TCP 5061 and 9443. Block it on TCP and UDP 5060. Allow everyday phones on TCP 80 and 8443, plus TCP and UDP 5060.</p>
+    <p>Allow both on UDP 10000–10199 for audio. Keep ARI on loopback. Never forward these ports to the internet.</p>
+  </aside>
+  <section id="ai" hidden>
+    <h1>Add local AI</h1>
+    <p>Transcribe and summarise recordings in a separate container on the same node. Start with a verified Link server.</p>
+    <label id="profileField">Model profile
+      <select id="profile">
+        <option value="auto">Automatic · largest that fits</option>
+        <option value="compact">Compact · 18 GB download</option>
+        <option value="full">Full · 35 GB download</option>
+      </select>
+    </label>
+    <h3>Check hardware first</h3>
+    <p>Requires AMD Strix Halo graphics, 25 GiB free GPU GTT, 8 logical CPUs, a Debian 13 template and DHCP on the same LAN. Compact needs 32 GiB free RAM and 64 GiB storage. Full needs 40 GiB and 112 GiB.</p>
+    <h3>Before creating the worker</h3>
+    <p>Use a verified release with the worker binary. Put the existing worker credential in <code>/run/link-worker-token</code> on the node, owned by root with mode 0600. Issuing another invalidates the previous worker.</p>
+    <p>See <b>docs/ai-container.md</b> for first-time setup. Remove the temporary file afterwards. Enable Transcripts in Link with the callers’ consent.</p>
+  </section>
+  <section id="backup" hidden>
+    <h1>Back up Link</h1>
+    <p>Save the server, credentials, messages, recordings and any WhatsApp session together. The separate AI worker stays outside this backup.</p>
+    <ol>
+      <li>Check space in <code>/var/lib/link-maintenance</code> and <code>/var/tmp</code>. Allow for a brief pause on some storage.</li>
+      <li>Run Diagnostics and wait for an idle line. Finish texts and WhatsApp sends. Keep Gateway connected and avoid new activity.</li>
+      <li>Run the backup command on the node. Save the backup ID only after verification completes.</li>
+    </ol>
+    <h3 class="divide">Protect the whole directory</h3>
+    <p>The local archive is <b>unencrypted</b>. Copy the complete directory to encrypted storage off the node. Follow <b>docs/maintenance.md</b> to test a restore to an isolated spare. Never start a second copy on the LAN.</p>
+  </section>
+  <section id="update" hidden>
+    <h1>Update server software</h1>
+    <p>Use a signed, backward-compatible release for the call service and any installed WhatsApp bridge. Check compatibility with your current version, stored data and apps.</p>
+    <label id="versionField">Exact release version<input id="version" placeholder="1.1.0" required></label>
+    <ol>
+      <li>Pin the independently trusted Ed25519 public key at <code>/etc/link/release.pub</code> on the node. Keep the directory and file root-owned and writable only by root.</li>
+      <li>Put the archive, <code>SHA256SUMS</code> and <code>SHA256SUMS.sig</code> in the version directory shown in the command. Use the verifier in the trusted tree. Never run code from the download directory.</li>
+      <li>Check snapshot support and free space. Back up, run Diagnostics and finish calls and sends. Keep the line quiet throughout the update.</li>
+    </ol>
+    <p>Run doctor afterwards. If interrupted, preserve the snapshot and follow recovery in <b>docs/maintenance.md</b>.</p>
+  </section>
+  <section id="diagnostics" hidden>
+    <h1>Check your server</h1>
+    <p>Use the node commands or run <code>/usr/local/sbin/link status</code> or <code>/usr/local/sbin/link doctor</code> as root inside Link.</p>
+    <h3>Read a summary</h3>
+    <p>Choose a plain text file or paste here with Ctrl+V or Cmd+V. Use one complete status or doctor summary only. Never include a shell prompt, logs, personal details or credentials.</p>
+    <button type="button" id="import">Choose summary file</button>
+    <input id="file" type="file" accept=".txt,text/plain" hidden>
+    <div id="summary" role="status"></div>
+  </section>
+  <aside id="shell">
+    <h2>Proxmox commands</h2>
+    <p>Nothing runs here. Review each command, then run it as root on the node from a trusted checkout or verified release.</p>
+    <label id="target">Link container ID <span id="optional">(optional)</span><input id="ctid" inputmode="numeric" placeholder="Automatic"><small id="idHint"></small></label>
+    <div id="waiting">
+      <p id="reason" role="status"></p>
+      <button type="submit">Check settings</button>
+    </div>
+    <div id="commands"></div>
+    <p class="note" id="note"></p>
+    <small id="feedback" role="status"></small>
+  </aside>
+</form>
+</main>
+</div>
+<script>
+"use strict";
+
+// Keep the command grammar in sync with deploy/lan.py, install.py and management/link-host.py.
+// Every variable is one allowlisted word. Paths, switches and verbs belong to the page.
+function ipv4(value) {
+  const parts = value.split(".");
+  if (parts.length !== 4 || !parts.every(p => /^(0|[1-9][0-9]{0,2})$/.test(p) && +p <= 255)) return NaN;
+  return parts.reduce((address, part) => address * 256 + Number(part), 0);
+}
+
+function release(value) {
+  return value.length <= 64 && /^v?[0-9]+\.[0-9]+\.[0-9]+(?:-[a-zA-Z0-9]+(?:[.-][a-zA-Z0-9]+)*)?$/.test(value);
+}
+
+function networkErrors(x, errors) {
+  const [base, prefix] = x.lan.split("/");
+  const first = ipv4(base), size = 2 ** (32 - Number(prefix));
+  const min = /^10\./.test(base) ? 8 : /^172\.(1[6-9]|2[0-9]|3[01])\./.test(base) ? 12 :
+    /^192\.168\./.test(base) ? 16 : Infinity;
+  if (!/^[0-9.]+\/[1-9][0-9]?$/.test(x.lan) || +prefix < min || +prefix > 29 || first % size !== 0) {
+    errors.lan = "Use a private network address and prefix with room for at least three hosts.";
+  }
+  function host(value) {
+    const n = ipv4(value);
+    return Number.isFinite(n) && (!!errors.lan || (n > first && n < first + size - 1));
+  }
+  const used = new Map();
+  for (const key of ["router", "server", "gateway"]) {
+    if (!host(x[key])) errors[key] = "Use a host IP on this network, excluding network and broadcast.";
+    else if (used.has(x[key])) errors[key] = errors[used.get(x[key])] = "Choose a separate address for each device.";
+    used.set(x[key], key);
+  }
+  if (x.routers !== "none" && (x.routers.length > 1024 || !x.routers.split(",").every(
+    ip => host(ip) && ip !== x.server && ip !== x.gateway))) {
+    errors.routers = "Use LAN router IPs separated by commas without spaces, or type none. Exclude Link and Gateway.";
+  }
+  if (!/^[A-Za-z][A-Za-z0-9._-]{0,14}$/.test(x.bridge)) errors.bridge = "Start with a letter. Use up to 15 letters, digits, dots, dashes or underscores.";
+  if (x.vlan && (!/^[1-9][0-9]{0,3}$/.test(x.vlan) || +x.vlan > 4094)) errors.vlan = "Use a tag from 1 to 4094.";
+  if (x.storage && !/^[A-Za-z][A-Za-z0-9._-]{0,63}$/.test(x.storage)) errors.storage = "Use a pool name starting with a letter (up to 64 characters).";
+}
+
+const dialingProfiles = new Map([
+  ["nl-generic", "No carrier voicemail shortcut."],
+  ["nl-odido", "Includes the Odido voicemail shortcut."],
+  ["be-generic", "Use Belgian mobile numbers in international (E.164) format only."],
+]);
+
+function plan(task, x) {
+  const errors = {}, steps = [];
+  if (task === "setup") {
+    networkErrors(x, errors);
+    if (!dialingProfiles.has(x.dialing)) errors.dialing = "Choose a listed dialing profile.";
+  }
+  if ((task !== "setup" || x.ctid) && !/^[1-9][0-9]{2,8}$/.test(x.ctid)) errors.ctid = "Enter the server ID from 100 to 999999999.";
+  if (task === "update" && !release(x.version)) errors.version = "Use the signed release version, such as 1.1.0 or 1.1.0-beta.1.";
+  if (task === "ai" && !["auto", "compact", "full"].includes(x.profile)) errors.profile = "Choose a listed profile.";
+  if (Object.keys(errors).length) return {errors, steps};
+
+  const node = "deploy/management/link-host.py --ctid " + x.ctid;
+  let note;
+  switch (task) {
+    case "setup": {
+      const flags = ["--bridge", x.bridge, "--lan", x.lan, "--router", x.router, "--server-ip", x.server,
+        "--gateway-ip", x.gateway, "--tailscale-routers", x.routers, x.whatsapp ? "--whatsapp" : "--no-whatsapp"];
+      flags.push("--dialing-profile", x.dialing);
+      for (const key of ["vlan", "storage", "ctid"]) if (x[key]) flags.push("--" + key, x[key]);
+      steps.push(["1. Preview", "./deploy/install.sh --dry-run " + flags.join(" ")],
+                 ["2. Install", "./deploy/install.sh " + flags.join(" ")]);
+      note = "Preview changes nothing. Installation asks before creating the container or downloading a template. Save the settings and ID, then continue with Phones.";
+      break;
+    }
+    case "ai": {
+      const ai = node + " install ai --profile " + x.profile;
+      steps.push(["1. Preview", ai], ["2. Create worker", ai + " --install --token-file /run/link-worker-token"]);
+      note = "Only the preview is read-only. The second command creates a new container and downloads models.";
+      break;
+    }
+    case "backup":
+      steps.push(["Create backup", node + " backup"]);
+      note = "This creates a local backup. Move a protected copy off the node.";
+      break;
+    case "update":
+      steps.push(["Verify and update", node + " update " + x.version + " /root/downloads/" + x.version]);
+      note = "This checks the signed bundle, takes a snapshot before changes and restarts changed services.";
+      break;
+    case "diagnostics":
+      steps.push(["Quick status", node + " status"], ["Full check", node + " doctor"]);
+      note = "Both checks are read-only. Doctor also checks the LAN, services and enabled Gateway routes.";
+      break;
+  }
+  return {errors, steps, note};
+}
+
+// Only accept a complete Server.inspect report. Never render its text or use it for commands.
+function summary(text) {
+  if (!text || text.length > 2048) return null;
+  const lines = text.replace(/\r\n/g, "\n").replace(/\n$/, "").split("\n");
+  const pending = lines[0] === "An update is incomplete. Check the line and run update --recover on this node.";
+  if (pending) lines.shift();
+  const header = /^Link server (\S+)$/.exec(lines.shift());
+  if (!header || (header[1] !== "source" && !release(header[1]))) return null;
+  const profile = /^Dialing profile ([a-z-]+)\.$/.exec(lines.shift());
+  if (!profile || !dialingProfiles.has(profile[1])) return null;
+  const line = /^Link has (\d+) active calls\. Asterisk has (\d+) calls and (\d+) channels\.$/.exec(lines.shift());
+  const push = /^ARI connected\. State writable\. Push ready on (\d+) of (\d+) enabled phones\.$/.exec(lines.shift());
+  if (!line || !push || ![...line.slice(1), ...push.slice(1)].every(n => /^(0|[1-9]\d{0,5})$/.test(n))) return null;
+  const [calls, asterisk, channels, ready, phones] = [...line.slice(1), ...push.slice(1)].map(Number);
+  if (ready > phones || (ready < phones && lines.shift() !== "Check push credentials and phone registrations for background ringing.")) return null;
+  const wa = /^WhatsApp (ready|unpaired|disconnected)\.$/.exec(lines[0]);
+  if (wa) lines.shift();
+  const status = /^Gateway voice (registered|off or unavailable)\. Texts (ready|off or unavailable)\. Run link doctor for route checks\.$/.exec(lines[0]);
+  const doctor = /^Gateway (empty|invited|claimed|paired)\. Calls (ready|intentionally_off)\. Texts (ready|intentionally_off)\.$/.exec(lines[0]);
+  const api = /^HTTPS API reachable \((ok|degraded)\)\. Setup page reachable\.$/.exec(lines[1]);
+  if (status ? lines.length !== 1 : (!doctor || !api || lines.length !== 2)) return null;
+  if (doctor && doctor[1] !== "paired" && doctor.includes("ready")) return null;
+
+  const facts = {"Active calls":calls, "Asterisk calls":asterisk, "Channels":channels, "Push ready":ready + " of " + phones};
+  const advice = [];
+  if (pending) advice.push("Update incomplete. Follow recovery in docs/maintenance.md before other maintenance.");
+  if (calls || asterisk || channels) advice.push("The line was busy. Wait and check again before maintenance.");
+  if (!phones) advice.push("Enroll an everyday phone using the Phones guide.");
+  else if (ready < phones) advice.push("Check push credentials and reopen Link on each phone to register for calls.");
+  if (doctor) {
+    facts.Gateway = doctor[1] === "empty" ? "unpaired" : doctor[1];
+    facts.Voice = doctor[2] === "ready" ? "ready" : "switched off";
+    facts.Texts = doctor[3] === "ready" ? "ready" : "switched off";
+    facts["Phone API"] = api[1];
+    if (doctor[1] !== "paired") advice.push("Finish Gateway pairing on home Wi-Fi. Both routes stay off until paired.");
+    else if (doctor.includes("intentionally_off")) advice.push("Check the voice and text switches in Gateway settings.");
+    if (api[1] === "degraded" && phones && ready === phones && doctor[1] === "paired") return null;
+  } else {
+    facts.Voice = status[1];
+    facts.Texts = status[2];
+    advice.push("Run doctor to check pairing and enabled routes.");
+  }
+  if (wa) {
+    facts.WhatsApp = wa[1];
+    if (wa[1] !== "ready") advice.push("Check WhatsApp in Link. A disconnected device may be paused.");
+  }
+  return {kind:status ? "Status" : "Doctor", facts, advice, missingPush:ready < phones};
+}
+
+function start() {
+  const byId = id => document.getElementById(id);
+  const form = document.querySelector("form");
+  const fields = [...form.querySelectorAll("input:not([type=file]),select")];
+  const tabs = document.querySelectorAll("nav button");
+  const commands = byId("commands"), feedback = byId("feedback"), report = byId("summary");
+  let task = "setup", checked = false, importId = 0;
+
+  function add(parent, tag, text, style = "") {
+    const child = document.createElement(tag);
+    child.textContent = text;
+    child.className = style;
+    parent.append(child);
+    return child;
+  }
+
+  for (const field of fields) {
+    const error = add(field.parentNode, "small", "", "error");
+    error.id = field.id + "Error";
+    field.setAttribute("aria-describedby", error.id);
+  }
+
+  function current() {
+    return plan(task, Object.fromEntries(fields.map(f => [f.id, f.type === "checkbox" ? f.checked : f.value])));
+  }
+
+  async function copy(button, code, index) {
+    const value = current().steps[index]?.[1];
+    if (!value || value !== code.textContent) return render();
+    try {
+      await navigator.clipboard.writeText(value);
+      if (button.isConnected) {
+        button.textContent = "Copied";
+        feedback.textContent = "Copied one command. Review it in your private shell.";
+        setTimeout(() => { button.textContent = "Copy"; }, 2000);
+      }
+    } catch {
+      if (!button.isConnected) return;
+      const selection = window.getSelection(), range = document.createRange();
+      range.selectNodeContents(code);
+      selection.removeAllRanges();
+      selection.addRange(range);
+      feedback.textContent = "Clipboard unavailable. Copy the selected command manually.";
+    }
+  }
+
+  function render() {
+    commands.replaceChildren();
+    feedback.textContent = "";
+    byId("account").hidden = !byId("whatsapp").checked;
+    const dialing = byId("dialing").value;
+    byId("dialingHint").textContent = dialingProfiles.has(dialing)
+      ? dialingProfiles.get(dialing) + " Build your apps with the same profile (" + dialing + ")." : "";
+    if (task === "phones") return;
+    const {errors, steps, note} = current();
+    const invalid = Object.keys(errors);
+    for (const field of fields) {
+      const message = (checked || field.value) && errors[field.id];
+      byId(field.id + "Error").textContent = message || "";
+      field.setAttribute("aria-invalid", message ? "true" : "false");
+    }
+    byId("waiting").hidden = !!steps.length;
+    byId("reason").textContent = invalid.length ? "Check " + invalid.length +
+      (invalid.length === 1 ? " field" : " fields") + " to prepare your commands." : "";
+    byId("note").textContent = note || "";
+    steps.forEach(([label, value], index) => {
+      const box = add(commands, "div", "");
+      const row = add(box, "div", "", "row");
+      add(row, "h3", label);
+      const button = add(row, "button", "Copy");
+      button.type = "button";
+      button.setAttribute("aria-label", "Copy " + label);
+      // Keep options together on narrow screens while copying a single plain line.
+      const code = add(box, "code", "");
+      for (const word of value.split(" ")) {
+        if (code.firstChild) code.append(" ");
+        add(code, "span", word);
+      }
+      button.onclick = () => copy(button, code, index);
+    });
+  }
+
+  function selectTask(name) {
+    task = name;
+    checked = false;
+    for (const tab of tabs) {
+      const active = tab.dataset.task === task;
+      byId(tab.dataset.task).hidden = !active;
+      if (active) tab.setAttribute("aria-current", "page");
+      else tab.removeAttribute("aria-current");
+    }
+    byId("shell").hidden = task === "phones";
+    byId("phoneHelp").hidden = task !== "phones";
+    byId("optional").hidden = byId("ctid").required = task !== "setup";
+    byId("ctid").placeholder = task === "setup" ? "Automatic" : "e.g. 312";
+    byId("idHint").textContent = task === "setup" ? "Leave blank for automatic selection." :
+      "Use the server ID printed by the installer.";
+    render();
+  }
+
+  function clearReport() {
+    importId++;
+    report.replaceChildren();
+  }
+
+  function showReport(text) {
+    clearReport();
+    const result = summary(text);
+    if (!result) {
+      add(report, "p", "Unrecognised summary. Use one complete status or doctor result. If a check stopped, follow its error privately in the shell.");
+    } else {
+      add(report, "strong", result.kind + " · imported snapshot");
+      for (const [label, value] of Object.entries(result.facts)) {
+        const row = add(report, "div", "", "row");
+        add(row, "span", label);
+        const good = ["ready", "ok", "paired", "registered"].includes(value);
+        const warn = ["degraded", "disconnected", "off or unavailable"].includes(value) ||
+          (label === "Push ready" && result.missingPush) || (typeof value === "number" && value > 0);
+        add(row, "b", value, good ? "ready" : warn ? "attention" : "");
+      }
+      for (const hint of result.advice) add(report, "p", hint);
+      add(report, "small", "This is a past reading. Always check the current line and pending sends before making changes.");
+    }
+    const clear = add(report, "button", "Clear summary");
+    clear.type = "button";
+    clear.onclick = () => { clearReport(); byId("import").focus(); };
+  }
+
+  byId("import").onclick = () => byId("file").click();
+  byId("file").onchange = async event => {
+    const file = event.target.files[0];
+    event.target.value = "";
+    clearReport();
+    if (!file) return;
+    const id = importId;
+    const text = file.size <= 2048 ? await file.text().catch(() => "") : "";
+    if (importId === id) showReport(text);
+  };
+  document.addEventListener("paste", event => {
+    const text = event.clipboardData?.getData("text/plain") || "";
+    if (task === "diagnostics" && (event.target !== byId("ctid") || !/^\d+$/.test(text))) {
+      event.preventDefault();
+      showReport(text);
+    } else if (fields.includes(event.target) && !/^[a-zA-Z0-9._,\/-]+$/.test(text)) {
+      event.preventDefault();
+      event.target.value = "";
+      render();
+      feedback.textContent = "Paste only the requested setting.";
+    }
+  });
+  form.oninput = event => {
+    if (event.target === byId("ctid")) clearReport();
+    render();
+  };
+  form.onsubmit = event => {
+    event.preventDefault();
+    checked = true;
+    render();
+    const first = form.querySelector('[aria-invalid="true"]');
+    if (first) {
+      if (first.closest("details")) first.closest("details").open = true;
+      first.focus();
+    }
+  };
+  for (const tab of tabs) tab.onclick = () => selectTask(tab.dataset.task);
+  function reset() {
+    form.reset();
+    for (const detail of form.querySelectorAll("details")) detail.open = false;
+    clearReport();
+    selectTask("setup");
+  }
+  byId("reset").onclick = reset;
+  window.addEventListener("pagehide", reset);
+  reset();
+  byId("unavailable").hidden = true;
+  byId("panel").hidden = false;
+}
+
+if (typeof document !== "undefined" && location.protocol === "file:" && window === top) start();
+</script>
+</body>
+</html>

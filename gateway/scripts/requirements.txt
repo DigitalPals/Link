@@ -1,0 +1,2 @@
+# Linux x86_64 build host. SWIG code generation must match the verified build.
+swig==4.3.0 --hash=sha256:6cbbb7a6a12a0127b8d1f9c7f670f9e7ad0721f7303922d8b348c1646f8dbef3

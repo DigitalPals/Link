@@ -1,0 +1,66 @@
+{
+  "server": {
+    "version": "0.1.0",
+    "started_at": "2033-05-17T19:00:00Z",
+    "ari_connected": true,
+    "storage_writable": true,
+    "active_calls": 0
+  },
+  "line": {
+    "route": "gateway",
+    "registration": "unregistered",
+    "sms": "ready",
+    "issues": [
+      "gateway_no_service"
+    ]
+  },
+  "gateway": {
+    "state": "paired",
+    "online": true,
+    "calls": "not_ready",
+    "sms": "not_ready",
+    "last_seen_at": "2033-05-18T03:33:16Z",
+    "app_version": "0.13.4",
+    "radio": {
+      "service": "out",
+      "level": 0,
+      "rat": "none",
+      "roaming": false,
+      "age_s": 2
+    },
+    "radio_history": [
+      {
+        "at": "2033-05-18T03:25:00Z",
+        "low": 1,
+        "high": 2,
+        "rat": "lte",
+        "no_service": true
+      },
+      {
+        "at": "2033-05-18T03:30:00Z",
+        "low": 0,
+        "high": 0,
+        "rat": "none",
+        "no_service": true
+      }
+    ]
+  },
+  "phones": [
+    {
+      "name": "Pixel 9",
+      "platform": "android",
+      "app_version": "0.13.0 (13)",
+      "push_ready": true,
+      "this_device": true,
+      "last_seen_at": "2033-05-18T03:33:10Z"
+    },
+    {
+      "name": "iPhone Duo",
+      "platform": "ios",
+      "app_version": "0.1.0 (1)",
+      "push_ready": false,
+      "this_device": false,
+      "last_seen_at": "2033-05-18T02:58:41Z"
+    }
+  ]
+}

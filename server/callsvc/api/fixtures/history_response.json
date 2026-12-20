@@ -1,0 +1,38 @@
+{
+  "entries": [
+    {
+      "call_id": "3f2c8a1e-7b4d-4c6e-9a1f-2b3c4d5e6f70",
+      "direction": "inbound",
+      "outcome": "missed",
+      "end_reason": "caller_cancelled",
+      "device": "cleared",
+      "remote": {
+        "number": "+31201234567",
+        "presentation": "allowed"
+      },
+      "started_at": "2026-12-10T21:04:05Z",
+      "ended_at": "2026-12-10T21:04:29Z"
+    },
+    {
+      "call_id": "5a6b7c8d-9e0f-4a1b-8c2d-3e4f5a6b7c8d",
+      "direction": "outbound",
+      "outcome": "completed",
+      "end_reason": "completed",
+      "device": "originator",
+      "handled_by": {
+        "device_id": "c4d5e6f7-0a1b-4c2d-8e3f-4a5b6c7d8e9f",
+        "name": "Galaxy Z Fold8"
+      },
+      "remote": {
+        "number": "+31612345678",
+        "presentation": "allowed"
+      },
+      "started_at": "2026-12-10T20:51:02Z",
+      "answered_at": "2026-12-10T20:51:09Z",
+      "ended_at": "2026-12-10T21:03:12Z",
+      "transcript": "ready",
+      "summary": "De garage bevestigt dat de auto morgen na twaalf uur klaar is."
+    }
+  ],
+  "next_before": "MTc5NjkzNTg2MjAwMC41YTZiN2M4ZC05ZTBmLTRhMWItOGMyZC0zZTRmNWE2YjdjOGQ"
+}

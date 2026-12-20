@@ -1,0 +1,37 @@
+{
+  "entries": [
+    {
+      "call_id": "9e0f1a2b-3c4d-4e5f-8a6b-7c8d9e0f1a2b",
+      "direction": "inbound",
+      "outcome": "assistant",
+      "end_reason": "assistant",
+      "device": "assistant",
+      "remote": {
+        "number": "+31612345678",
+        "presentation": "allowed"
+      },
+      "started_at": "2026-12-10T21:10:00Z",
+      "ended_at": "2026-12-10T21:10:41Z",
+      "transcript": "ready",
+      "assistant": {
+        "answered_at": "2026-12-10T21:10:04Z",
+        "outcome": "no_message"
+      },
+      "suspected_spam": true
+    },
+    {
+      "call_id": "0f1a2b3c-4d5e-4f6a-9b7c-8d9e0f1a2b3c",
+      "direction": "inbound",
+      "outcome": "missed",
+      "end_reason": "caller_cancelled",
+      "device": "cleared",
+      "remote": {
+        "number": "+31201234567",
+        "presentation": "allowed"
+      },
+      "started_at": "2026-12-10T21:06:12Z",
+      "ended_at": "2026-12-10T21:06:20Z",
+      "suspected_spam": true
+    }
+  ]
+}

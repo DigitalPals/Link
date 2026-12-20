@@ -1,0 +1,10 @@
+<resources>
+    <style name="Theme.LinkGateway" parent="android:Theme.Material.NoActionBar">
+        <item name="android:colorPrimary">#AAC7FF</item>
+        <item name="android:colorAccent">#AAC7FF</item>
+        <item name="android:colorControlActivated">#AAC7FF</item>
+        <item name="android:windowBackground">#111318</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+</resources>

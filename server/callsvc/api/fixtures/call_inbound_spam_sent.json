@@ -1,0 +1,15 @@
+{
+  "call_id": "9e0f1a2b-3c4d-4e5f-8a6b-7c8d9e0f1a2b",
+  "version": 2,
+  "direction": "inbound",
+  "state": "ringing",
+  "device": "assistant",
+  "remote": {
+    "number": "+31612345678",
+    "presentation": "allowed"
+  },
+  "created_at": "2026-12-10T21:10:00Z",
+  "ring_expires_at": "2026-12-10T21:11:00Z",
+  "transcribe": false,
+  "suspected_spam": true
+}

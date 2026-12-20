@@ -1,0 +1,19 @@
+{
+  "call_id": "7c8d9e0f-1a2b-4c3d-8e4f-5a6b7c8d9e0f",
+  "segments": [
+    {
+      "index": 1,
+      "speaker": "remote",
+      "start_ms": 5600,
+      "text": "Hallo, met Jan de Vries. Het gaat over de offerte voor de verbouwing, het is dringend.",
+      "final": true
+    },
+    {
+      "index": 2,
+      "speaker": "assistant",
+      "start_ms": 10300,
+      "text": "Dat geef ik door.",
+      "final": false
+    }
+  ]
+}

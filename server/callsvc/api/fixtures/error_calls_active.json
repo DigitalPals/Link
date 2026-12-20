@@ -1,0 +1,6 @@
+{
+  "error": {
+    "code": "calls_active",
+    "message": "a call is active: restart when the line is idle"
+  }
+}

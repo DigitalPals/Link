@@ -1,0 +1,6 @@
+{
+  "error": {
+    "code": "device_self",
+    "message": "this is the phone you are using: disable or remove it from another phone"
+  }
+}

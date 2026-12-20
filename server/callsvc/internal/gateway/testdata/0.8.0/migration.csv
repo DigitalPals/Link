@@ -1,0 +1,6 @@
+file,loads,state,calls,sms,account
+paired.json,yes,paired,off,off,none
+paired-voice.json,yes,paired,on,on,kept
+supervised.json,yes,legacy_trial,off,off,kept
+revoked.json,yes,empty,off,off,none
+other-server.json,no,unavailable,off,off,none

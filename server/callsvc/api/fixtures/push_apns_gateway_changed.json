@@ -1,0 +1,15 @@
+{
+  "aps": {
+    "alert": {
+      "title": "Gateway paired",
+      "body": "A Pixel is now Link's Gateway. If you didn't pair it, remove it in Settings › Gateway."
+    },
+    "sound": "default",
+    "thread-id": "gateway"
+  },
+  "v": 1,
+  "kind": "gateway.changed",
+  "change": "paired",
+  "expires_at": 1796940245,
+  "sent_at_ms": 1796936645123
+}

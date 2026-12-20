@@ -1,0 +1,6 @@
+{
+  "error": {
+    "code": "whatsapp_send_abandoned",
+    "message": "this send was looked up before it arrived and was not made; send again with a new key"
+  }
+}

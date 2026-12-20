@@ -1,0 +1,37 @@
+{
+  "call_id": "7c8d9e0f-1a2b-4c3d-8e4f-5a6b7c8d9e0f",
+  "state": "ready",
+  "language": "nl",
+  "segments": [
+    {
+      "speaker": "assistant",
+      "start_ms": 700,
+      "end_ms": 4900,
+      "text": "Goedenavond, u spreekt met de assistent van Alex. Waarmee kan ik u helpen?"
+    },
+    {
+      "speaker": "remote",
+      "start_ms": 5600,
+      "end_ms": 9800,
+      "text": "Hallo, met Jan de Vries. Het gaat over de offerte voor de verbouwing, het is dringend."
+    },
+    {
+      "speaker": "assistant",
+      "start_ms": 10300,
+      "end_ms": 13900,
+      "text": "Dat geef ik door. Op welk nummer kan Alex u terugbellen?"
+    },
+    {
+      "speaker": "remote",
+      "start_ms": 14500,
+      "end_ms": 17800,
+      "text": "Nul zes, twaalf, vierendertig, zesenvijftig, achtenzeventig."
+    },
+    {
+      "speaker": "assistant",
+      "start_ms": 18200,
+      "end_ms": 24600,
+      "text": "Nul zes, één twee, drie vier, vijf zes, zeven acht. Klopt dat? Dan laat ik Alex u zo snel mogelijk terugbellen."
+    }
+  ]
+}

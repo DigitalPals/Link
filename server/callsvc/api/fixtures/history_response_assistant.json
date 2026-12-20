@@ -1,0 +1,51 @@
+{
+  "entries": [
+    {
+      "call_id": "7c8d9e0f-1a2b-4c3d-8e4f-5a6b7c8d9e0f",
+      "direction": "inbound",
+      "outcome": "assistant",
+      "end_reason": "assistant",
+      "device": "assistant",
+      "remote": {
+        "number": "+31612345678",
+        "presentation": "allowed"
+      },
+      "started_at": "2026-12-10T20:58:10Z",
+      "ended_at": "2026-12-10T21:00:41Z",
+      "transcript": "ready",
+      "assistant": {
+        "answered_at": "2026-12-10T20:58:25Z",
+        "outcome": "message",
+        "message": {
+          "caller_name": "Jan de Vries",
+          "reason": "Wil de offerte voor de verbouwing bespreken.",
+          "callback_number": "0612345678",
+          "urgent": true
+        }
+      },
+      "content_expires_at": "2027-03-10T21:00:41Z"
+    },
+    {
+      "call_id": "8d9e0f1a-2b3c-4d4e-9f5a-6b7c8d9e0f1a",
+      "direction": "inbound",
+      "outcome": "answered",
+      "end_reason": "completed",
+      "device": "answered",
+      "handled_by": {
+        "device_id": "c4d5e6f7-0a1b-4c2d-8e3f-4a5b6c7d8e9f",
+        "name": "Galaxy Z Fold8"
+      },
+      "remote": {
+        "number": "+31201234567",
+        "presentation": "allowed"
+      },
+      "started_at": "2026-12-10T20:55:00Z",
+      "answered_at": "2026-12-10T20:55:58Z",
+      "ended_at": "2026-12-10T20:57:30Z",
+      "assistant": {
+        "answered_at": "2026-12-10T20:55:15Z",
+        "outcome": "put_through"
+      }
+    }
+  ]
+}

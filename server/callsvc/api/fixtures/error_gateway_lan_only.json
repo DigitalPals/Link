@@ -1,0 +1,6 @@
+{
+  "error": {
+    "code": "gateway_lan_only",
+    "message": "pair a Gateway from the home network"
+  }
+}

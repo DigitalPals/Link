@@ -1,0 +1,8 @@
+{
+  "language": "nl",
+  "segments": [],
+  "summary": "",
+  "models": {
+    "stt": "whisper-large-v3"
+  }
+}

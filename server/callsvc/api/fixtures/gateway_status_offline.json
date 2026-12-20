@@ -1,0 +1,18 @@
+{
+  "state": "paired",
+  "switches": {
+    "calls": true,
+    "sms": true
+  },
+  "selected": {
+    "calls": true,
+    "sms": true
+  },
+  "calls": "offline",
+  "sms": "offline",
+  "last_seen_at": "2033-05-18T03:30:16Z",
+  "app_version": "0.9.4",
+  "commands": {
+    "supported": []
+  }
+}

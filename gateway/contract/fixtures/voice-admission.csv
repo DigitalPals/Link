@@ -1,0 +1,15 @@
+case,selected,calls,same_account,authenticated,lifetime_s,age_ms,busy,result
+ready,true,true,true,true,300,0,false,admit
+no_selection,false,true,true,true,300,0,false,unavailable
+calls_off,true,false,true,true,300,0,false,unavailable
+previous_pairing,true,true,false,true,300,0,false,unavailable
+not_registered,true,true,true,false,300,0,false,unavailable
+unregistered,true,true,true,true,0,0,false,unavailable
+excessive_expiry,true,true,true,true,301,0,false,unavailable
+clock_reset,true,true,true,true,300,-1,false,unavailable
+short_grant,true,true,true,true,90,89999,false,admit
+expired,true,true,true,true,90,90000,false,unavailable
+stale,true,true,true,true,300,300001,false,unavailable
+occupied,true,true,true,true,300,1,true,busy
+occupied_expired,true,true,true,true,90,90000,true,busy
+occupied_route_closed,true,false,true,true,90,90000,true,busy

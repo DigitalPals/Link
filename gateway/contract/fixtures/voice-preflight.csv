@@ -1,0 +1,8 @@
+case,helper,digital_method,report_audio,eligible
+idle_capable,ready,ready,ready,true
+locked,needs_unlock,unknown,needs_unlock,false
+permission_missing,needs_permission,unknown,needs_permission,false
+helper_disconnected,unavailable,ready,unavailable,false
+no_method,ready,unavailable,unavailable,false
+permission_alone,ready,unknown,unknown,false
+stale_helper,unknown,ready,unknown,false

@@ -1,0 +1,71 @@
+{
+  "chats": [
+    {
+      "chat_id": "wc_4f1d2c3b5a6978e0a1b2c3d4e5f60718",
+      "version": 119,
+      "kind": "direct",
+      "name": "Anna de Vries",
+      "phone": "+31612345678",
+      "unread": 1,
+      "can_send": true,
+      "last_activity_at": "2026-12-19T09:41:00Z",
+      "last_message": {
+        "message_id": "wm_8e7d6c5b4a39281706f5e4d3c2b1a090",
+        "chat_id": "wc_4f1d2c3b5a6978e0a1b2c3d4e5f60718",
+        "version": 118,
+        "direction": "inbound",
+        "kind": "text",
+        "text": "I’m by the canal entrance 👋",
+        "status": "received",
+        "created_at": "2026-12-19T09:41:00Z"
+      }
+    },
+    {
+      "chat_id": "wc_9a8b7c6d5e4f30211203a4b5c6d7e8f9",
+      "version": 111,
+      "kind": "group",
+      "name": "Texel weekend",
+      "members": 3,
+      "unread": 1,
+      "muted": true,
+      "can_send": true,
+      "last_activity_at": "2026-12-19T08:30:00Z",
+      "last_message": {
+        "message_id": "wm_281706f5e4d3c2b1a09988776655aa44",
+        "chat_id": "wc_9a8b7c6d5e4f30211203a4b5c6d7e8f9",
+        "version": 110,
+        "direction": "inbound",
+        "kind": "text",
+        "text": "Ferry is booked for the 27th ⛴️",
+        "sender": {
+          "name": "Noor Bakker",
+          "phone": "+31634567890"
+        },
+        "status": "received",
+        "created_at": "2026-12-19T08:30:00Z"
+      }
+    },
+    {
+      "chat_id": "wc_1c2d3e4f5a6b7c8d9e0fa1b2c3d4e5f6",
+      "version": 105,
+      "kind": "direct",
+      "name": "Milo Janssen",
+      "phone": "+31623456789",
+      "unread": 2,
+      "can_send": true,
+      "last_activity_at": "2026-12-19T08:12:00Z",
+      "last_message": {
+        "message_id": "wm_1706f5e4d3c2b1a09988776655aa4433",
+        "chat_id": "wc_1c2d3e4f5a6b7c8d9e0fa1b2c3d4e5f6",
+        "version": 104,
+        "direction": "inbound",
+        "kind": "text",
+        "text": "Can you send me the address?",
+        "status": "received",
+        "created_at": "2026-12-19T08:12:00Z"
+      }
+    }
+  ],
+  "next_before": "MTc5NzY2NzkyMDAwMC53Y18xYzJkM2U0ZjVhNmI3YzhkOWUwZmExYjJjM2Q0ZTVmNg",
+  "cursor": "M2Y5YTFjMGU3YjJkNGE2OC4xMjA"
+}

@@ -1,0 +1,6 @@
+{
+  "error": {
+    "code": "assistant_unavailable",
+    "message": "the assistant can't answer calls now: decline the call instead"
+  }
+}

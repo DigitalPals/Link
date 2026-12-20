@@ -1,0 +1,6 @@
+{
+  "error": {
+    "code": "whatsapp_not_on_whatsapp",
+    "message": "the number has no WhatsApp account"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "status": "ok",
+  "version": "0.1.0",
+  "started_at": "2026-12-10T19:00:00Z",
+  "ari_connected": true,
+  "state_writable": true,
+  "enabled_devices": 2,
+  "push_ready_devices": 2,
+  "active_calls": 0,
+  "trunk_registered": true,
+  "line_issues": []
+}

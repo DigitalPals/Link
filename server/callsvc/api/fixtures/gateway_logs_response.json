@@ -1,0 +1,22 @@
+{
+  "received_at": "2033-05-18T03:33:20Z",
+  "app_version": "0.15.0",
+  "lines": [
+    {
+      "at": "2033-05-18T02:10:04Z",
+      "text": "started trigger=boot before_unlock=no"
+    },
+    {
+      "at": "2033-05-18T02:10:05Z",
+      "text": "link=paired calls=eligible texts=eligible before_unlock=no helper=root"
+    },
+    {
+      "at": "2033-05-18T02:11:00Z",
+      "text": "battery care: on, charging stops at 80% and starts at 75%"
+    },
+    {
+      "at": "2033-05-18T03:33:18Z",
+      "text": "command send_logs"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "version": 4,
+  "receptionist": {
+    "spam_to_assistant": false
+  }
+}

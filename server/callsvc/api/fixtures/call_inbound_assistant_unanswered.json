@@ -1,0 +1,14 @@
+{
+  "call_id": "4f8e71bc-91c3-46d0-81d4-c7d82b0c9541",
+  "version": 3,
+  "direction": "inbound",
+  "state": "ended",
+  "end_reason": "assistant_failed",
+  "device": "cleared",
+  "remote": {
+    "presentation": "restricted"
+  },
+  "created_at": "2026-12-10T21:04:05Z",
+  "ended_at": "2026-12-10T21:04:19Z",
+  "transcribe": false
+}

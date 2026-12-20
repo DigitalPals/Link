@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "rate_limited",
+    "message": "too many outbound calls; retry later",
+    "retry_after_s": 42
+  }
+}

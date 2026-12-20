@@ -1,0 +1,9 @@
+{
+  "language": "nl",
+  "segments": [],
+  "summary": "Alex heeft zijn afspraak bij De Linden verzet naar dinsdag om 10.00 uur.",
+  "models": {
+    "stt": "saved",
+    "llm": "gemma-4-31B_q4_0-it"
+  }
+}

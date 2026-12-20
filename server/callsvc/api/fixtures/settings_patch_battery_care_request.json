@@ -1,0 +1,6 @@
+{
+  "version": 4,
+  "battery_care": {
+    "limit_percent": 85
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "version_code": 57,
+  "version_name": "0.3.0",
+  "size_bytes": 48213504,
+  "sha256": "3f2c8e1a9b7d6c5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b9c8d7e6f5a4b3c2d1e",
+  "release_notes": "Calls sound clearer on a weak connection.\nThe keypad pastes numbers.",
+  "published_at": "2026-12-10T21:04:05Z",
+  "download_path": "/v1/app/android/apk"
+}

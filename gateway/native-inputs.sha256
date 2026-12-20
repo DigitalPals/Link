@@ -1,0 +1,7 @@
+f6fd5f49adb3d20aa7a88cd19906b4cb3e0f9ae82532a8cb27855530c176e2c5  sip-pjsua2/native/build-pjsua2.sh
+445fcc393c35a15cd22b8daf91254693d0b9e0c198bb34447c777e418ab939fa  sip-pjsua2/native/config_site.h
+3362f23784957ea6579a3dce648e5d79fcea0508d4b31bf3a2cf99ab19479912  sip-pjsua2/native/pjsip-close-idle-device.patch
+a0ed84230274d26e2be398be9ecbca59e88d54ae74d55e26be8cc025dc848720  sip-pjsua2/native/pjsip-opus-clock-rate.patch
+62e492c3e132c2b790a4c443c6f73a89de51840c5808532ccca6defd78e0fdef  sip-pjsua2/native/pjsua2-java-ext.i
+008f8a140bb8594e0bdbc0bebc2ce201340acfd42fe1276fe72c5861e8fed62a  sip-pjsua2/native/pjsua2-java-profile.i
+ebe3e7ca5158bc5f20dd0ee53693d219443ebf0083647ebadbba407d07313806  sip-pjsua2/native/pjsua2.exports.map

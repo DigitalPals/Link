@@ -1,0 +1,100 @@
+<resources>
+    <!-- Whombat over USB (gateway/WHOMBAT.md): fixed words only. The code itself is never in a
+         string, a log or a notice; it shows only on its own card while no Whombat has used it. -->
+    <string name="wb_title">Whombat over USB</string>
+    <string name="wb_section">Whombat</string>
+    <string name="wb_intro">A Whombat plugged into this phone by USB can read its health, ask it for a few fixed things and use its internet as a backup. It can’t read numbers or texts or make calls. Link calls and texts don’t depend on it.</string>
+    <string name="wb_off">Off</string>
+    <string name="wb_on">On</string>
+    <string name="wb_checking">Checking</string>
+    <string name="wb_needs_root">Turn on Use root first. Link Gateway turns on USB tethering through root.</string>
+    <string name="act_use_root">Turn on Use root</string>
+
+    <!-- Before it is on -->
+    <string name="wb_before">Before you turn it on</string>
+    <string name="wb_warn_any">USB tethering turns on whenever this phone is plugged into a computer, any computer, not only your Whombat.</string>
+    <string name="wb_warn_data">That computer can use this phone’s internet. Over mobile data this may cost money on your plan.</string>
+    <string name="wb_warn_adb">USB debugging stops while USB tethering is on.</string>
+    <string name="wb_warn_start">To keep working after a restart and with this screen closed, it needs Start by itself.</string>
+
+    <!-- Dialogs -->
+    <string name="wb_on_title">Turn on Whombat over USB?</string>
+    <string name="wb_on_text">Link Gateway will turn on USB tethering for any computer this phone is plugged into, not only your Whombat. That may use mobile data, which can cost money, and USB debugging stops while it’s on.</string>
+    <string name="act_turn_on">Turn on</string>
+    <string name="wb_off_title">Turn off Whombat over USB?</string>
+    <string name="wb_off_text">Your Whombat can’t reach this phone any more and its code stops working. USB tethering that Link Gateway turned on stops too. Link calls and texts aren’t affected.</string>
+    <string name="act_turn_off">Turn off</string>
+    <string name="wb_new_title">Make a new code?</string>
+    <string name="wb_new_text">The current code stops working at once.</string>
+    <!-- Whombat ties backup internet to one pairing, so a new code turns it off there as well. -->
+    <string name="wb_new_warn">You’ll need to pair again in Whombat. If you use backup internet, turn it on again there too.</string>
+    <string name="act_new_code">Make a new code</string>
+
+    <!-- The card -->
+    <string name="wb_code_title">Type this code in Whombat</string>
+    <string name="wb_code_text">In Whombat, add Link Gateway in Connections and type this code. It shows only here, until your Whombat connects. Keep it out of chats and screenshots.</string>
+    <string name="act_show_code">Show code</string>
+    <string name="act_hide_code">Hide code</string>
+    <string name="wb_pair_title">Pair with Whombat</string>
+    <string name="wb_pair">Pair over USB</string>
+    <string name="wb_plug">Plug this phone into your Whombat and wait for USB tethering to turn on. Keep the phone unlocked.</string>
+    <string name="wb_pair_text">Allow the computer plugged in now to pair once within 2 minutes. Only do this if it’s your Whombat.</string>
+    <string name="wb_wait_title">Waiting for Whombat</string>
+    <string name="wb_wait_text">Keep this phone unlocked and plugged in. In Whombat, add Link Gateway in Connections within 2 minutes.</string>
+    <string name="wb_cancel">Cancel pairing</string>
+    <string name="wb_code_spoken">Code: %1$s</string>
+    <string name="wb_connected_title">Connected to Whombat</string>
+    <string name="wb_contact">Last contact at %1$s.</string>
+    <string name="wb_lost_title">Not connected to Whombat</string>
+    <string name="wb_lost_text">Last contact at %1$s. Check the USB cable and that your Whombat is on.</string>
+    <string name="wb_lost_never">Check the USB cable and that your Whombat is on.</string>
+    <string name="wb_broken_title">Can’t read the code</string>
+    <string name="wb_broken_text">Your Whombat can’t connect with it. Make a new code and type it in Whombat, or turn Whombat over USB off.</string>
+    <string name="wb_failed_on">Couldn’t save a code, so Whombat over USB stayed off. Try again.</string>
+    <string name="wb_failed_off">The old code no longer works, but it couldn’t be removed from this phone yet. Turn it off again to finish.</string>
+    <string name="wb_failed_new">Couldn’t save a new code. The old code no longer works and Whombat over USB is off.</string>
+
+    <!-- What this phone does for it -->
+    <string name="wb_section_pixel">On this phone</string>
+    <string name="wb_tether">USB tethering</string>
+    <string name="wb_tether_on">On</string>
+    <string name="wb_tether_off">Off · couldn’t turn it on</string>
+    <string name="wb_tether_root">Needs root · allow Link Gateway in your root manager</string>
+    <string name="wb_tether_unplugged">Not plugged into a computer</string>
+    <string name="wb_tether_starting">Starting</string>
+    <string name="wb_tether_waiting">Not on · trying again by itself</string>
+    <string name="wb_tether_low">Battery low · starts once it charges</string>
+    <string name="wb_tether_carrier">Refused by your mobile plan’s tethering check</string>
+    <string name="wb_tether_refused">Android refused USB tethering</string>
+    <string name="act_turn_on_again">Turn on again</string>
+    <string name="wb_upstream">Internet for the box</string>
+    <string name="wb_up_cell">Mobile data</string>
+    <string name="wb_up_wifi">Wi-Fi · not a mobile backup</string>
+    <string name="wb_up_none">No internet</string>
+    <string name="wb_up_unknown">Unknown</string>
+    <string name="wb_up_not_shared">Not shared now</string>
+    <string name="wb_background">In the background</string>
+    <string name="wb_bg_on">Also after a restart, before unlock</string>
+    <string name="wb_bg_stopped">Start by itself is on but not running</string>
+    <string name="wb_bg_off">Only while Link Gateway is open</string>
+    <string name="act_start_by_itself">Turn on Start by itself</string>
+    <string name="wb_root">Use root</string>
+    <string name="wb_root_off">Off · USB tethering needs it</string>
+    <string name="wb_adb">USB debugging is on now. It stops while USB tethering is on.</string>
+    <string name="wb_section_code">Code</string>
+    <string name="wb_new_line">Made a code you shouldn’t have shared? A new one stops the current code at once.</string>
+    <string name="wb_link_note">Link calls and texts don’t depend on this. Turning it off changes nothing for Link.</string>
+
+    <!-- Recovery's row and Status -->
+    <string name="wb_row_off">Off · let a Whombat use this phone over USB</string>
+    <string name="wb_row_code">On · waiting to pair with Whombat</string>
+    <string name="wb_row_connected">Connected to Whombat · %1$s</string>
+    <string name="wb_row_lost">Not connected · last contact %1$s</string>
+    <string name="wb_row_lost_never">Not connected to Whombat</string>
+    <string name="wb_row_broken">Can’t read the code · make a new one</string>
+
+    <!-- The background service's ongoing notice while only Whombat over USB keeps it running. On the lock
+         screen: fixed words only. -->
+    <string name="nt_whombat">Whombat over USB is on. Calls and texts don’t go through Link.</string>
+    <string name="nt_whombat_pending">Whombat over USB is on. Open Link Gateway to finish pairing for calls and texts.</string>
+</resources>

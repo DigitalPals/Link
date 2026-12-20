@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Heat, power loss and battery drain: Status › This phone, Recovery, the ongoing notice and the report. Advice only. -->
+<resources>
+    <string name="px_power">Power</string>
+    <string name="px_power_none">No battery reading</string>
+    <string name="px_power_last">Last reading: %1$s</string>
+    <string name="px_power_missing">No reading at the last check: this is from the one before.</string>
+    <string name="px_power_hot">Too hot · %1$d °C</string>
+    <string name="px_power_unplugged">On battery · %1$d%%</string>
+    <string name="px_power_draining">Losing charge while plugged in · %1$d%%</string>
+    <string name="px_care">Battery care</string>
+    <string name="px_care_on">On · stops charging at %1$d%%</string>
+    <string name="px_care_off">Off · charges to 100%%</string>
+    <string name="px_care_unavailable">Not available: needs root</string>
+    <string name="px_care_needs_calls">Not available: needs Calls on</string>
+
+    <string name="rec_hot_title">This phone is too hot</string>
+    <string name="rec_hot_text">It has been at 45 °C or more for 5 minutes. Move it somewhere cooler, out of the sun and away from heat, and take it out of its case.</string>
+    <string name="rec_unplugged_title">This phone is on battery</string>
+    <string name="rec_unplugged_text">It has run on battery for over a minute. Check its charger, cable and socket. Calls and texts stop when the battery runs out.</string>
+    <string name="rec_draining_title">This phone loses charge while plugged in</string>
+    <string name="rec_draining_text">Its battery goes down even on the charger. Try another cable or a stronger charger.</string>
+    <string name="rec_power_missing">Android gave no battery reading at the last check, so this may be out of date.</string>
+
+    <string name="nt_power_hot">This phone is too hot. Open Recovery to see what to do.</string>
+    <string name="nt_power_unplugged">This phone is on battery. Plug it in to keep calls and texts going.</string>
+    <string name="nt_power_draining">This phone loses charge while plugged in. Open Recovery to see what to check.</string>
+
+    <string name="rp_power">Power: %1$s</string>
+    <string name="rv_power_none">no reading</string>
+    <string name="rv_power_plugged">plugged in, %1$s, %2$d%%, %3$d °C</string>
+    <string name="rv_power_battery">on battery, %1$d%%, %2$d °C</string>
+    <string name="rv_power_missing">%1$s (no reading at the last check)</string>
+    <string name="rv_power_alerts">%1$s; warnings: %2$s</string>
+    <string name="rv_charge_charging">charging</string>
+    <string name="rv_charge_full">full</string>
+    <string name="rv_charge_paused">holding its charge</string>
+    <string name="rv_charge_discharging">discharging</string>
+    <string name="rv_charge_unknown">status not known</string>
+    <string name="rv_alert_hot">too hot</string>
+    <string name="rv_alert_unplugged">on battery</string>
+    <string name="rv_alert_draining">losing charge while plugged in</string>
+</resources>

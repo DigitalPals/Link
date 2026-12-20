@@ -1,0 +1,6 @@
+{
+  "error": {
+    "code": "gateway_logs_none",
+    "message": "the Gateway hasn't sent its logs"
+  }
+}

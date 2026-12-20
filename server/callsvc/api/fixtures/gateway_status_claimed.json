@@ -1,0 +1,18 @@
+{
+  "state": "claimed",
+  "invitation_expires_at": "2033-05-18T03:38:20Z",
+  "claim": {
+    "code": "3f9a0c47b2e81d65",
+    "name": "Pixel 8"
+  },
+  "switches": {
+    "calls": false,
+    "sms": false
+  },
+  "selected": {
+    "calls": true,
+    "sms": true
+  },
+  "calls": "off",
+  "sms": "off"
+}

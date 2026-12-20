@@ -1,0 +1,20 @@
+case,direction,states,end_reason,history
+winner_hangs_up,inbound,ringing answering connected,completed,answered
+caller_hangs_up,inbound,ringing answering connected,completed,answered
+caller_cancels,inbound,ringing,caller_cancelled,missed
+cancel_during_join,inbound,ringing answering,caller_cancelled,missed
+winner_cancels,inbound,ringing answering,cancelled,missed
+join_fails,inbound,ringing answering,answer_failed,missed
+occupied,inbound,ringing,line_busy,missed
+all_decline,inbound,ringing,declined,declined
+no_answer,inbound,ringing,timeout,missed
+client_hangs_up,outbound,pending dialing connected,completed,completed
+remote_hangs_up,outbound,pending dialing connected,completed,completed
+cancel_before_join,outbound,pending,cancelled,not_connected
+cancel_before_answer,outbound,pending dialing,cancelled,not_connected
+lost_registration_before_dial,outbound,pending,setup_failed,not_connected
+mobile_busy,outbound,pending dialing,remote_busy,not_connected
+preflight_lost_before_answer,outbound,pending dialing,remote_unavailable,not_connected
+audio_lost_after_answer,outbound,pending dialing connected,completed,completed
+audio_setup_fails_inbound,inbound,ringing answering connected,completed,answered
+audio_setup_fails_outbound,outbound,pending dialing connected,completed,completed

@@ -1,0 +1,88 @@
+# Link WhatsApp bridge: standalone whatsmeow on the Link guest.
+# Installed by deploy/whatsapp/install.sh, which never enables or starts it.
+# After review the operator runs: systemctl enable --now link-whatsapp.service
+#
+# the Link guest is an unprivileged Debian 13 LXC (nesting=0) under systemd 257, where
+# mount, user and network namespaces fail. This unit therefore sets nothing
+# that needs one: no ProtectSystem=, ProtectHome=, PrivateTmp=, PrivateDevices=,
+# PrivateNetwork=, PrivateUsers=, ProtectHostname=, ProtectKernel*=,
+# ReadWritePaths=, LoadCredential= or DynamicUser=. Isolation comes from the
+# nologin account link-whatsapp, 0700 state and runtime directories,
+# UMask=0077, no capabilities, seccomp filters and cgroup limits.
+#
+# Secrets: root-only /etc/link/secrets/whatsapp/service.env (0600) holds
+# exactly LINK_WA_KEY_HEX, LINK_WA_ID_KEY_HEX and LINK_WA_ID_MAC_HEX. systemd
+# reads it as root before it drops to link-whatsapp. There is no "-" prefix, so
+# a missing file stops the start.
+#
+# Network: no TCP listener. The private control and bridge Unix sockets live in
+# /run/link-whatsapp (0700, $RUNTIME_DIRECTORY). The encrypted SQLite session
+# and inbox live in /var/lib/link-whatsapp (0700, $STATE_DIRECTORY).
+# The service makes outbound connections to WhatsApp.
+
+[Unit]
+Description=Link WhatsApp bridge (whatsmeow)
+Documentation=https://github.com/DigitalPals/Link/blob/main/docs/whatsapp.md
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=exec
+User=link-whatsapp
+Group=link-whatsapp
+ExecStart=/usr/local/bin/link-whatsapp serve
+EnvironmentFile=/etc/link/secrets/whatsapp/service.env
+Environment=HOME=/var/lib/link-whatsapp
+Environment=TMPDIR=/run/link-whatsapp
+Environment=GOMAXPROCS=1
+Environment=GOMEMLIMIT=768MiB
+WorkingDirectory=/var/lib/link-whatsapp
+StateDirectory=link-whatsapp
+StateDirectoryMode=0700
+RuntimeDirectory=link-whatsapp
+RuntimeDirectoryMode=0700
+UMask=0077
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=20
+# Nothing the bridge writes reaches the journal.
+StandardInput=null
+StandardOutput=null
+StandardError=null
+
+# Bounded so Asterisk and link-callsvc keep priority on the Link guest.
+CPUAccounting=yes
+CPUQuota=100%
+CPUWeight=20
+MemoryAccounting=yes
+MemoryHigh=896M
+MemoryMax=1G
+MemorySwapMax=0
+OOMScoreAdjust=500
+TasksAccounting=yes
+TasksMax=128
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7
+LimitNOFILE=1024
+LimitCORE=0
+
+# Hardening that needs no namespace (prctl, capabilities, seccomp).
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+RemoveIPC=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+SystemCallErrorNumber=EPERM
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+
+[Install]
+WantedBy=multi-user.target

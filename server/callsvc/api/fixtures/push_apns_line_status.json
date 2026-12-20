@@ -1,0 +1,16 @@
+{
+  "aps": {
+    "alert": {
+      "title": "Calls can't reach you",
+      "body": "The Gateway isn't connected to Link for calls. Calls to your mobile number won't ring your phones."
+    },
+    "sound": "default",
+    "thread-id": "line"
+  },
+  "v": 1,
+  "kind": "line.status",
+  "issue": "trunk_unregistered",
+  "status": "down",
+  "expires_at": 1796940245,
+  "sent_at_ms": 1796936645123
+}

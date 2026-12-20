@@ -1,0 +1,9 @@
+*.bat whitespace=cr-at-eol
+# Preserve the upstream DejaVu license verbatim.
+licenses/DejaVu.txt whitespace=-blank-at-eol
+# The release manifest hashes the exact upstream bytes, even with core.autocrlf.
+/LICENSE -text
+/licenses/*.txt -text
+/gateway/LICENSE -text
+/gateway/licenses/*.txt -text
+/gateway/gateway/src/test/resources/whombat/*.json -text

@@ -1,0 +1,6 @@
+{
+  "error": {
+    "code": "call_answered_elsewhere",
+    "message": "another device answered this call"
+  }
+}

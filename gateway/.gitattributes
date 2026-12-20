@@ -1,0 +1,2 @@
+licenses/*.txt -whitespace
+sip-pjsua2/native/*.patch -whitespace

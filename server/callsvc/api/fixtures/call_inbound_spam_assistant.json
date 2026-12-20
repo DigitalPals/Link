@@ -1,0 +1,17 @@
+{
+  "call_id": "9e0f1a2b-3c4d-4e5f-8a6b-7c8d9e0f1a2b",
+  "version": 3,
+  "direction": "inbound",
+  "state": "assistant",
+  "device": "assistant",
+  "remote": {
+    "number": "+31612345678",
+    "presentation": "allowed"
+  },
+  "created_at": "2026-12-10T21:10:00Z",
+  "assistant": {
+    "answered_at": "2026-12-10T21:10:04Z"
+  },
+  "transcribe": false,
+  "suspected_spam": true
+}

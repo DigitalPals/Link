@@ -1,0 +1,90 @@
+{
+  "server": {
+    "version": "0.1.0",
+    "started_at": "2033-05-17T19:00:00Z",
+    "ari_connected": true,
+    "storage_writable": true,
+    "active_calls": 0
+  },
+  "line": {
+    "route": "gateway",
+    "registration": "registered",
+    "sms": "ready",
+    "issues": []
+  },
+  "gateway": {
+    "state": "paired",
+    "online": true,
+    "calls": "ready",
+    "sms": "ready",
+    "last_seen_at": "2033-05-18T03:33:16Z",
+    "app_version": "0.13.4",
+    "radio": {
+      "service": "in",
+      "level": 3,
+      "rat": "lte",
+      "rsrp": -98,
+      "rsrq": -11,
+      "sinr": 9,
+      "roaming": false,
+      "age_s": 4
+    },
+    "radio_history": [
+      {
+        "at": "2033-05-18T03:10:00Z",
+        "low": 3,
+        "high": 4,
+        "rat": "lte",
+        "no_service": false
+      },
+      {
+        "at": "2033-05-18T03:15:00Z",
+        "low": 2,
+        "high": 3,
+        "rat": "nr_nsa",
+        "no_service": false
+      },
+      {
+        "at": "2033-05-18T03:20:00Z",
+        "low": 0,
+        "high": 2,
+        "rat": "lte",
+        "no_service": true
+      },
+      {
+        "at": "2033-05-18T03:30:00Z",
+        "low": 3,
+        "high": 3,
+        "rat": "lte",
+        "no_service": false
+      }
+    ],
+    "battery": {
+      "percent": 78,
+      "charge": "charging",
+      "deci_c": 304,
+      "health": "good",
+      "cycles": 312,
+      "care": "on",
+      "care_limit_percent": 80
+    }
+  },
+  "phones": [
+    {
+      "name": "Pixel 9",
+      "platform": "android",
+      "app_version": "0.13.0 (13)",
+      "push_ready": true,
+      "this_device": true,
+      "last_seen_at": "2033-05-18T03:33:10Z"
+    },
+    {
+      "name": "iPhone Duo",
+      "platform": "ios",
+      "app_version": "0.1.0 (1)",
+      "push_ready": true,
+      "this_device": false,
+      "last_seen_at": "2033-05-18T02:58:41Z"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "error": {
+    "code": "whatsapp_paused",
+    "message": "WhatsApp is paused on Link; nothing was sent"
+  }
+}

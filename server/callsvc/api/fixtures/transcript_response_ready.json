@@ -1,0 +1,32 @@
+{
+  "call_id": "5a6b7c8d-9e0f-4a1b-8c2d-3e4f5a6b7c8d",
+  "state": "ready",
+  "language": "nl",
+  "summary": "Alex belde de tandartspraktijk om zijn afspraak van donderdag te verzetten. De praktijk bood dinsdag om 10:00 uur aan en Alex ging akkoord.\n\nAfspraak: dinsdag om 10:00 uur bij de tandarts.",
+  "segments": [
+    {
+      "speaker": "remote",
+      "start_ms": 600,
+      "end_ms": 2100,
+      "text": "Tandartspraktijk De Linde, goedemiddag."
+    },
+    {
+      "speaker": "owner",
+      "start_ms": 2400,
+      "end_ms": 6800,
+      "text": "Goedemiddag, met Alex. Ik wil mijn afspraak van donderdag graag verzetten."
+    },
+    {
+      "speaker": "remote",
+      "start_ms": 7100,
+      "end_ms": 11800,
+      "text": "Dat kan. Past dinsdag om tien uur?"
+    },
+    {
+      "speaker": "owner",
+      "start_ms": 12000,
+      "end_ms": 13900,
+      "text": "Ja, dat past prima. Dank u wel."
+    }
+  ]
+}
